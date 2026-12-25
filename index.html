@@ -1,21 +1,282 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waplly • Shop local</title><link rel="stylesheet" href="style.css"></head>
-<body>
-<header><nav>
-<a class="logo" href="./"><svg width="39" height="42" viewBox="0 0 40 42"><path d="M12 14V10a8 8 0 0116 0v4" fill="none" stroke="currentColor" stroke-width="3.5"/><path fill="currentColor" d="M3 10h34l2 21q0 7-7 7H12l-10 4z"/><path stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5" fill="none" d="M10 19l5 11 5-9 5 9 5-11"/></svg>Waplly</a>
-<label class="location"><i data-lucide="map-pin"></i><select aria-label="City" id="city"><option>New Delhi</option><option>Mumbai</option><option>Jaipur</option></select><i data-lucide="chevron-down"></i></label>
-<label class="search"><i data-lucide="search"></i><input id="query" type="search" placeholder="Search for shops, products or categories" aria-label="Search shops"></label>
-<button id="seller"><i data-lucide="store"></i>Become a seller</button><button class="primary" id="login"><i data-lucide="user-round"></i>Login</button>
-</nav></header>
-<main>
-<section class="hero"><div><h1>Shop local.<br>Order on <span>WhatsApp.</span></h1>
-<p>Discover nearby shops and chat directly with sellers.</p>
-<a class="primary" href="#shops">Explore shops <i data-lucide="arrow-right"></i></a></div>
-<img src="assets/market.svg" alt="Waplly neighbourhood market"></section>
-<section><h2>Shop by category</h2><div id="categories"></div></section>
-<section id="shops"><div class="row"><h2>Shops near you</h2><button id="saved"><i data-lucide="heart"></i>Saved</button><button id="filter"><i data-lucide="sliders-horizontal"></i>Filters</button></div>
-<div id="results"></div><div id="cards"></div></section>
-<footer>Waplly &nbsp; · &nbsp; Demo marketplace with sample shops and prices</footer>
-</main>
-<dialog><button aria-label="Close" class="close" onclick="this.parentElement.close()"><i data-lucide="x"></i></button><div id="panel"></div></dialog>
-<script src="assets/lucide.js"></script><script src="app.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waplly — Multi-Vendor WhatsApp Marketplace</title>
+<link rel="stylesheet" href="style.css"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky App Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin py-3 flex items-center justify-between gap-4">
+        <!-- Brand Mark & Primary Nav -->
+        <div class="flex items-center gap-8">
+          <a href="#top" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+            <strong class="text-primary text-2xl tracking-tight">Waplly</strong>
+          </a>
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6">
+            <a href="#discover" class="font-label text-label-lg text-primary border-b-2 border-primary pb-1">Discover</a>
+            <a href="#stores" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Stores</a>
+            <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">WhatsApp Ordering</a>
+          </nav>
+        </div>
+
+        <!-- Searchbar Component -->
+        <form id="header-search-form" role="search" class="flex items-center w-full max-w-md rounded-full bg-surface-container-low border border-outline-variant/60 pl-4 pr-1.5 py-1.5 focus-within:bg-surface-container-lowest focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-colors duration-state-change">
+          <input id="search-input" type="search" aria-label="Search products, categories, or stores" placeholder="Search products, categories, or stores..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary shrink-0 hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">search</span>
+          </button>
+        </form>
+
+        <!-- Global Actions -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" id="signin-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span>Sign in</span>
+          </button>
+
+          <button type="button" id="open-cart-btn" aria-label="Open shopping bag" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span>Bag</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums">2</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1 max-w-[1280px] w-full mx-auto px-4 md:px-page-margin py-8 flex flex-col gap-12">
+
+      <!-- Editorial Hero Split -->
+      <section aria-label="Featured season edit" class="rounded-xl bg-surface-container-lowest border border-outline-variant/50 overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div class="lg:col-span-6 p-8 lg:p-12 flex flex-col justify-center gap-6">
+          <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+            <span>4 Independent Stores · Demo</span>
+          </div>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            All your favourite stores, ordered direct on WhatsApp.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Explore products across clothing, jewellery, beauty, footwear, and everyday essentials from independent sellers—then send your bag straight to each store&#39;s WhatsApp.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <!-- COMPONENT: button-primary -->
+            <a href="#discover" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span>Shop new arrivals</span>
+            </a>
+            <!-- COMPONENT: button-secondary -->
+            <a href="#stores" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+              <span>Browse stores</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 min-h-[280px] lg:min-h-[420px] bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC06zNvCtcFNDBkGmVTwVdap7JLxcMS54gmMtuEYik2IWTtP_MrgrSbWhw6nqKEGbTe9tUxx3LXU9vuykOMQQs7ahAzC0YyaSIA-SvWQ19ePBLh4pgWbXkMiQhMbIc6Yeed4hguYrmasSqYnJ7ujpSHVjZ1j0co2Q2PiiriEXOr1eVpQ81Cl-s3msRlxs5JxM7OPU0Ja5oyFnrKy4iyzqPTlijeZXpKphIDjohUC1C-IqS1dyBybqI_Acg" alt="Multi-vendor marketplace showcasing multiple stores and product categories" class="w-full h-full object-cover">
+        </div>
+      </section>
+
+      <!-- Category Pills & Discovery Grid -->
+      <section id="discover" class="flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Trending </h2>
+            <p class="font-body text-body-md text-on-surface-variant">Filter by category or add pieces to your multi-store WhatsApp bag.</p>
+          </div>
+          <div class="flex items-center gap-3 flex-wrap"><select id="city" aria-label="City"><option>New Delhi</option><option>Mumbai</option><option>Jaipur</option></select><button id="saved">♡ Saved</button><button id="sort">Sort by price</button></div><span id="results-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Showing 8 pieces</span>
+        </div>
+
+        <!-- Category Filter Chips (uniform h-9 height across all chips) -->
+        <div role="group" aria-label="Product categories" class="flex flex-wrap items-center gap-3">
+          <button data-category="all" aria-pressed="true" type="button" class="category-chip h-9 inline-flex items-center gap-2 px-4 rounded-full bg-primary text-on-primary border border-transparent font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span>All Categories</span>
+          </button>
+          <button data-category="clothes" aria-pressed="false" type="button" class="category-chip h-9 inline-flex items-center gap-2 px-4 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checkroom</span>
+            <span>Women&#39;s Clothes</span>
+          </button>
+          <button data-category="jewellery" aria-pressed="false" type="button" class="category-chip h-9 inline-flex items-center gap-2 px-4 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">diamond</span>
+            <span>Jewellery</span>
+          </button>
+          <button data-category="makeup" aria-pressed="false" type="button" class="category-chip h-9 inline-flex items-center gap-2 px-4 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">face_retouching_natural</span>
+            <span>Makeup</span>
+          </button>
+          <button data-category="shoes" aria-pressed="false" type="button" class="category-chip h-9 inline-flex items-center gap-2 px-4 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">steps</span>
+            <span>Shoes</span>
+          </button>
+        </div>
+
+        <!-- 4-Column Product Discovery Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+      </div>
+      </section>
+
+      <!-- Featured Store Spotlight Strip -->
+      <section id="stores" class="flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Featured Store</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Independent sellers ready to confirm sizing, shade matches, and same-day dispatch on WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <!-- Store 1 -->
+          <a href="#discover" data-store-filter="Atelier Noor" class="store-card h-full rounded-xl bg-surface-container-lowest border border-outline-variant/50 p-5 shadow-sm flex flex-col justify-between gap-4 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary/40">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="assets/noor.png" alt="Atelier Noor" class="w-11 h-11 rounded-full object-cover bg-surface-container-low border border-outline-variant/50 shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-md text-on-surface truncate">Atelier Noor</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant truncate">Silk &amp; Linen Apparel</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums shrink-0">4.9 ★</span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-balance">42 pieces · Replies in ~8 mins on WhatsApp.</p>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/40 text-primary font-label text-label-md">
+              <span>View collection</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- Store 2 -->
+          <a href="#discover" data-store-filter="Aura Gold Studio" class="store-card h-full rounded-xl bg-surface-container-lowest border border-outline-variant/50 p-5 shadow-sm flex flex-col justify-between gap-4 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary/40">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9wdByrKQGfCVX4gaPTet0nTusYAQexYI7fiKh93ukgxiA2L-NIG523rFu6PUhgtikdQmprj-_9o0uQJEeyOALLMR9oCIy66o6Dy2kp3BV-9skhjnMIhyuebYz6-TKqdHBPJod1ZSc-Z5pKNR_jWWeAa5rCtyey3BDz3g2gxCTjXLIdXFcZOJjs_Gtt1pDKO6bwg0-yapHf8OhTvBRFTxNLyc64RfBJk7rqlHoKT6QQdU4XBUWHs0H" alt="Aura Gold Studio" class="w-11 h-11 rounded-full object-cover bg-surface-container-low border border-outline-variant/50 shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-md text-on-surface truncate">Aura Gold Studio</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant truncate">18k Vermeil &amp; Pearls</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums shrink-0">4.8 ★</span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-balance">28 pieces · Custom gift notes via WhatsApp.</p>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/40 text-primary font-label text-label-md">
+              <span>View collection</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- Store 3 -->
+          <a href="#discover" data-store-filter="Velvet Dew Beauty" class="store-card h-full rounded-xl bg-surface-container-lowest border border-outline-variant/50 p-5 shadow-sm flex flex-col justify-between gap-4 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary/40">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXuG-V-18vuCrcCFY3pBfuxyDAXvmLvJ_cmuc2c7pkMCWZxC59F13nh_llxATuwIPYeU6dVUkICXG44okKKB-Epgv5PlvvZIATm7zcI6P7Zrz20W_NIMUAl9MZvj5iPH0Y31tnM-bQtJgPRX7UM-MSzK_c2rThETMXbwH6gEqvE3LSUpNRKXw4tdWHLRHtHI42wRpv1RP1H0gXFUl2H2wHfjGBQ97LbA7KKORDtEGzNR9qm7bp" alt="Velvet Dew Beauty" class="w-11 h-11 rounded-full object-cover bg-surface-container-low border border-outline-variant/50 shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-md text-on-surface truncate">Velvet Dew Beauty</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant truncate">Clean Lip &amp; Cheek Tints</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums shrink-0">5.0 ★</span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-balance">19 shades · Free shade-match advice on chat.</p>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/40 text-primary font-label text-label-md">
+              <span>View collection</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- Store 4 -->
+          <a href="#discover" data-store-filter="Solis Footwear" class="store-card h-full rounded-xl bg-surface-container-lowest border border-outline-variant/50 p-5 shadow-sm flex flex-col justify-between gap-4 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary/40">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBodK7D2nyWO7JnlQS5xG566HTWH1B2QtLJ3GxSqlpQp0CiCukC3zRHCIvsuhSk3sR5bvzFES01V_oPM5kzvofhDj8NHjL_BHWY1SXMlRbqllVk_1WRtsen7NRTMZZ99HiHS1s-ce-z2nlLHQVzKbYTyhkBWzpSr38mW1Dk9Wr1nAYFiQs2gU057Qc89KHeX7ey17_ut_dIZhF8XHpvUveYrT5h26Nyp20PLaBGNB9SC3DCMwoRqqznPs92Nw" alt="Solis Footwear" class="w-11 h-11 rounded-full object-cover bg-surface-container-low border border-outline-variant/50 shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-md text-on-surface truncate">Solis Footwear</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant truncate">Handcrafted Leather Heels</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums shrink-0">4.9 ★</span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-balance">24 styles · Half-size fit guidance &amp; courier.</p>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/40 text-primary font-label text-label-md">
+              <span>View collection</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- How WhatsApp Ordering Works -->
+      <section id="how-it-works" class="rounded-xl bg-surface-container-low border border-outline-variant/50 p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flex flex-col gap-2">
+          <div class="w-10 h-10 rounded-full bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          </div>
+          <h3 class="font-title text-title-md text-on-surface">Curate one multi-store bag</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Mix products from any store—your bag groups items neatly by seller.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="w-10 h-10 rounded-full bg-whatsapp text-on-whatsapp inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">chat</span>
+          </div>
+          <h3 class="font-title text-title-md text-on-surface">Send your WhatsApp order</h3>
+          <p class="font-body text-body-md text-on-surface-variant">One tap formats your SKUs, sizes, and delivery note into a clean WhatsApp message for the store.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+          </div>
+          <h3 class="font-title text-title-md text-on-surface">Confirm &amp; pay directly</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Chat directly with the store owner for fit checks, gift wrapping, and cash-on-delivery or payment links.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/60 mt-12">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <strong class="text-primary text-2xl tracking-tight">Waplly</strong>
+          <span class="font-body text-body-sm text-on-surface-variant">Multi-Vendor WhatsApp Marketplace</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant">© 2026 Waplly Marketplace · UI Prototype</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Slide-over Cart & WhatsApp Order Drawer -->
+  <div id="cart-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden" aria-hidden="true"></div>
+  <aside inert id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" class="fixed top-0 right-0 z-50 w-full max-w-md min-h-screen bg-surface-container-lowest border-l border-outline-variant shadow-xl flex flex-col justify-between translate-x-full transition-transform duration-surface-enter ease-surface-enter">
+    <div class="p-6 border-b border-outline-variant/60 flex items-center justify-between">
+      <div>
+        <h2 id="cart-drawer-title" class="font-headline text-headline-md text-on-surface">Your Bag</h2>
+        <p id="cart-vendor-summary" class="font-body text-body-sm text-on-surface-variant">Grouped by store for WhatsApp checkout</p>
+      </div>
+      <button type="button" id="close-cart-btn" aria-label="Close shopping bag" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
+      </div>
+
+    <div class="p-6 border-t border-outline-variant/60 bg-surface-container-low flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <span class="font-title text-title-md text-on-surface">Estimated Subtotal</span>
+        <span id="cart-subtotal" class="font-mono text-mono-md text-on-surface tabular-nums">$182.00</span>
+      </div>
+      <button type="button" id="whatsapp-checkout-btn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+        <span>Order via WhatsApp</span>
+      </button>
+      <div id="whatsapp-preview" class="hidden rounded-lg bg-surface-container-lowest border border-whatsapp/40 p-4 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-whatsapp">WhatsApp Message Ready</span>
+          <span class="material-symbols-outlined text-whatsapp text-[18px]">check_circle</span>
+        </div>
+        <div id="whatsapp-message-text" class="font-mono text-mono-sm text-on-surface-variant whitespace-pre-wrap"></div>
+      </div>
+    </div>
+  </aside>
+
+<dialog><button onclick="this.parentNode.close()" class="float-right">✕</button><h2 class="font-headline text-headline-md">Waplly accounts</h2><p>Customer and seller sign-in with Google or phone is coming soon.</p></dialog>
+<script src="app.js"></script></body></html>
