@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Management — Waplly Admin</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="admin_dashboard.html" class="flex items-center gap-2.5 rounded-md">
+            <img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Admin</span>
+          </a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin modules" class="flex flex-col gap-1.5">
+          <a href="admin_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="admin_vendors.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span>Vendors</span>
+          </a>
+          <a href="admin_stores.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+            <span>Stores</span>
+          </a>
+          <a href="admin_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Customers</span>
+          </a>
+          <a href="admin_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span>Orders</span>
+          </a>
+          <a href="admin_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span>Products</span>
+          </a>
+          <a href="admin_subscriptions.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span>Subscriptions</span>
+          </a>
+          <a href="admin_platform_settings.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Platform Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-3">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>View Marketplace</span>
+        </a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Customer Management</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Registered shoppers, order history, purchase value &amp; block controls</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-sm">RA</div>
+            <span class="font-label text-label-md text-on-surface hidden sm:inline">Raza Ali</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <input id="customer-search" type="search" placeholder="Search customer name or mobile..." class="h-10 px-4 rounded-full bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface">
+            <select id="customer-status-filter" aria-label="Filter customer status" class="h-10 rounded-full bg-surface-container-lowest border border-outline-variant pl-4 pr-8 font-label text-label-md text-on-surface">
+              <option value="all">Status: All</option>
+              <option value="active">Active</option>
+              <option value="blocked">Blocked / Inactive</option>
+            </select>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">8,420 registered customers</span>
+        </div>
+
+        <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/60 bg-surface-container-low font-label text-label-sm text-on-surface-variant">
+                <th class="py-3.5 px-4">Customer Profile</th>
+                <th class="py-3.5 px-4">Mobile Number</th>
+                <th class="py-3.5 px-4">Registration Date</th>
+                <th class="py-3.5 px-4">Total Orders</th>
+                <th class="py-3.5 px-4">Purchase Value</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customers-tbody" class="divide-y divide-outline-variant/40 font-body text-body-sm"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Customer Order History Modal -->
+  <div id="cust-modal-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden" aria-hidden="true"></div>
+  <div id="cust-modal" role="dialog" aria-modal="true" aria-labelledby="cust-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xl p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline-variant/50 pb-3">
+        <h2 id="cust-modal-title" class="font-headline text-headline-md text-on-surface">Customer History</h2>
+        <button type="button" onclick="closeCustModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-surface-container-low inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div id="cust-modal-body" class="flex flex-col gap-3 font-body text-body-sm text-on-surface-variant"></div>
+    </div>
+  </div>
+
+  <div id="admin-toast" role="status" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-full bg-inverse-surface text-inverse-on-surface font-label text-label-md shadow-lg"></div>
+
+  <script>
+    const customers = [
+      { id: 'c1', name: 'Amara Vance', city: 'New York', phone: '+1 (555) 234-8910', reg: 'Oct 14, 2026', orders: 9, spent: '$1,142.00', active: true },
+      { id: 'c2', name: 'Sana Tariq', city: 'Lahore', phone: '+92 XXX XXX XXXX', reg: 'Nov 02, 2026', orders: 5, spent: '$488.00', active: true },
+      { id: 'c3', name: 'Priya Nair', city: 'Mumbai', phone: '+91 XXXXX XXXXX', reg: 'Nov 19, 2026', orders: 2, spent: '$196.00', active: false },
+      { id: 'c4', name: 'Chloe Bennett', city: 'London', phone: '+44 XXX XXX XXXX', reg: 'Nov 28, 2026', orders: 4, spent: '$610.00', active: true }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('admin-toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function renderCustomers() {
+      const q = (document.getElementById('customer-search').value || '').toLowerCase();
+      const sf = document.getElementById('customer-status-filter').value;
+      const list = customers.filter(c => {
+        const matchStatus = sf === 'all' || (sf === 'active' && c.active) || (sf === 'blocked' && !c.active);
+        const matchQ = !q || c.name.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q);
+        return matchStatus && matchQ;
+      });
+
+      document.getElementById('customers-tbody').innerHTML = list.map(c => `
+        <tr>
+          <td class="py-3.5 px-4">
+            <p class="font-title text-title-md text-on-surface">${c.name}</p>
+            <p class="font-body text-body-sm text-on-surface-variant">${c.city}</p>
+          </td>
+          <td class="py-3.5 px-4 font-mono text-mono-sm">${c.phone}</td>
+          <td class="py-3.5 px-4 text-on-surface-variant">${c.reg}</td>
+          <td class="py-3.5 px-4 font-mono tabular-nums">${c.orders}</td>
+          <td class="py-3.5 px-4 font-mono tabular-nums">${c.spent}</td>
+          <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full ${c.active ? 'bg-surface-variant text-primary' : 'bg-error-container text-on-error-container'} font-label text-label-sm">${c.active ? 'Active' : 'Blocked'}</span></td>
+          <td class="py-3.5 px-4">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openCustHistory('${c.id}')" class="px-3 py-1 rounded-full border border-outline-variant text-primary font-label text-label-sm">Order History</button>
+              <button type="button" onclick="toggleCust('${c.id}')" class="px-3 py-1 rounded-full bg-surface-container-low font-label text-label-sm text-on-surface">${c.active ? 'Block' : 'Unblock'}</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.toggleCust = (id) => {
+      const c = customers.find(x => x.id === id);
+      if (!c) return;
+      c.active = !c.active;
+      renderCustomers();
+      showToast(`${c.name} ${c.active ? 'unblocked' : 'blocked'}`);
+    };
+
+    window.openCustHistory = (id) => {
+      const c = customers.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('cust-modal-title').textContent = `${c.name} — Order History`;
+      document.getElementById('cust-modal-body').innerHTML = `
+        <p><strong>Mobile:</strong> <span class="font-mono">${c.phone}</span> · <strong>Total Spent:</strong> <span class="font-mono">${c.spent}</span></p>
+        <div class="rounded-lg border border-outline-variant/50 divide-y divide-outline-variant/40">
+          <div class="p-3 flex justify-between"><span>WPL-84920 · Atelier Noor</span><span class="font-mono">$118.00</span></div>
+          <div class="p-3 flex justify-between"><span>WPL-84815 · Aura Gold Studio</span><span class="font-mono">$64.00</span></div>
+        </div>
+      `;
+      document.getElementById('cust-modal-backdrop').classList.remove('hidden');
+      document.getElementById('cust-modal').classList.remove('hidden');
+      document.getElementById('cust-modal').classList.add('flex');
+    };
+
+    window.closeCustModal = () => {
+      document.getElementById('cust-modal-backdrop').classList.add('hidden');
+      document.getElementById('cust-modal').classList.add('hidden');
+      document.getElementById('cust-modal').classList.remove('flex');
+    };
+
+    document.getElementById('customer-search').addEventListener('input', renderCustomers);
+    document.getElementById('customer-status-filter').addEventListener('change', renderCustomers);
+
+    const sidebar = document.getElementById('admin-sidebar');
+    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); sidebarBackdrop.classList.remove('hidden'); });
+    const closeSidebar = () => { sidebar.classList.add('-translate-x-full'); sidebarBackdrop.classList.add('hidden'); };
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+    sidebarBackdrop.addEventListener('click', closeSidebar);
+
+    renderCustomers();
+  </script>
+
+
+</body></html>

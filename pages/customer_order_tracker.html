@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Order — Waplly</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky App Shell Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a href="../index.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+            <img src="../assets/brand.png" alt="Waplly" class="h-10 w-auto object-contain rounded-sm">
+          </a>
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6">
+            <a href="../index.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Discover</a>
+            <a href="customer_store_listing.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Store</a>
+            <a href="#tracker-main" class="font-label text-label-lg text-primary border-b-2 border-primary pb-1">Track Order</a>
+            <a href="../index.html#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">WhatsApp Ordering</a>
+          </nav>
+        </div>
+
+        <form role="search" class="hidden md:flex items-center w-full max-w-md rounded-full bg-surface-container-low border border-outline-variant/60 pl-4 pr-1.5 py-1.5 focus-within:bg-surface-container-lowest focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-colors duration-state-change">
+          <input type="search" aria-label="Search products, categories, or stores" placeholder="Search products, categories, or stores..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary shrink-0 hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">search</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span>Sign in</span>
+          </button>
+
+          <a href="cart_whatsapp_order.html" aria-label="Open shopping bag" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span>Bag</span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums">3</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="tracker-main" class="flex-1 max-w-[1280px] w-full mx-auto px-4 md:px-page-margin py-8 flex flex-col gap-10">
+
+      <!-- Tracker Lookup Hero -->
+      <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-8 md:p-10 shadow-sm flex flex-col gap-6">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_shipping</span>
+            <span>Live Store &amp; Courier Tracking</span>
+          </div>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Track your Waplly order
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Enter the Order ID or Courier Tracking ID shared by the store owner on WhatsApp to see where your parcel has reached.
+          </p>
+        </div>
+
+        <form id="tracker-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-2xl">
+          <div class="flex-1 flex items-center h-12 rounded-full bg-surface-container-low border border-outline-variant/60 px-5 focus-within:bg-surface-container-lowest focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
+            <span class="material-symbols-outlined text-outline text-[20px] mr-3" aria-hidden="true">qr_code_scanner</span>
+            <input id="tracking-input" type="text" value="TRK-992140-AN" aria-label="Enter Order ID or Courier Tracking ID" placeholder="e.g. TRK-992140-AN or WPL-84920" class="w-full bg-transparent border-0 p-0 font-mono text-mono-md text-on-surface placeholder:text-outline focus:ring-0">
+          </div>
+          <button type="submit" class="h-12 px-7 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change shrink-0">
+            <span>Track shipment</span>
+          </button>
+        </form>
+
+        <!-- Quick Sample Tracking Chips -->
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-body text-body-sm text-on-surface-variant">Recent shipments:</span>
+          <button type="button" onclick="loadTracking(&#39;TRK-992140-AN&#39;)" class="h-9 px-4 rounded-full bg-surface-container-low border border-outline-variant/60 font-mono text-mono-sm text-on-surface hover:border-primary transition-colors">
+            TRK-992140-AN · Atelier Noor
+          </button>
+          <button type="button" onclick="loadTracking(&#39;TRK-441088-AG&#39;)" class="h-9 px-4 rounded-full bg-surface-container-low border border-outline-variant/60 font-mono text-mono-sm text-on-surface hover:border-primary transition-colors">
+            TRK-441088-AG · Aura Gold Studio
+          </button>
+          <button type="button" onclick="loadTracking(&#39;TRK-773201-SF&#39;)" class="h-9 px-4 rounded-full bg-surface-container-low border border-outline-variant/60 font-mono text-mono-sm text-on-surface hover:border-primary transition-colors">
+            TRK-773201-SF · Solis Footwear
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Tracking Result -->
+      <section id="tracking-result" aria-label="Shipment progress" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Populated by JS -->
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/60 mt-12">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="../assets/brand.png" alt="Waplly" class="h-8 w-auto object-contain rounded-sm">
+          <span class="font-body text-body-sm text-on-surface-variant">Multi-Vendor WhatsApp Marketplace</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant">© 2026 Waplly Marketplace · UI Prototype</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const SHIPMENTS = {
+      'TRK-992140-AN': {
+        trackingId: 'TRK-992140-AN',
+        orderId: 'WPL-84920',
+        store: 'Atelier Noor',
+        storeImage: 'https://lh3.googleusercontent.com/aida/ALJJyrARbOYM8tmzCL_7nsYaB_TaQiMUV4LKSSMmtl-RKj9LzVlCtT-7lc9pmJaiFkQPjys-9CxirhUf8UJhUtWxyiYG3dYGAMwT4UGRVPGWCVfNtUF-FszmTtuGcUFEskvXqXxeLckRzTQxjBD-1iHyNWcj_0wSbl2Id98HQzgL10Vo47JJ9VZLDe510_KpMBbVnB1D417WYn5sr2ICKRqTuYyVfqkrzhhe6cj7dWkTR4qS_5DvnzxdJ-MjAQ',
+        courier: 'DHL Express',
+        statusBadge: 'In Transit',
+        eta: 'Today, 4:00 PM – 7:00 PM',
+        currentHub: 'Arrived at Midtown Distribution Hub',
+        updatedAt: 'Updated 22 mins ago',
+        item: {
+          name: 'Silk Wrap Midi Dress',
+          variant: 'Size M · Emerald',
+          price: '$118.00',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrARbOYM8tmzCL_7nsYaB_TaQiMUV4LKSSMmtl-RKj9LzVlCtT-7lc9pmJaiFkQPjys-9CxirhUf8UJhUtWxyiYG3dYGAMwT4UGRVPGWCVfNtUF-FszmTtuGcUFEskvXqXxeLckRzTQxjBD-1iHyNWcj_0wSbl2Id98HQzgL10Vo47JJ9VZLDe510_KpMBbVnB1D417WYn5sr2ICKRqTuYyVfqkrzhhe6cj7dWkTR4qS_5DvnzxdJ-MjAQ'
+        },
+        steps: [
+          { title: 'Order confirmed on WhatsApp', time: 'Dec 1 · 10:14 AM', detail: 'Atelier Noor confirmed stock & size M.', done: true, current: false },
+          { title: 'Packed by store', time: 'Dec 1 · 2:40 PM', detail: 'Courier label TRK-992140-AN added by store owner.', done: true, current: false },
+          { title: 'In transit with DHL Express', time: 'Dec 2 · 8:55 AM', detail: 'Arrived at Midtown Distribution Hub, en route to you.', done: true, current: true },
+          { title: 'Delivered', time: 'Expected today', detail: 'Signature or doorstep drop-off.', done: false, current: false }
+        ]
+      },
+      'TRK-441088-AG': {
+        trackingId: 'TRK-441088-AG',
+        orderId: 'WPL-84815',
+        store: 'Aura Gold Studio',
+        storeImage: 'https://lh3.googleusercontent.com/aida/ALJJyrAmJpVGBvfg_1TJzUOkkhLVQR6VZ3cjpCiFZCBs6flHdssuLzzkqPJZ-h2JLZZmysMc95BimNOe26xFFdsSWf92DBdmcuIBUVrMHGVb1msdIP9Km_B-Mm2bejc1FopcDuiRXThcWUD86XbhX8e9DhifMruC90W3yGnDv2ujkM8UCUO0xbGuSZX3ZnT8DfRK9Lbw5hkARLdcbUDXokEIDD7xHPcR99PWBMpqrQBJpsk4y91leHwEWN--',
+        courier: 'FedEx Priority',
+        statusBadge: 'Out for Delivery',
+        eta: 'Arriving within 2 hours',
+        currentHub: 'With local courier · Downtown Route 4',
+        updatedAt: 'Updated 8 mins ago',
+        item: {
+          name: '18k Vermeil Hoops',
+          variant: '22mm · Gold Vermeil',
+          price: '$64.00',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAmJpVGBvfg_1TJzUOkkhLVQR6VZ3cjpCiFZCBs6flHdssuLzzkqPJZ-h2JLZZmysMc95BimNOe26xFFdsSWf92DBdmcuIBUVrMHGVb1msdIP9Km_B-Mm2bejc1FopcDuiRXThcWUD86XbhX8e9DhifMruC90W3yGnDv2ujkM8UCUO0xbGuSZX3ZnT8DfRK9Lbw5hkARLdcbUDXokEIDD7xHPcR99PWBMpqrQBJpsk4y91leHwEWN--'
+        },
+        steps: [
+          { title: 'Order confirmed on WhatsApp', time: 'Nov 30 · 4:20 PM', detail: 'Gift box note confirmed in chat.', done: true, current: false },
+          { title: 'Packed by store', time: 'Dec 1 · 11:05 AM', detail: 'Courier tracking TRK-441088-AG assigned.', done: true, current: false },
+          { title: 'In transit with FedEx Priority', time: 'Dec 1 · 9:30 PM', detail: 'Cleared regional sorting facility.', done: true, current: false },
+          { title: 'Out for delivery', time: 'Dec 2 · 9:45 AM', detail: 'With local courier on Downtown Route 4.', done: true, current: true }
+        ]
+      },
+      'TRK-773201-SF': {
+        trackingId: 'TRK-773201-SF',
+        orderId: 'WPL-84702',
+        store: 'Solis Footwear',
+        storeImage: 'https://lh3.googleusercontent.com/aida/ALJJyrAU-bcyBvrnQGs4c-x2NqPYyfFh7r1Y_pZ-G-kjSotj-SFu5KfLaDl_ur-0ITBSks9g8fQWOMO8gN9CvI3C3SfpNXGfveNgp2IYg9MeBqbrXFL4VcTmh1Nbc8NAn-dqnMenBMOzHNzCOFvBuwsiqEc5rrM_CPrkAbN0xeH8-vIR9fr5soHQ_ehVTnd6ohO4RTkl4BrEOfUZJAY8PCjvO1l_wzaqMtmIoY9XFNaPVMy215WdIvj56kw6xVnZ5w',
+        courier: 'BlueDart Courier',
+        statusBadge: 'Delivered',
+        eta: 'Delivered Dec 1 · 3:18 PM',
+        currentHub: 'Signed by Amara Vance',
+        updatedAt: 'Completed',
+        item: {
+          name: 'Woven Leather Mules',
+          variant: 'EU 38 · Cognac Tan',
+          price: '$135.00',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAU-bcyBvrnQGs4c-x2NqPYyfFh7r1Y_pZ-G-kjSotj-SFu5KfLaDl_ur-0ITBSks9g8fQWOMO8gN9CvI3C3SfpNXGfveNgp2IYg9MeBqbrXFL4VcTmh1Nbc8NAn-dqnMenBMOzHNzCOFvBuwsiqEc5rrM_CPrkAbN0xeH8-vIR9fr5soHQ_ehVTnd6ohO4RTkl4BrEOfUZJAY8PCjvO1l_wzaqMtmIoY9XFNaPVMy215WdIvj56kw6xVnZ5w'
+        },
+        steps: [
+          { title: 'Order confirmed on WhatsApp', time: 'Nov 29 · 1:10 PM', detail: 'Half-size fit confirmed by Solis Footwear.', done: true, current: false },
+          { title: 'Packed by store', time: 'Nov 30 · 10:00 AM', detail: 'Courier tracking TRK-773201-SF uploaded.', done: true, current: false },
+          { title: 'In transit with BlueDart Courier', time: 'Nov 30 · 6:45 PM', detail: 'Dispatched from studio warehouse.', done: true, current: false },
+          { title: 'Delivered', time: 'Dec 1 · 3:18 PM', detail: 'Handed to recipient at Mercer St.', done: true, current: true }
+        ]
+      }
+    };
+
+    const resultEl = document.getElementById('tracking-result');
+    const inputEl = document.getElementById('tracking-input');
+
+    function renderShipment(code) {
+      const key = code.trim().toUpperCase();
+      const data = SHIPMENTS[key] || Object.values(SHIPMENTS).find(s => s.orderId === key);
+
+      if (!data) {
+        resultEl.innerHTML = `
+          <div class="lg:col-span-12 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-10 text-center flex flex-col items-center gap-3">
+            <span class="material-symbols-outlined text-outline text-[40px]">package_2</span>
+            <h2 class="font-headline text-headline-md text-on-surface">Tracking ID not found</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Check the tracking number shared by the store owner or try one of the sample IDs above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      resultEl.innerHTML = `
+        <!-- Left: Timeline -->
+        <div class="lg:col-span-8 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 md:p-8 shadow-sm flex flex-col gap-6">
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-outline-variant/50">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono text-mono-md text-on-surface tabular-nums">${data.trackingId}</span>
+                <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">${data.statusBadge}</span>
+              </div>
+              <p class="font-title text-title-md text-on-surface">${data.currentHub}</p>
+              <p class="font-body text-body-sm text-on-surface-variant">${data.courier} · ${data.updatedAt}</p>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="font-label text-label-sm text-on-surface-variant">Estimated Delivery</span>
+              <p class="font-title text-title-md text-primary">${data.eta}</p>
+            </div>
+          </div>
+
+          <ol class="flex flex-col gap-6">
+            ${data.steps.map((step, i) => `
+              <li class="flex items-start gap-4">
+                <div class="flex flex-col items-center">
+                  <div class="w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 ${step.current ? 'bg-primary text-on-primary ring-4 ring-primary/15' : step.done ? 'bg-surface-variant text-primary' : 'bg-surface-container-low text-outline'}">
+                    <span class="material-symbols-outlined text-[18px]">${step.done ? 'check' : 'radio_button_unchecked'}</span>
+                  </div>
+                  ${i < data.steps.length - 1 ? `<div class="w-0.5 h-8 mt-1 ${step.done ? 'bg-primary/40' : 'bg-outline-variant/60'}"></div>` : ''}
+                </div>
+                <div class="flex-1 pt-0.5 flex flex-col gap-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-title text-title-md ${step.done ? 'text-on-surface' : 'text-on-surface-variant'}">${step.title}</h3>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${step.time}</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant">${step.detail}</p>
+                </div>
+              </li>
+            `).join('')}
+          </ol>
+        </div>
+
+        <!-- Right: Store & Shipment Details -->
+        <aside class="lg:col-span-4 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-5">
+          <div class="flex items-center gap-3 pb-4 border-b border-outline-variant/50">
+            <img src="${data.storeImage}" alt="${data.store}" class="w-12 h-12 rounded-full object-cover bg-surface-container-low border border-outline-variant/50 shrink-0" />
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">${data.store}</h2>
+              <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Order ${data.orderId}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <img src="${data.item.image}" alt="${data.item.name}" class="w-16 h-20 rounded-md object-cover bg-surface-container-low shrink-0" />
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <p class="font-title text-title-md text-on-surface truncate">${data.item.name}</p>
+              <p class="font-body text-body-sm text-on-surface-variant">${data.item.variant}</p>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums">${data.item.price}</p>
+            </div>
+          </div>
+
+          <a
+            href="customer_store_listing.html"
+            class="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-md hover:bg-primary transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span>Ask ${data.store} on WhatsApp</span>
+          </a>
+        </aside>
+      `;
+    }
+
+    window.loadTracking = function(code) {
+      inputEl.value = code;
+      renderShipment(code);
+    };
+
+    document.getElementById('tracker-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      renderShipment(inputEl.value);
+    });
+
+    renderShipment('TRK-992140-AN');
+  </script>
+
+
+</body></html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Management — Waplly Admin</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="admin_dashboard.html" class="flex items-center gap-2.5 rounded-md">
+            <img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Admin</span>
+          </a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin modules" class="flex flex-col gap-1.5">
+          <a href="admin_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="admin_vendors.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span>Vendors</span>
+          </a>
+          <a href="admin_stores.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+            <span>Stores</span>
+          </a>
+          <a href="admin_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Customers</span>
+          </a>
+          <a href="admin_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span>Orders</span>
+          </a>
+          <a href="admin_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span>Products</span>
+          </a>
+          <a href="admin_subscriptions.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span>Subscriptions</span>
+          </a>
+          <a href="admin_platform_settings.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Platform Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-3">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>View Marketplace</span>
+        </a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Store Management</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Store approvals, URLs, WhatsApp numbers, customization &amp; performance</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-sm">RA</div>
+            <span class="font-label text-label-md text-on-surface hidden sm:inline">Raza Ali</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <input id="store-search" type="search" placeholder="Search store name, URL, or WhatsApp..." class="h-10 px-4 rounded-full bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface">
+            <select id="store-cat-filter" aria-label="Filter store category" class="h-10 rounded-full bg-surface-container-lowest border border-outline-variant pl-4 pr-8 font-label text-label-md text-on-surface">
+              <option value="all">Category: All</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Jewellery">Jewellery</option>
+              <option value="Makeup">Makeup</option>
+              <option value="Footwear">Footwear</option>
+            </select>
+          </div>
+          <span id="store-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Showing 4 stores</span>
+        </div>
+
+        <div id="stores-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="admin-toast" role="status" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-full bg-inverse-surface text-inverse-on-surface font-label text-label-md shadow-lg"></div>
+
+  <script>
+    const stores = [
+      { id: 'st1', name: 'Atelier Noor', category: 'Clothing', whatsapp: '+1 XXX XXX XXXX', url: 'waply.shop/atelier-noor', custom: 'Published', products: 42, perf: '$18,420 · 4.9★', active: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrARbOYM8tmzCL_7nsYaB_TaQiMUV4LKSSMmtl-RKj9LzVlCtT-7lc9pmJaiFkQPjys-9CxirhUf8UJhUtWxyiYG3dYGAMwT4UGRVPGWCVfNtUF-FszmTtuGcUFEskvXqXxeLckRzTQxjBD-1iHyNWcj_0wSbl2Id98HQzgL10Vo47JJ9VZLDe510_KpMBbVnB1D417WYn5sr2ICKRqTuYyVfqkrzhhe6cj7dWkTR4qS_5DvnzxdJ-MjAQ' },
+      { id: 'st2', name: 'Aura Gold Studio', category: 'Jewellery', whatsapp: '+1 XXX XXX XXXX', url: 'waply.shop/aura-gold', custom: 'Published', products: 28, perf: '$12,680 · 4.8★', active: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAmJpVGBvfg_1TJzUOkkhLVQR6VZ3cjpCiFZCBs6flHdssuLzzkqPJZ-h2JLZZmysMc95BimNOe26xFFdsSWf92DBdmcuIBUVrMHGVb1msdIP9Km_B-Mm2bejc1FopcDuiRXThcWUD86XbhX8e9DhifMruC90W3yGnDv2ujkM8UCUO0xbGuSZX3ZnT8DfRK9Lbw5hkARLdcbUDXokEIDD7xHPcR99PWBMpqrQBJpsk4y91leHwEWN--' },
+      { id: 'st3', name: 'Velvet Dew Beauty', category: 'Makeup', whatsapp: '+1 XXX XXX XXXX', url: 'waply.shop/velvet-dew', custom: 'Published', products: 19, perf: '$9,840 · 5.0★', active: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCmwar01n5EXIqowR05vEm_2zIk66BYpBAnuwTmt79cWKaUpju7xgLrD8EY2aqy_mCCwDqnp7zcADgZcuhfapu4NL0NrNlQH_5MWXs22WpVRKrOK2GHEAeoUhNV8stHjbnXQIGRJZot5zs5hChs706nFNzxFKdN_IwRdziVLrgte_UDGK6T_OD7mUMR5r8NPHnLHnGkHDJw0uiW_mYsEiyqwHHxkeKZgHsF18RFfAgWA5A5tnLz' },
+      { id: 'st4', name: 'Solis Footwear', category: 'Footwear', whatsapp: '+1 XXX XXX XXXX', url: 'waply.shop/solis-shoes', custom: 'Pending Review', products: 24, perf: '$15,940 · 4.9★', active: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAU-bcyBvrnQGs4c-x2NqPYyfFh7r1Y_pZ-G-kjSotj-SFu5KfLaDl_ur-0ITBSks9g8fQWOMO8gN9CvI3C3SfpNXGfveNgp2IYg9MeBqbrXFL4VcTmh1Nbc8NAn-dqnMenBMOzHNzCOFvBuwsiqEc5rrM_CPrkAbN0xeH8-vIR9fr5soHQ_ehVTnd6ohO4RTkl4BrEOfUZJAY8PCjvO1l_wzaqMtmIoY9XFNaPVMy215WdIvj56kw6xVnZ5w' }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('admin-toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function renderStores() {
+      const q = (document.getElementById('store-search').value || '').toLowerCase();
+      const cat = document.getElementById('store-cat-filter').value;
+      const list = stores.filter(s => (cat === 'all' || s.category === cat) && (!q || s.name.toLowerCase().includes(q) || s.url.toLowerCase().includes(q) || s.whatsapp.includes(q)));
+      document.getElementById('store-count').textContent = `Showing ${list.length} stores`;
+
+      document.getElementById('stores-grid').innerHTML = list.map(s => `
+        <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="${s.img}" alt="${s.name}" class="w-12 h-12 rounded-full object-cover shrink-0 border border-outline-variant/50" />
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">${s.name}</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">${s.category} · ${s.products} products</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full ${s.active ? 'bg-surface-variant text-primary' : 'bg-warning-container text-on-warning-container'} font-label text-label-sm">${s.active ? 'Active' : 'Pending Approval'}</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-lg bg-surface-container-low font-mono text-mono-sm text-on-surface-variant">
+            <span>WA: ${s.whatsapp}</span>
+            <span>URL: ${s.url}</span>
+            <span>Customization: ${s.custom}</span>
+            <span>Performance: ${s.perf}</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-variant/40">
+            <a href="vendor_personal_store.html" class="font-label text-label-md text-primary hover:underline">Preview Storefront</a>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="editUrl('${s.id}')" class="px-3.5 py-1.5 rounded-full border border-outline-variant text-on-surface font-label text-label-sm">Manage URL</button>
+              <button type="button" onclick="toggleStore('${s.id}')" class="px-4 py-1.5 rounded-full ${s.active ? 'bg-surface-container-low text-on-surface' : 'bg-primary text-on-primary'} font-label text-label-sm">${s.active ? 'Deactivate' : 'Approve & Activate'}</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    window.toggleStore = (id) => {
+      const s = stores.find(x => x.id === id);
+      if (!s) return;
+      s.active = !s.active;
+      s.custom = s.active ? 'Published' : 'Paused';
+      renderStores();
+      showToast(`${s.name} ${s.active ? 'approved & activated' : 'deactivated'}`);
+    };
+
+    window.editUrl = (id) => {
+      const s = stores.find(x => x.id === id);
+      if (s) showToast(`Custom URL verified: https://${s.url}`);
+    };
+
+    document.getElementById('store-search').addEventListener('input', renderStores);
+    document.getElementById('store-cat-filter').addEventListener('change', renderStores);
+
+    const sidebar = document.getElementById('admin-sidebar');
+    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); sidebarBackdrop.classList.remove('hidden'); });
+    const closeSidebar = () => { sidebar.classList.add('-translate-x-full'); sidebarBackdrop.classList.add('hidden'); };
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+    sidebarBackdrop.addEventListener('click', closeSidebar);
+
+    renderStores();
+  </script>
+
+
+</body></html>

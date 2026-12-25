@@ -16,8 +16,9 @@
           </a>
           <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6">
             <a href="#discover" class="font-label text-label-lg text-primary border-b-2 border-primary pb-1">Discover</a>
-            <a href="#stores" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Stores</a>
+            <a href="pages/customer_store_listing.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Stores</a>
             <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">WhatsApp Ordering</a>
+            <a href="pages/customer_order_tracker.html" class="font-label text-label-lg">Track order</a>
           </nav>
         </div>
 
@@ -67,7 +68,7 @@
               <span>Shop new arrivals</span>
             </a>
             <!-- COMPONENT: button-secondary -->
-            <a href="#stores" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+            <a href="pages/customer_store_listing.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
               <span>Browse stores</span>
             </a>
           </div>
@@ -237,7 +238,7 @@
           <strong class="text-primary text-2xl tracking-tight">Waplly</strong>
           <span class="font-body text-body-sm text-on-surface-variant">Multi-Vendor WhatsApp Marketplace</span>
         </div>
-        <p class="font-body text-body-sm text-on-surface-variant">© 2026 Waplly Marketplace · UI Prototype</p>
+        <p class="font-body text-body-sm text-on-surface-variant"><a href="pages/welcome.html">Sign up</a> · <a href="pages/customer_dashboard.html">Customer</a> · <a href="pages/vendor_dashboard.html">Vendor</a> · <a href="pages/admin_dashboard.html">Admin</a> · <a href="pages/customer_order_tracker.html">Track order</a> · Demo</p>
       </div>
     </footer>
 
@@ -264,7 +265,7 @@
         <span class="font-title text-title-md text-on-surface">Estimated Subtotal</span>
         <span id="cart-subtotal" class="font-mono text-mono-md text-on-surface tabular-nums">$182.00</span>
       </div>
-      <button type="button" id="whatsapp-checkout-btn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+      <a href="pages/cart_whatsapp_order.html" class="text-primary text-center font-semibold">View bag &amp; delivery details →</a><button type="button" id="whatsapp-checkout-btn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
         <span>Order via WhatsApp</span>
       </button>
@@ -278,5 +279,5 @@
     </div>
   </aside>
 
-<dialog><button onclick="this.parentNode.close()" class="float-right">✕</button><h2 class="font-headline text-headline-md">Waplly accounts</h2><p>Customer and seller sign-in with Google or phone is coming soon.</p></dialog>
+<script src="catalog.js"></script>
 <script src="app.js"></script></body></html>

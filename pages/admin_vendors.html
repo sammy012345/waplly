@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Management — Waplly Admin</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Shared Admin Sidebar -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="admin_dashboard.html" class="flex items-center gap-2.5 rounded-md">
+            <img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Admin</span>
+          </a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin modules" class="flex flex-col gap-1.5">
+          <a href="admin_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="admin_vendors.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span>Vendors</span>
+          </a>
+          <a href="admin_stores.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+            <span>Stores</span>
+          </a>
+          <a href="admin_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Customers</span>
+          </a>
+          <a href="admin_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span>Orders</span>
+          </a>
+          <a href="admin_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span>Products</span>
+          </a>
+          <a href="admin_subscriptions.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span>Subscriptions</span>
+          </a>
+          <a href="admin_platform_settings.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Platform Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-3">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>View Marketplace</span>
+        </a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Vendor Management</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Approvals, KYC verification, subscriptions, login activity &amp; controls</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-sm">RA</div>
+            <span class="font-label text-label-md text-on-surface hidden sm:inline">Raza Ali</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <!-- Summary Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Total Vendors</span>
+            <p class="font-mono text-headline-sm text-on-surface tabular-nums">148</p>
+          </article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Active Vendors</span>
+            <p class="font-mono text-headline-sm text-primary tabular-nums">132</p>
+          </article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Pending KYC / Approval</span>
+            <p class="font-mono text-headline-sm text-warning tabular-nums">9</p>
+          </article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Password Reset Requests</span>
+            <p class="font-mono text-headline-sm text-on-surface tabular-nums">2</p>
+          </article>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <input id="vendor-search" type="search" placeholder="Search vendor, owner, or email..." class="h-10 px-4 rounded-full bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-primary/20">
+            <select id="vendor-status-filter" aria-label="Filter vendor status" class="h-10 rounded-full bg-surface-container-lowest border border-outline-variant pl-4 pr-8 font-label text-label-md text-on-surface">
+              <option value="all">Status: All</option>
+              <option value="Active">Active</option>
+              <option value="Pending">Pending Approval</option>
+              <option value="Suspended">Suspended / Blocked</option>
+            </select>
+          </div>
+          <span id="vendor-count-label" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Showing 5 vendors</span>
+        </div>
+
+        <!-- Vendors Table -->
+        <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/60 bg-surface-container-low font-label text-label-sm text-on-surface-variant">
+                <th class="py-3.5 px-4">Vendor &amp; Owner</th>
+                <th class="py-3.5 px-4">KYC Status</th>
+                <th class="py-3.5 px-4">Subscription</th>
+                <th class="py-3.5 px-4">Sales &amp; Orders</th>
+                <th class="py-3.5 px-4">Login Activity</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="vendors-tbody" class="divide-y divide-outline-variant/40 font-body text-body-sm"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Vendor Profile, Sales Report & Order History Modal -->
+  <div id="detail-modal-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden" aria-hidden="true"></div>
+  <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xl p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline-variant/50 pb-3">
+        <h2 id="detail-modal-title" class="font-headline text-headline-md text-on-surface">Vendor Profile</h2>
+        <button type="button" onclick="closeModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-surface-container-low inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div id="detail-modal-body" class="flex flex-col gap-4 font-body text-body-md text-on-surface-variant"></div>
+    </div>
+  </div>
+
+  <div id="admin-toast" role="status" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-full bg-inverse-surface text-inverse-on-surface font-label text-label-md shadow-lg"></div>
+
+  <script>
+    const vendors = [
+      { id: 'v1', name: 'Atelier Noor', owner: 'Noor Al-Mansoor', email: 'noor@example.com', kyc: 'Verified', plan: 'Premium (Yearly)', sales: '$18,420', orders: 142, login: '12 mins ago · Chrome', status: 'Active', resetReq: false },
+      { id: 'v2', name: 'Aura Gold Studio', owner: 'Meera Kapoor', email: 'meera@example.com', kyc: 'Verified', plan: 'Basic (Monthly)', sales: '$12,680', orders: 196, login: '1 hr ago · iOS Safari', status: 'Active', resetReq: true },
+      { id: 'v3', name: 'Zayra Essentials', owner: 'Zayra Khan', email: 'zayra@example.com', kyc: 'Pending', plan: 'Free Plan', sales: '$0', orders: 0, login: 'Today, 9:10 AM', status: 'Pending', resetReq: false },
+      { id: 'v4', name: 'Velvet Dew Beauty', owner: 'Hana Lim', email: 'hana@example.com', kyc: 'Verified', plan: 'Premium (Monthly)', sales: '$9,840', orders: 215, login: '35 mins ago · macOS', status: 'Active', resetReq: false },
+      { id: 'v5', name: 'Solis Footwear', owner: 'Elena Solis', email: 'elena@example.com', kyc: 'Verified', plan: 'Basic (Expired)', sales: '$15,940', orders: 118, login: '3 days ago', status: 'Suspended', resetReq: true }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('admin-toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function renderVendors() {
+      const q = (document.getElementById('vendor-search').value || '').toLowerCase();
+      const sf = document.getElementById('vendor-status-filter').value;
+      const list = vendors.filter(v => (sf === 'all' || v.status === sf) && (!q || v.name.toLowerCase().includes(q) || v.owner.toLowerCase().includes(q) || v.email.toLowerCase().includes(q)));
+      document.getElementById('vendor-count-label').textContent = `Showing ${list.length} vendors`;
+
+      document.getElementById('vendors-tbody').innerHTML = list.map(v => `
+        <tr>
+          <td class="py-3.5 px-4">
+            <p class="font-title text-title-md text-on-surface">${v.name}</p>
+            <p class="font-body text-body-sm text-on-surface-variant">${v.owner} · ${v.email}</p>
+          </td>
+          <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full ${v.kyc === 'Verified' ? 'bg-surface-variant text-primary' : v.kyc === 'Rejected' ? 'bg-error-container text-on-error-container' : 'bg-warning-container text-on-warning-container'} font-label text-label-sm">${v.kyc}</span></td>
+          <td class="py-3.5 px-4 font-label text-label-sm">${v.plan}</td>
+          <td class="py-3.5 px-4 font-mono tabular-nums">${v.sales} · ${v.orders}</td>
+          <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface-variant">${v.login}</td>
+          <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full ${v.status === 'Active' ? 'bg-surface-variant text-primary' : v.status === 'Pending' ? 'bg-secondary-container text-on-secondary-container' : 'bg-error-container text-on-error-container'} font-label text-label-sm">${v.status}</span></td>
+          <td class="py-3.5 px-4">
+            <div class="flex flex-wrap items-center gap-2">
+              ${v.status === 'Pending' ? `
+                <button type="button" onclick="setStatus('${v.id}', 'Active', 'Verified')" class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">Approve</button>
+                <button type="button" onclick="setStatus('${v.id}', 'Suspended', 'Rejected')" class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Reject</button>
+              ` : `
+                <button type="button" onclick="setStatus('${v.id}', '${v.status === 'Suspended' ? 'Active' : 'Suspended'}')" class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-surface-container">${v.status === 'Suspended' ? 'Activate' : 'Suspend'}</button>
+              `}
+              <button type="button" onclick="openProfile('${v.id}')" class="px-3 py-1 rounded-full border border-outline-variant text-primary font-label text-label-sm">Profile &amp; Orders</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.setStatus = (id, status, kyc) => {
+      const v = vendors.find(x => x.id === id);
+      if (!v) return;
+      v.status = status;
+      if (kyc) v.kyc = kyc;
+      renderVendors();
+      showToast(`${v.name} updated to ${status}`);
+    };
+
+    window.openProfile = (id) => {
+      const v = vendors.find(x => x.id === id);
+      if (!v) return;
+      document.getElementById('detail-modal-title').textContent = `${v.name} — Vendor Profile`;
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="grid grid-cols-2 gap-3 p-4 rounded-lg bg-surface-container-low text-on-surface font-body text-body-sm">
+          <div><span class="text-on-surface-variant">Owner:</span> <strong>${v.owner}</strong></div>
+          <div><span class="text-on-surface-variant">KYC:</span> <strong>${v.kyc}</strong></div>
+          <div><span class="text-on-surface-variant">Subscription:</span> <strong>${v.plan}</strong></div>
+          <div><span class="text-on-surface-variant">Sales Report:</span> <strong class="font-mono">${v.sales} (${v.orders} orders)</strong></div>
+          <div class="col-span-2"><span class="text-on-surface-variant">Last Login:</span> <strong class="font-mono">${v.login}</strong></div>
+        </div>
+        <div>
+          <p class="font-label text-label-sm text-on-surface mb-2">Recent Order History</p>
+          <div class="rounded-lg border border-outline-variant/50 divide-y divide-outline-variant/40 text-body-sm">
+            <div class="p-2.5 flex justify-between"><span class="font-mono">WPL-84920 · Amara Vance</span><span class="font-mono">$118.00</span></div>
+            <div class="p-2.5 flex justify-between"><span class="font-mono">WPL-84815 · Sana Tariq</span><span class="font-mono">$142.00</span></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="vendor_personal_store.html" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Preview Store</a>
+          <button type="button" onclick="showToast('Password reset link sent to ${v.email}')" class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md">Send Password Reset</button>
+        </div>
+      `;
+      document.getElementById('detail-modal-backdrop').classList.remove('hidden');
+      document.getElementById('detail-modal').classList.remove('hidden');
+      document.getElementById('detail-modal').classList.add('flex');
+    };
+
+    window.closeModal = () => {
+      document.getElementById('detail-modal-backdrop').classList.add('hidden');
+      document.getElementById('detail-modal').classList.add('hidden');
+      document.getElementById('detail-modal').classList.remove('flex');
+    };
+
+    document.getElementById('vendor-search').addEventListener('input', renderVendors);
+    document.getElementById('vendor-status-filter').addEventListener('change', renderVendors);
+
+    const sidebar = document.getElementById('admin-sidebar');
+    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); sidebarBackdrop.classList.remove('hidden'); });
+    const closeSidebar = () => { sidebar.classList.add('-translate-x-full'); sidebarBackdrop.classList.add('hidden'); };
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+    sidebarBackdrop.addEventListener('click', closeSidebar);
+
+    renderVendors();
+  </script>
+
+
+</body></html>

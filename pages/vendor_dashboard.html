@@ -1,0 +1,725 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Dashboard — Atelier Noor | Waplly</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Vendor Sidebar -->
+    <aside id="vendor-sidebar" aria-label="Vendor navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="../index.html" class="flex items-center gap-2.5 rounded-md">
+            <img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Vendor</span>
+          </a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <!-- 8 Vendor Modules -->
+        <nav aria-label="Vendor modules" class="flex flex-col gap-1.5">
+          <a href="vendor_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="vendor_store_management.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+            <span>Store Management</span>
+          </a>
+          <a href="vendor_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span>Products</span>
+          </a>
+          <a href="vendor_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span>Orders</span>
+          </a>
+          <a href="vendor_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Customers</span>
+          </a>
+          <a href="vendor_marketing_tools.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+            <span>Marketing Tools</span>
+          </a>
+          <a href="vendor_reports_analytics.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span>Reports &amp; Analytics</span>
+          </a>
+          <a href="vendor_subscription_account.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">card_membership</span>
+            <span>Subscription &amp; Account</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-2.5">
+        <a href="vendor_personal_store.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>Preview My Store</span>
+        </a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+            <div>
+              <h1 id="v-topbar-title" class="font-headline text-headline-md text-on-surface">Vendor Overview</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Atelier Noor · waply.store/atelier-noor</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-sm whitespace-nowrap">
+              <span class="w-2 h-2 rounded-full bg-primary"></span>
+              <span>Store Published</span>
+            </span>
+            <div class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60">
+              <div class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-sm">AN</div>
+              <span class="font-label text-label-md text-on-surface hidden sm:inline">Noor Jahan</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 max-w-[1440px] w-full mx-auto">
+
+        <!-- ==================== A. VENDOR OVERVIEW ==================== -->
+        <section id="panel-overview" class="v-panel flex flex-col gap-6">
+          <!-- 10 KPI Metrics Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-stretch">
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Total Products</span>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">48</p>
+            </article>
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Active Products</span>
+              <p class="font-mono text-headline-sm text-primary tabular-nums">42</p>
+            </article>
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Total Orders</span>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">1,284</p>
+            </article>
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">New Orders</span>
+              <p class="font-mono text-headline-sm text-primary tabular-nums">14</p>
+            </article>
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Pending Orders</span>
+              <p class="font-mono text-headline-sm text-warning tabular-nums">9</p>
+            </article>
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Completed Orders</span>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">1,236</p>
+            </article>
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Total Sales</span>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">$64,820</p>
+            </article>
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Monthly Sales</span>
+              <p class="font-mono text-headline-sm text-primary tabular-nums">$8,940</p>
+            </article>
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Store Visitors</span>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">12.4K</p>
+            </article>
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">WhatsApp Clicks</span>
+              <p class="font-mono text-headline-sm text-primary tabular-nums">2,190</p>
+            </article>
+          </div>
+
+          <!-- 6 Dashboard Charts -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <!-- Chart 1: Daily Sales -->
+            <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-lg text-on-surface">Daily Sales (7d)</h2>
+                <span class="font-mono text-label-sm text-primary">+14.2%</span>
+              </div>
+              <div class="h-36 flex items-end gap-2 pt-2">
+                <div class="flex-1 bg-primary/25 rounded-t-md h-[45%]"></div>
+                <div class="flex-1 bg-primary/40 rounded-t-md h-[62%]"></div>
+                <div class="flex-1 bg-primary/35 rounded-t-md h-[54%]"></div>
+                <div class="flex-1 bg-primary/60 rounded-t-md h-[74%]"></div>
+                <div class="flex-1 bg-primary/55 rounded-t-md h-[68%]"></div>
+                <div class="flex-1 bg-primary/80 rounded-t-md h-[88%]"></div>
+                <div class="flex-1 bg-primary rounded-t-md h-[96%]"></div>
+              </div>
+              <div class="flex justify-between font-mono text-label-sm text-on-surface-variant">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+            </article>
+
+            <!-- Chart 2: Monthly Revenue -->
+            <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-lg text-on-surface">Monthly Revenue</h2>
+                <span class="font-mono text-label-sm text-primary">$8,940</span>
+              </div>
+              <svg viewBox="0 0 280 110" class="w-full h-36 overflow-visible">
+                <polyline fill="none" stroke="#1b5e43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="10,90 55,75 100,82 145,52 190,44 235,28 270,18"></polyline>
+                <circle cx="270" cy="18" r="5" fill="#1b5e43"></circle>
+              </svg>
+              <div class="flex justify-between font-mono text-label-sm text-on-surface-variant">
+                <span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+              </div>
+            </article>
+
+            <!-- Chart 3: Order Growth -->
+            <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-lg text-on-surface">Order Growth</h2>
+                <span class="font-mono text-label-sm text-primary">+21%</span>
+              </div>
+              <div class="h-36 flex items-end gap-2 pt-2">
+                <div class="flex-1 bg-secondary-container rounded-t-md h-[38%]"></div>
+                <div class="flex-1 bg-secondary-container rounded-t-md h-[48%]"></div>
+                <div class="flex-1 bg-secondary-container rounded-t-md h-[56%]"></div>
+                <div class="flex-1 bg-secondary-container rounded-t-md h-[65%]"></div>
+                <div class="flex-1 bg-primary/70 rounded-t-md h-[79%]"></div>
+                <div class="flex-1 bg-primary rounded-t-md h-[92%]"></div>
+              </div>
+              <div class="flex justify-between font-mono text-label-sm text-on-surface-variant">
+                <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+              </div>
+            </article>
+
+            <!-- Chart 4: Product Performance -->
+            <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-3">
+              <h2 class="font-headline text-title-lg text-on-surface">Product Performance</h2>
+              <div class="flex flex-col gap-2.5">
+                <div>
+                  <div class="flex justify-between text-body-sm mb-1"><span>Emerald Silk Dress</span><span class="font-mono">312 sold</span></div>
+                  <div class="h-2 rounded-full bg-surface-container-low"><div class="h-2 rounded-full bg-primary w-[88%]"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-body-sm mb-1"><span>Oatmeal Linen Co-ord</span><span class="font-mono">248 sold</span></div>
+                  <div class="h-2 rounded-full bg-surface-container-low"><div class="h-2 rounded-full bg-primary/80 w-[70%]"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-body-sm mb-1"><span>Baroque Pearl Choker</span><span class="font-mono">184 sold</span></div>
+                  <div class="h-2 rounded-full bg-surface-container-low"><div class="h-2 rounded-full bg-primary/60 w-[52%]"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Chart 5: Customer Growth -->
+            <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-lg text-on-surface">Customer Growth</h2>
+                <span class="font-mono text-label-sm text-primary">648 total</span>
+              </div>
+              <svg viewBox="0 0 280 110" class="w-full h-36 overflow-visible">
+                <polyline fill="none" stroke="#8a623a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="10,95 65,80 120,66 175,54 225,36 270,22"></polyline>
+                <circle cx="270" cy="22" r="5" fill="#8a623a"></circle>
+              </svg>
+              <div class="flex justify-between font-mono text-label-sm text-on-surface-variant">
+                <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+              </div>
+            </article>
+
+            <!-- Chart 6: Order Status Distribution -->
+            <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-3">
+              <h2 class="font-headline text-title-lg text-on-surface">Order Status Distribution</h2>
+              <div class="flex flex-col gap-2 text-body-sm">
+                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Delivered</span><span class="font-mono">96.2% (1,236)</span></div>
+                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span>Processing / Shipped</span><span class="font-mono">1.8% (23)</span></div>
+                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-error"></span>Cancelled / Refunded</span><span class="font-mono">2.0% (25)</span></div>
+              </div>
+              <div class="h-3 rounded-full overflow-hidden flex mt-auto">
+                <div class="bg-primary w-[96%]"></div>
+                <div class="bg-warning w-[2%]"></div>
+                <div class="bg-error w-[2%]"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== B. STORE MANAGEMENT ==================== -->
+        <section id="panel-store" class="v-panel hidden flex-col gap-6">
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Storefront Setup &amp; Publishing</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">URL: <span class="font-mono text-primary">waply.store/atelier-noor</span></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="vendor_personal_store.html" class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Store Preview</a>
+              <button type="button" id="publish-store-btn" class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Published (Click to Unpublish)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+              <h3 class="font-headline text-title-lg text-on-surface">Brand Identity &amp; Media</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center gap-3">
+                  <img src="../assets/brand.png" alt="Store Logo" class="w-12 h-12 rounded-md object-cover">
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface">Store Logo</p>
+                    <button type="button" class="font-label text-label-sm text-primary underline">Upload Logo</button>
+                  </div>
+                </div>
+                <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center gap-3">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBxLRWyIkXvWuOq3B2H4bkwQLmA2msCOU3UXK1lSTXsa32zJ_p67rZojUak3wFApXudMy_ysmdglCsO3fq0Wt08NZiD89DsMWXRh-uiWmK_U3-AajJELwpsf1swebGXrqsXTB_9Z_-3J7gCsmkfz_8S3PppvPQQSmxUKrXT2en19i9hIRVgAn7CS51bQVKLKiQLmlkhXvkX4oJPkuRPcYexAzeiytimtEZGDsZYYAhjvwQTeZR" alt="Cover Banner" class="w-12 h-12 rounded-md object-cover">
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface">Cover Banner</p>
+                    <button type="button" class="font-label text-label-sm text-primary underline">Upload Cover</button>
+                  </div>
+                </div>
+              </div>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Store Name</span>
+                <input type="text" value="Atelier Noor" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Store URL Slug</span>
+                <input type="text" value="waply.store/atelier-noor" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-mono text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Store Description</span>
+                <textarea rows="3" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm">Handcrafted silk, linen apparel, and everyday essentials delivered directly via WhatsApp ordering.</textarea>
+              </label>
+            </div>
+
+            <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+              <h3 class="font-headline text-title-lg text-on-surface">Contact, Timings &amp; Theme</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">WhatsApp Number</span>
+                  <input type="text" value="+91 XXXXX XXXXX" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">Contact Email</span>
+                  <input type="email" value="hello@example.com" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-body text-body-sm">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">Business Timings</span>
+                  <input type="text" value="Mon–Sat, 10 AM – 8 PM" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-body text-body-sm">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">Instagram / Social Link</span>
+                  <input type="text" value="@ateliernoor.official" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-body text-body-sm">
+                </label>
+              </div>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Store Address</span>
+                <input type="text" value="14 Khan Market, New Delhi 110003" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-body text-body-sm">
+              </label>
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-sm text-on-surface-variant">Store Theme Selection</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Emerald Editorial</button>
+                  <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Warm Sand</button>
+                  <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Classic Ivory</button>
+                </div>
+              </div>
+              <button type="button" onclick="this.textContent=&#39;Store Saved ✓&#39;" class="self-end px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Save Store Settings</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== C. PRODUCT MANAGEMENT ==================== -->
+        <section id="panel-products" class="v-panel hidden flex-col gap-5">
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <input id="v-prod-search" type="search" placeholder="Search products or SKU..." class="w-full sm:w-64 px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-body-sm">
+              <select id="v-prod-cat" class="px-3.5 py-2 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm">
+                <option value="all">All Categories</option>
+                <option value="Apparel">Apparel</option>
+                <option value="Jewellery">Jewellery</option>
+                <option value="Beauty">Beauty</option>
+              </select>
+            </div>
+            <button type="button" id="toggle-add-prod" class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">+ Add New Product</button>
+          </div>
+
+          <!-- Add Product Form -->
+          <form id="v-add-prod-form" class="hidden rounded-xl bg-surface-container-lowest border border-primary/40 p-5 shadow-sm flex-col gap-4">
+            <h3 class="font-headline text-title-lg text-on-surface">Add New Product</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input type="text" id="vp-name" required placeholder="Product Name" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm">
+              <input type="text" id="vp-sku" required placeholder="SKU Code (e.g. AN-502)" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
+              <input type="number" id="vp-reg" required placeholder="Regular Price ($)" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
+              <input type="number" id="vp-sale" placeholder="Sale Price ($)" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
+              <select id="vp-cat" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm">
+                <option>Apparel</option><option>Jewellery</option><option>Beauty</option><option>Footwear</option>
+              </select>
+              <input type="number" id="vp-stock" required placeholder="Stock Quantity" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
+              <input type="text" id="vp-variants" placeholder="Variants (S/M/L, Emerald, 250g)" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm">
+              <input type="text" id="vp-desc" placeholder="Short description" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm">
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="cancel-add-prod" class="px-4 py-2 rounded-full bg-surface-container-low font-label text-label-sm">Cancel</button>
+              <button type="submit" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Save Product</button>
+            </div>
+          </form>
+
+          <!-- Products Table -->
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low/60 font-label text-label-sm text-on-surface-variant">
+                  <th class="py-3.5 px-4">Product</th>
+                  <th class="py-3.5 px-4">Category &amp; Variants</th>
+                  <th class="py-3.5 px-4">Regular / Sale</th>
+                  <th class="py-3.5 px-4">Stock</th>
+                  <th class="py-3.5 px-4">Flags</th>
+                  <th class="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="v-prod-tbody" class="divide-y divide-outline-variant/40 text-body-sm">
+                <tr data-cat="Apparel">
+                  <td class="py-3.5 px-4">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrARbOYM8tmzCL_7nsYaB_TaQiMUV4LKSSMmtl-RKj9LzVlCtT-7lc9pmJaiFkQPjys-9CxirhUf8UJhUtWxyiYG3dYGAMwT4UGRVPGWCVfNtUF-FszmTtuGcUFEskvXqXxeLckRzTQxjBD-1iHyNWcj_0wSbl2Id98HQzgL10Vo47JJ9VZLDe510_KpMBbVnB1D417WYn5sr2ICKRqTuYyVfqkrzhhe6cj7dWkTR4qS_5DvnzxdJ-MjAQ" alt="Emerald Silk Midi Dress" class="w-10 h-10 rounded-md object-cover">
+                      <div><p class="font-medium text-on-surface">Emerald Silk Midi Dress</p><p class="font-mono text-label-sm text-on-surface-variant">SKU-AN-401</p></div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4"><p>Apparel</p><p class="text-label-sm text-on-surface-variant">Size: S, M, L · Emerald</p></td>
+                  <td class="py-3.5 px-4 font-mono"><span class="line-through text-on-surface-variant">$168</span> <span class="text-primary font-semibold">$148</span></td>
+                  <td class="py-3.5 px-4 font-mono text-primary">24 in stock</td>
+                  <td class="py-3.5 px-4"><span class="whitespace-nowrap px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Featured · Visible</span></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex gap-1.5">
+                      <button type="button" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-surface-container-low font-label text-label-sm">Edit</button>
+                      <button type="button" onclick="this.closest(&#39;tr&#39;).remove()" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-cat="Apparel">
+                  <td class="py-3.5 px-4">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmkQCHbIXp9bsmk0X9JmbtFp61801UBv-S36g_G9GC7-HC0egd3DCuFkuxyUr-ebKYBONNfJrHwtwTccj7Vbr8ws6cAXf75L7FJSixgy6kDlTy52b3Knn2q86fx_R8clRA1h44evUj_NrwfoGcLujIemTipb6apP1CiwEC5DclkrWzQM5FLT9zHIPWE3Hf-CM0ktnR9s-__z6xuKL1Ftv9E-V8J9hTAztA9dNlAAxTtu5jwhtX2ukvhN0" alt="Oatmeal Linen Co-ord" class="w-10 h-10 rounded-md object-cover">
+                      <div><p class="font-medium text-on-surface">Oatmeal Linen Co-ord</p><p class="font-mono text-label-sm text-on-surface-variant">SKU-AN-408</p></div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4"><p>Apparel</p><p class="text-label-sm text-on-surface-variant">Size: M, L · Oatmeal</p></td>
+                  <td class="py-3.5 px-4 font-mono">$112</td>
+                  <td class="py-3.5 px-4 font-mono text-warning">4 low stock</td>
+                  <td class="py-3.5 px-4"><span class="whitespace-nowrap px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Visible</span></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex gap-1.5">
+                      <button type="button" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-surface-container-low font-label text-label-sm">Edit</button>
+                      <button type="button" onclick="this.closest(&#39;tr&#39;).remove()" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== D. ORDER MANAGEMENT ==================== -->
+        <section id="panel-orders" class="v-panel hidden flex-col gap-5">
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-ostatus="all" class="vo-filter-btn px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">All</button>
+              <button type="button" data-ostatus="New" class="vo-filter-btn px-3 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">New</button>
+              <button type="button" data-ostatus="Confirmed" class="vo-filter-btn px-3 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Confirmed</button>
+              <button type="button" data-ostatus="Processing" class="vo-filter-btn px-3 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Processing</button>
+              <button type="button" data-ostatus="Shipped" class="vo-filter-btn px-3 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Shipped</button>
+              <button type="button" data-ostatus="Delivered" class="vo-filter-btn px-3 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Delivered</button>
+              <button type="button" data-ostatus="Cancelled" class="vo-filter-btn px-3 py-1.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Cancelled</button>
+            </div>
+            <button type="button" onclick="this.textContent=&#39;Report Exported ✓&#39;" class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low font-label text-label-sm">Export Order Report</button>
+          </div>
+
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low/60 font-label text-label-sm text-on-surface-variant">
+                  <th class="py-3.5 px-4">Order &amp; Items</th>
+                  <th class="py-3.5 px-4">Customer &amp; WhatsApp</th>
+                  <th class="py-3.5 px-4">Courier Tracking ID</th>
+                  <th class="py-3.5 px-4">Order Status</th>
+                  <th class="py-3.5 px-4 text-right">Invoice</th>
+                </tr>
+              </thead>
+              <tbody id="vo-tbody" class="divide-y divide-outline-variant/40 text-body-sm">
+                <tr data-ostatus="New">
+                  <td class="py-3.5 px-4"><p class="font-mono font-medium">#WPL-9418</p><p class="text-label-sm text-on-surface-variant">Emerald Silk Dress · $148</p></td>
+                  <td class="py-3.5 px-4"><p class="font-medium">Sana Kapoor</p><a href="https://wa.me/?text=Hello" target="_blank" class="text-label-sm text-primary underline">+91 XXXXX XXXXX (WhatsApp)</a></td>
+                  <td class="py-3.5 px-4"><input type="text" placeholder="Enter Tracking ID" class="w-36 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant font-mono text-label-sm"></td>
+                  <td class="py-3.5 px-4">
+                    <select class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm">
+                      <option selected>New Order</option><option>Order Confirmed</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option><option>Refunded</option>
+                    </select>
+                  </td>
+                  <td class="py-3.5 px-4 text-right"><button type="button" onclick="this.textContent=&#39;Downloaded&#39;" class="whitespace-nowrap px-3 py-1 rounded-full bg-surface-container-low font-label text-label-sm">Print / PDF</button></td>
+                </tr>
+                <tr data-ostatus="Shipped">
+                  <td class="py-3.5 px-4"><p class="font-mono font-medium">#WPL-9407</p><p class="text-label-sm text-on-surface-variant">Oatmeal Linen Co-ord · $112</p></td>
+                  <td class="py-3.5 px-4"><p class="font-medium">Meera Nair</p><a href="https://wa.me/?text=Hello" target="_blank" class="text-label-sm text-primary underline">+91 XXXXX XXXXX (WhatsApp)</a></td>
+                  <td class="py-3.5 px-4"><input type="text" value="DLV-8849201" class="w-36 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant font-mono text-label-sm"></td>
+                  <td class="py-3.5 px-4">
+                    <select class="px-2.5 py-1 rounded-full bg-surface-variant text-primary border border-outline-variant font-label text-label-sm">
+                      <option>New Order</option><option>Order Confirmed</option><option>Processing</option><option selected>Shipped</option><option>Delivered</option><option>Cancelled</option>
+                    </select>
+                  </td>
+                  <td class="py-3.5 px-4 text-right"><button type="button" onclick="this.textContent=&#39;Downloaded&#39;" class="whitespace-nowrap px-3 py-1 rounded-full bg-surface-container-low font-label text-label-sm">Print / PDF</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== E. CUSTOMER MANAGEMENT ==================== -->
+        <section id="panel-customers" class="v-panel hidden flex-col gap-5">
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low/60 font-label text-label-sm text-on-surface-variant">
+                  <th class="py-3.5 px-4">Customer</th>
+                  <th class="py-3.5 px-4">WhatsApp Contact</th>
+                  <th class="py-3.5 px-4">Orders &amp; Total Purchase</th>
+                  <th class="py-3.5 px-4">Last Order</th>
+                  <th class="py-3.5 px-4">Customer Notes</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/40 text-body-sm">
+                <tr>
+                  <td class="py-3.5 px-4"><p class="font-medium">Sana Kapoor</p><span class="px-2 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Repeat Customer</span></td>
+                  <td class="py-3.5 px-4 font-mono">+91 XXXXX XXXXX</td>
+                  <td class="py-3.5 px-4 font-mono">7 orders · $842</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Dec 02, 2026</td>
+                  <td class="py-3.5 px-4"><input type="text" value="Prefers Size M, gift wrap" class="w-full px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant text-label-sm"></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4"><p class="font-medium">Meera Nair</p><span class="px-2 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Repeat Customer</span></td>
+                  <td class="py-3.5 px-4 font-mono">+91 XXXXX XXXXX</td>
+                  <td class="py-3.5 px-4 font-mono">4 orders · $490</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Nov 29, 2026</td>
+                  <td class="py-3.5 px-4"><input type="text" value="Express courier preferred" class="w-full px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant text-label-sm"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== F. MARKETING TOOLS ==================== -->
+        <section id="panel-marketing" class="v-panel hidden grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">Share Store &amp; QR Codes</h2>
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant/50">
+              <div class="w-20 h-20 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[48px] text-on-surface" aria-hidden="true">qr_code_2</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <p class="font-mono text-label-md text-on-surface">waply.store/atelier-noor</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="this.textContent=&#39;Link Copied ✓&#39;" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Copy Store Link</button>
+                  <button type="button" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Download Store QR</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="whitespace-nowrap px-3.5 py-2 rounded-full bg-surface-variant text-primary font-label text-label-sm">Share on WhatsApp</button>
+              <button type="button" class="whitespace-nowrap px-3.5 py-2 rounded-full bg-surface-container-low font-label text-label-sm">Share on Instagram</button>
+              <button type="button" class="whitespace-nowrap px-3.5 py-2 rounded-full bg-surface-container-low font-label text-label-sm">Generate Product QR</button>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Discount Coupons &amp; Banners</h2>
+              <button type="button" onclick="this.textContent=&#39;Coupon Added ✓&#39;" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">+ New Coupon</button>
+            </div>
+            <div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+              <div><p class="font-mono text-label-md">NOOR15</p><p class="text-body-sm text-on-surface-variant">15% off Silk Collection</p></div>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Active</span>
+            </div>
+            <label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer">
+              <span class="text-body-sm">Show Promotional Banner on Storefront</span>
+              <input type="checkbox" checked class="rounded text-primary">
+            </label>
+          </article>
+        </section>
+
+        <!-- ==================== G. REPORTS & ANALYTICS ==================== -->
+        <section id="panel-reports" class="v-panel hidden flex-col gap-5">
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Daily</button>
+              <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Weekly</button>
+              <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Monthly</button>
+              <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Yearly</button>
+            </div>
+            <button type="button" onclick="this.textContent=&#39;CSV Downloaded ✓&#39;" class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low font-label text-label-sm">Export CSV / Excel</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm">
+              <span class="font-label text-label-sm text-on-surface-variant">Order Conversion Rate</span>
+              <p class="font-mono text-headline-md text-primary mt-1">17.6%</p>
+              <p class="text-body-sm text-on-surface-variant mt-1">12.4K Visitors · 2,190 WhatsApp Clicks</p>
+            </article>
+            <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm">
+              <span class="font-label text-label-sm text-on-surface-variant">Low-Stock Alerts</span>
+              <p class="font-mono text-headline-md text-warning mt-1">4 Items</p>
+              <p class="text-body-sm text-on-surface-variant mt-1">Oatmeal Linen Co-ord (4 left)</p>
+            </article>
+            <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm">
+              <span class="font-label text-label-sm text-on-surface-variant">Cancelled Orders</span>
+              <p class="font-mono text-headline-md text-error mt-1">2.0%</p>
+              <p class="text-body-sm text-on-surface-variant mt-1">25 of 1,284 total orders</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== H. SUBSCRIPTION & ACCOUNT ==================== -->
+        <section id="panel-account" class="v-panel hidden grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Premium Plan</span>
+                <h2 class="font-headline text-headline-sm text-on-surface mt-2">$79 / month</h2>
+                <p class="text-body-sm text-on-surface-variant">Expires on Jan 02, 2027 · Auto-renew enabled</p>
+              </div>
+              <div class="flex flex-col gap-2">
+                <button type="button" class="whitespace-nowrap px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Upgrade Plan</button>
+                <button type="button" class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Renew Plan</button>
+              </div>
+            </div>
+            <div class="border-t border-outline-variant/50 pt-3">
+              <p class="font-label text-label-sm text-on-surface-variant mb-2">Billing &amp; Payment History</p>
+              <div class="flex justify-between text-body-sm py-1.5"><span>Dec 02, 2026 · Premium Plan</span><span class="font-mono text-primary">$79.00 Paid</span></div>
+              <div class="flex justify-between text-body-sm py-1.5"><span>Nov 02, 2026 · Premium Plan</span><span class="font-mono text-primary">$79.00 Paid</span></div>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">Account Settings &amp; Password</h2>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Owner Name</span>
+              <input type="text" value="Noor Jahan" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">New Password</span>
+              <input type="password" placeholder="Enter new password" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm">
+            </label>
+            <div class="flex items-center justify-between pt-2">
+              <a href="welcome.html" class="px-4 py-2 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Log out</a>
+              <button type="button" onclick="this.textContent=&#39;Updated ✓&#39;" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Save Account</button>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('vendor-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden');
+    });
+    function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    const titleMap = {
+      overview: 'Vendor Overview',
+      store: 'Store Management',
+      products: 'Product Management',
+      orders: 'Order Management',
+      customers: 'Customer Management',
+      marketing: 'Marketing Tools',
+      reports: 'Reports & Analytics',
+      account: 'Subscription & Account'
+    };
+
+    document.querySelectorAll('.v-nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.vtab;
+        document.querySelectorAll('.v-nav-btn').forEach((b) => {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('text-on-surface-variant');
+
+        document.querySelectorAll('.v-panel').forEach((p) => {
+          const isMatch = p.id === `panel-${target}`;
+          p.classList.toggle('hidden', !isMatch);
+          if (isMatch && (target === 'marketing' || target === 'account')) {
+            p.classList.add('grid');
+          } else if (isMatch) {
+            p.classList.add('flex');
+          }
+        });
+        document.getElementById('v-topbar-title').textContent = titleMap[target] || 'Vendor Dashboard';
+        closeSidebar();
+      });
+    });
+
+    // Store Publish toggle
+    document.getElementById('publish-store-btn').addEventListener('click', function() {
+      const isPub = this.textContent.includes('Published');
+      this.textContent = isPub ? 'Unpublished (Click to Publish)' : 'Published (Click to Unpublish)';
+    });
+
+    // Product add toggle + search
+    const addProdForm = document.getElementById('v-add-prod-form');
+    document.getElementById('toggle-add-prod').addEventListener('click', () => {
+      addProdForm.classList.toggle('hidden'); addProdForm.classList.add('flex');
+    });
+    document.getElementById('cancel-add-prod').addEventListener('click', () => {
+      addProdForm.classList.add('hidden');
+    });
+    addProdForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('vp-name').value.trim();
+      const sku = document.getElementById('vp-sku').value.trim();
+      const reg = document.getElementById('vp-reg').value.trim();
+      const cat = document.getElementById('vp-cat').value;
+      const stock = document.getElementById('vp-stock').value.trim();
+      const tr = document.createElement('tr');
+      tr.dataset.cat = cat;
+      tr.innerHTML = `<td class="py-3.5 px-4"><p class="font-medium text-on-surface">${escapeField(name)}</p><p class="font-mono text-label-sm text-on-surface-variant">${escapeField(sku)}</p></td><td class="py-3.5 px-4">${escapeField(cat)}</td><td class="py-3.5 px-4 font-mono">$${escapeField(reg)}</td><td class="py-3.5 px-4 font-mono text-primary">${escapeField(stock)} in stock</td><td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Visible</span></td><td class="py-3.5 px-4 text-right"><button type="button" onclick="this.closest('tr').remove()" class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Delete</button></td>`;
+      document.getElementById('v-prod-tbody').prepend(tr);
+      addProdForm.reset();
+      addProdForm.classList.add('hidden');
+    });
+
+    // Order status filter
+    document.querySelectorAll('.vo-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const st = btn.dataset.ostatus;
+        document.querySelectorAll('#vo-tbody tr').forEach((tr) => {
+          tr.classList.toggle('hidden', st !== 'all' && tr.dataset.ostatus !== st);
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

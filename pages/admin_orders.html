@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Management — Waplly Admin</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="admin_dashboard.html" class="flex items-center gap-2.5 rounded-md">
+            <img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Admin</span>
+          </a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin modules" class="flex flex-col gap-1.5">
+          <a href="admin_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="admin_vendors.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span>Vendors</span>
+          </a>
+          <a href="admin_stores.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+            <span>Stores</span>
+          </a>
+          <a href="admin_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Customers</span>
+          </a>
+          <a href="admin_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span>Orders</span>
+          </a>
+          <a href="admin_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span>Products</span>
+          </a>
+          <a href="admin_subscriptions.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span>Subscriptions</span>
+          </a>
+          <a href="admin_platform_settings.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Platform Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-3">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>View Marketplace</span>
+        </a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Order Management</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Manual WhatsApp order confirmation, payment tracking &amp; CSV export</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-sm">RA</div>
+            <span class="font-label text-label-md text-on-surface hidden sm:inline">Raza Ali</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <div class="rounded-xl bg-warning-container/60 border border-warning/30 p-4 flex items-center gap-3">
+          <span class="material-symbols-outlined text-warning text-[20px]" aria-hidden="true">info</span>
+          <p class="font-body text-body-md text-on-warning-container">
+            <strong>Manual WhatsApp Order Status:</strong> Placing an order via WhatsApp does not auto-confirm payment. Update Order Status and Payment Status manually below.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-ostatus="all" class="order-filter-btn h-9 px-4 rounded-full bg-primary text-on-primary font-label text-label-md">All Orders</button>
+            <button type="button" data-ostatus="Pending" class="order-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md">Pending</button>
+            <button type="button" data-ostatus="Completed" class="order-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md">Completed</button>
+            <button type="button" data-ostatus="Cancelled" class="order-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md">Cancelled</button>
+          </div>
+          <button type="button" id="export-csv-btn" class="h-10 inline-flex items-center gap-2 px-5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md hover:border-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span>Export Orders (Excel/CSV)</span>
+          </button>
+        </div>
+
+        <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/60 bg-surface-container-low font-label text-label-sm text-on-surface-variant">
+                <th class="py-3.5 px-4">Order ID &amp; Date</th>
+                <th class="py-3.5 px-4">Vendor</th>
+                <th class="py-3.5 px-4">Customer</th>
+                <th class="py-3.5 px-4">Product Details</th>
+                <th class="py-3.5 px-4">Amount</th>
+                <th class="py-3.5 px-4">Payment Status</th>
+                <th class="py-3.5 px-4">Order Status (Manual)</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody" class="divide-y divide-outline-variant/40 font-body text-body-sm"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="admin-toast" role="status" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-full bg-inverse-surface text-inverse-on-surface font-label text-label-md shadow-lg"></div>
+
+  <script>
+    const orders = [
+      { id: 'WPL-84920', date: 'Dec 2, 10:14 AM', vendor: 'Atelier Noor', customer: 'Amara Vance', product: '1x Silk Wrap Midi Dress (M)', amount: '$118.00', payment: 'Unpaid (WhatsApp)', status: 'Pending' },
+      { id: 'WPL-84918', date: 'Dec 2, 09:30 AM', vendor: 'Aura Gold Studio', customer: 'Sana Tariq', product: '2x 18k Vermeil Hoops', amount: '$128.00', payment: 'Paid', status: 'Completed' },
+      { id: 'WPL-84912', date: 'Dec 1, 06:20 PM', vendor: 'Solis Footwear', customer: 'Chloe Bennett', product: '1x Woven Leather Mules (EU 38)', amount: '$135.00', payment: 'Paid', status: 'Pending' },
+      { id: 'WPL-84905', date: 'Dec 1, 04:45 PM', vendor: 'Velvet Dew Beauty', customer: 'Priya Nair', product: '1x Rosewood Lip Tint', amount: '$28.00', payment: 'Refunded', status: 'Cancelled' }
+    ];
+
+    let filter = 'all';
+
+    function showToast(msg) {
+      const t = document.getElementById('admin-toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function renderOrders() {
+      const list = orders.filter(o => filter === 'all' || o.status === filter);
+      document.getElementById('orders-tbody').innerHTML = list.map(o => `
+        <tr>
+          <td class="py-3.5 px-4"><p class="font-mono text-mono-sm text-on-surface">${o.id}</p><p class="text-body-sm text-on-surface-variant">${o.date}</p></td>
+          <td class="py-3.5 px-4 font-medium">${o.vendor}</td>
+          <td class="py-3.5 px-4">${o.customer}</td>
+          <td class="py-3.5 px-4 text-on-surface-variant">${o.product}</td>
+          <td class="py-3.5 px-4 font-mono tabular-nums">${o.amount}</td>
+          <td class="py-3.5 px-4">
+            <select aria-label="Payment status for ${o.id}" onchange="updateOrder('${o.id}', 'payment', this.value)" class="h-8 rounded-full bg-surface-container-low border border-outline-variant/60 pl-3 pr-7 font-label text-label-sm">
+              <option ${o.payment === 'Unpaid (WhatsApp)' ? 'selected' : ''}>Unpaid (WhatsApp)</option>
+              <option ${o.payment === 'Paid' ? 'selected' : ''}>Paid</option>
+              <option ${o.payment === 'Refunded' ? 'selected' : ''}>Refunded</option>
+            </select>
+          </td>
+          <td class="py-3.5 px-4">
+            <select aria-label="Order status for ${o.id}" onchange="updateOrder('${o.id}', 'status', this.value)" class="h-8 rounded-full bg-surface-container-low border border-outline-variant/60 pl-3 pr-7 font-label text-label-sm">
+              <option ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+              <option ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              <option ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.updateOrder = (id, field, val) => {
+      const o = orders.find(x => x.id === id);
+      if (o) { o[field] = val; showToast(`Order ${id} ${field} updated to ${val}`); }
+    };
+
+    document.querySelectorAll('.order-filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      filter = btn.dataset.ostatus;
+      document.querySelectorAll('.order-filter-btn').forEach(b => b.className = b === btn ? 'order-filter-btn h-9 px-4 rounded-full bg-primary text-on-primary font-label text-label-md' : 'order-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md');
+      renderOrders();
+    }));
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => showToast(`Exported ${orders.length} orders to CSV`));
+
+    const sidebar = document.getElementById('admin-sidebar');
+    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); sidebarBackdrop.classList.remove('hidden'); });
+    const closeSidebar = () => { sidebar.classList.add('-translate-x-full'); sidebarBackdrop.classList.add('hidden'); };
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+    sidebarBackdrop.addEventListener('click', closeSidebar);
+
+    renderOrders();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Orders — Atelier Noor | Waplly</title>
+
+
+
+
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}</style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+    <aside id="vendor-sidebar" aria-label="Vendor navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="vendor_dashboard.html" class="flex items-center gap-2.5 rounded-md"><img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Vendor</span></a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button>
+        </div>
+        <nav aria-label="Vendor modules" class="flex flex-col gap-1.5">
+          <a href="vendor_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Overview</span></a>
+          <a href="vendor_store_management.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">storefront</span><span>Store Management</span></a>
+          <a href="vendor_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span>Products</span></a>
+          <a href="vendor_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Orders</span></a>
+          <a href="vendor_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">group</span><span>Customers</span></a>
+          <a href="vendor_marketing_tools.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">campaign</span><span>Marketing Tools</span></a>
+          <a href="vendor_reports_analytics.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">analytics</span><span>Reports &amp; Analytics</span></a>
+          <a href="vendor_subscription_account.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">card_membership</span><span>Subscription &amp; Account</span></a>
+        </nav>
+      </div>
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-2.5">
+        <a href="vendor_personal_store.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">open_in_new</span><span>Preview My Store</span></a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md"><span class="material-symbols-outlined text-[18px]">logout</span><span>Log out</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Order Management</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">New → Confirmed → Processing → Shipped → Delivered, WhatsApp contact &amp; invoices</p>
+            </div>
+          </div>
+          <button type="button" onclick="this.textContent=&#39;Report Exported ✓&#39;" class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low font-label text-label-sm">Export Order Report</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+        <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-wrap gap-2">
+          <button type="button" data-st="all" class="vo-btn px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">All</button>
+          <button type="button" data-st="New" class="vo-btn px-3 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">New</button>
+          <button type="button" data-st="Confirmed" class="vo-btn px-3 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Confirmed</button>
+          <button type="button" data-st="Processing" class="vo-btn px-3 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Processing</button>
+          <button type="button" data-st="Shipped" class="vo-btn px-3 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Shipped</button>
+          <button type="button" data-st="Delivered" class="vo-btn px-3 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Delivered</button>
+          <button type="button" data-st="Cancelled" class="vo-btn px-3 py-1.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Cancelled / Refunded</button>
+        </div>
+
+        <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/60 bg-surface-container-low/60 font-label text-label-sm text-on-surface-variant">
+                <th class="py-3.5 px-4">Order &amp; Notes</th><th class="py-3.5 px-4">Customer &amp; WhatsApp</th><th class="py-3.5 px-4">Courier Tracking ID</th><th class="py-3.5 px-4">Status</th><th class="py-3.5 px-4 text-right">Invoice</th>
+              </tr>
+            </thead>
+            <tbody id="vo-tbody" class="divide-y divide-outline-variant/40 text-body-sm">
+              <tr data-st="New">
+                <td class="py-3.5 px-4"><p class="font-mono font-medium">#WPL-9418 · $148</p><p class="text-label-sm text-on-surface-variant">Note: Gift wrap requested</p></td>
+                <td class="py-3.5 px-4"><p class="font-medium">Sana Kapoor</p><a href="https://wa.me/?text=Hello" target="_blank" class="text-label-sm text-primary underline">+91 XXXXX XXXXX</a></td>
+                <td class="py-3.5 px-4"><input type="text" placeholder="Enter Tracking ID" class="w-36 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant font-mono text-label-sm"></td>
+                <td class="py-3.5 px-4"><select class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm"><option selected>New Order</option><option>Order Confirmed</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option><option>Refunded</option></select></td>
+                <td class="py-3.5 px-4 text-right"><button type="button" onclick="this.textContent=&#39;Downloaded&#39;" class="whitespace-nowrap px-3 py-1 rounded-full bg-surface-container-low font-label text-label-sm">Print / PDF</button></td>
+              </tr>
+              <tr data-st="Shipped">
+                <td class="py-3.5 px-4"><p class="font-mono font-medium">#WPL-9407 · $112</p><p class="text-label-sm text-on-surface-variant">Note: Morning delivery</p></td>
+                <td class="py-3.5 px-4"><p class="font-medium">Meera Nair</p><a href="https://wa.me/?text=Hello" target="_blank" class="text-label-sm text-primary underline">+91 XXXXX XXXXX</a></td>
+                <td class="py-3.5 px-4"><input type="text" value="DLV-8849201" class="w-36 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant font-mono text-label-sm"></td>
+                <td class="py-3.5 px-4"><select class="px-2.5 py-1 rounded-full bg-surface-variant text-primary border border-outline-variant font-label text-label-sm"><option>New Order</option><option>Order Confirmed</option><option>Processing</option><option selected>Shipped</option><option>Delivered</option><option>Cancelled</option></select></td>
+                <td class="py-3.5 px-4 text-right"><button type="button" onclick="this.textContent=&#39;Downloaded&#39;" class="whitespace-nowrap px-3 py-1 rounded-full bg-surface-container-low font-label text-label-sm">Print / PDF</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    const sb = document.getElementById('vendor-sidebar'), bd = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); });
+    function closeSb(){ sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSb); bd.addEventListener('click', closeSb);
+    document.querySelectorAll('.vo-btn').forEach((btn) => btn.addEventListener('click', () => {
+      const st = btn.dataset.st;
+      document.querySelectorAll('#vo-tbody tr').forEach((tr) => tr.classList.toggle('hidden', st !== 'all' && tr.dataset.st !== st));
+    }));
+  </script>
+
+
+</body></html>

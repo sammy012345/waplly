@@ -1,0 +1,1016 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Waplly Multi-Vendor Marketplace</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Admin Sidebar -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="../index.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyFqC2SwDN6cr4I6fqvTe2hfV4vbJ8BRU1b2aA1eJzxAJmH1mj6C9iFE_830wZ3aopL0_lUBz-yFRM_jVbVzs64HOMvBYcfk205zJXE53WpemPuF4lGTDHxWzWEz-OwdVXqc371RVXiIPZ_JuJk68qZ8-jTxte7d7iKm_eT4dL8eaCqCN3Trmzd9X9snZ01UsO12YrmMBZAEziRwudGTFqWEQW2f3dmC0IsdlqcHLaCUD5gYI0yC0Gys0" alt="Waplly" class="h-9 w-auto object-contain rounded-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Admin</span>
+          </a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <!-- 8 Admin Modules Navigation -->
+        <nav aria-label="Admin modules" class="flex flex-col gap-1.5">
+          <a href="admin_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="admin_vendors.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span>Vendors</span>
+          </a>
+          <a href="admin_stores.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+            <span>Stores</span>
+          </a>
+          <a href="admin_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Customers</span>
+          </a>
+          <a href="admin_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span>Orders</span>
+          </a>
+          <a href="admin_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span>Products</span>
+          </a>
+          <a href="admin_subscriptions.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span>Subscriptions</span>
+          </a>
+          <a href="admin_marketing_coupons.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+            <span>Marketing &amp; Coupons</span>
+          </a>
+
+          <a href="admin_notifications.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span>Notifications</span>
+          </a>
+          <a href="admin_platform_settings.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+          <a href="admin_roles_security.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+            <span>Roles &amp; Security</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-3">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>View Marketplace</span>
+        </a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Admin Header -->
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+            <div>
+              <h1 id="topbar-title" class="font-headline text-headline-md text-on-surface">Dashboard Overview</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Waplly Multi-Vendor Marketplace Control Center</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+              <span>Super Admin</span>
+            </span>
+            <div class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60">
+              <div class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-sm">RA</div>
+              <span class="font-label text-label-md text-on-surface hidden sm:inline">Raza Ali</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Tab Content Area -->
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-8 max-w-[1440px] w-full mx-auto">
+
+        <!-- ========================================================= -->
+        <!-- A. DASHBOARD OVERVIEW                                     -->
+        <!-- ========================================================= -->
+        <section id="tab-overview" class="tab-panel flex flex-col gap-8">
+
+          <!-- 10 Required KPI Metric Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Total Vendors</span>
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">badge</span>
+              </div>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">148</p>
+              <span class="font-body text-body-sm text-primary">Registered vendors</span>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Active Vendors</span>
+                <span class="material-symbols-outlined text-whatsapp text-[18px]" aria-hidden="true">check_circle</span>
+              </div>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">132</p>
+              <span class="font-body text-body-sm text-on-surface-variant">Currently active stores</span>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Total Customers</span>
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">group</span>
+              </div>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">8,420</p>
+              <span class="font-body text-body-sm text-primary">+340 this week</span>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Total Stores</span>
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">storefront</span>
+              </div>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">164</p>
+              <span class="font-body text-body-sm text-on-surface-variant">All created stores</span>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Total Orders</span>
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">receipt_long</span>
+              </div>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">12,940</p>
+              <span class="font-body text-body-sm text-on-surface-variant">All platform orders</span>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Today&#39;s Orders</span>
+                <span class="material-symbols-outlined text-whatsapp text-[18px]" aria-hidden="true">today</span>
+              </div>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">184</p>
+              <span class="font-body text-body-sm text-primary">Today&#39;s order count</span>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Total Sales</span>
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">payments</span>
+              </div>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">$482,650</p>
+              <span class="font-body text-body-sm text-on-surface-variant">Total order value</span>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Monthly Sales</span>
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">trending_up</span>
+              </div>
+              <p class="font-mono text-headline-sm text-on-surface tabular-nums">$68,420</p>
+              <span class="font-body text-body-sm text-primary">Current month&#39;s sales</span>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Pending Orders</span>
+                <span class="material-symbols-outlined text-warning text-[18px]" aria-hidden="true">pending_actions</span>
+              </div>
+              <p class="font-mono text-headline-sm text-warning tabular-nums">43</p>
+              <span class="font-body text-body-sm text-on-surface-variant">Awaiting confirmation</span>
+            </article>
+
+            <article class="h-full rounded-xl bg-primary text-on-primary p-4 shadow-sm flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-primary-container">Platform Earnings</span>
+                <span class="material-symbols-outlined text-secondary-container text-[18px]" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <p class="font-mono text-headline-sm text-on-primary tabular-nums">$14,890</p>
+              <span class="font-body text-body-sm text-on-primary-container">Subscriptions + fees</span>
+            </article>
+          </div>
+
+          <!-- Sales Graph (Daily / Weekly / Monthly) + Growth Mini Charts -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <article class="lg:col-span-7 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col justify-between gap-6">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface">Sales Overview</h2>
+                  <p id="sales-chart-sub" class="font-body text-body-sm text-on-surface-variant">Monthly platform GMV across all active stores</p>
+                </div>
+                <div role="group" aria-label="Sales timeframe" class="inline-flex items-center p-1 rounded-full bg-surface-container-low border border-outline-variant/60">
+                  <button type="button" data-range="daily" class="sales-range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm text-on-surface-variant">Daily</button>
+                  <button type="button" data-range="weekly" class="sales-range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm text-on-surface-variant">Weekly</button>
+                  <button type="button" data-range="monthly" class="sales-range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm bg-primary text-on-primary">Monthly</button>
+                </div>
+              </div>
+              <div id="sales-bars" class="grid grid-cols-7 gap-3 items-end h-52 pt-4">
+                <!-- Populated by JS -->
+              </div>
+            </article>
+
+            <!-- 3 Growth Graphs: New Vendors, Customer Growth, Orders Growth -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <article class="flex-1 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant">New Vendor Registrations</span>
+                  <p class="font-mono text-headline-sm text-on-surface tabular-nums">+24 <span class="font-body text-body-sm text-primary">+18.4%</span></p>
+                </div>
+                <svg class="w-32 h-12 shrink-0" viewBox="0 0 120 44" aria-label="New vendor registration trend">
+                  <polyline fill="none" stroke="#004823" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="4,36 24,30 44,32 64,20 84,22 104,10 116,6"></polyline>
+                </svg>
+              </article>
+
+              <article class="flex-1 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant">Customer Growth</span>
+                  <p class="font-mono text-headline-sm text-on-surface tabular-nums">+1,180 <span class="font-body text-body-sm text-primary">+22.1%</span></p>
+                </div>
+                <svg class="w-32 h-12 shrink-0" viewBox="0 0 120 44" aria-label="Customer growth trend">
+                  <polyline fill="none" stroke="#006D2F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="4,38 24,34 44,26 64,24 84,14 104,12 116,4"></polyline>
+                </svg>
+              </article>
+
+              <article class="flex-1 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant">Orders Growth</span>
+                  <p class="font-mono text-headline-sm text-on-surface tabular-nums">+2,410 <span class="font-body text-body-sm text-primary">+15.8%</span></p>
+                </div>
+                <svg class="w-32 h-12 shrink-0" viewBox="0 0 120 44" aria-label="Orders growth trend">
+                  <polyline fill="none" stroke="#745C00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="4,34 24,28 44,30 64,18 84,16 104,9 116,5"></polyline>
+                </svg>
+              </article>
+            </div>
+          </div>
+
+          <!-- Top-Performing Vendors & Top-Selling Products -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface">Top-Performing Vendors</h2>
+                <button type="button" onclick="switchTab(&#39;vendors&#39;)" class="font-label text-label-md text-primary hover:underline">Manage all</button>
+              </div>
+              <div class="divide-y divide-outline-variant/40">
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="../assets/noor.png" alt="Atelier Noor" class="w-10 h-10 rounded-full object-cover shrink-0">
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">Atelier Noor</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">142 orders · 4.9 ★</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums">$18,420</span>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3lCeT6bGfIeALe2wuw39ayb2vW2qraGrr6IDJuwvIOUpU_6CQdf_5F7ZwqU7TYnoeoxQ-4T8cZ9jbi9FQs87cqg_swWuhi5fd5_UdKVAOiuGSCuyJRISZpQA3ceykZAN9xFk1unk2ByE7RkWWTzgg2OSDzyNWTzBTPzS9pQUZz4HxA5Dqu8TUinpnCKmwXLPg93z7SSFdBSXTsHxMg9UYr1dl2aWBgaiqlxIZUoxCtmnS_nlrRQYDAL6sQA" alt="Solis Footwear" class="w-10 h-10 rounded-full object-cover shrink-0">
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">Solis Footwear</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">118 orders · 4.9 ★</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums">$15,940</span>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9wdByrKQGfCVX4gaPTet0nTusYAQexYI7fiKh93ukgxiA2L-NIG523rFu6PUhgtikdQmprj-_9o0uQJEeyOALLMR9oCIy66o6Dy2kp3BV-9skhjnMIhyuebYz6-TKqdHBPJod1ZSc-Z5pKNR_jWWeAa5rCtyey3BDz3g2gxCTjXLIdXFcZOJjs_Gtt1pDKO6bwg0-yapHf8OhTvBRFTxNLyc64RfBJk7rqlHoKT6QQdU4XBUWHs0H" alt="Aura Gold Studio" class="w-10 h-10 rounded-full object-cover shrink-0">
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">Aura Gold Studio</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">196 orders · 4.8 ★</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums">$12,680</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface">Top-Selling Products</h2>
+                <button type="button" onclick="switchTab(&#39;products&#39;)" class="font-label text-label-md text-primary hover:underline">View catalog</button>
+              </div>
+              <div class="divide-y divide-outline-variant/40">
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXuG-V-18vuCrcCFY3pBfuxyDAXvmLvJ_cmuc2c7pkMCWZxC59F13nh_llxATuwIPYeU6dVUkICXG44okKKB-Epgv5PlvvZIATm7zcI6P7Zrz20W_NIMUAl9MZvj5iPH0Y31tnM-bQtJgPRX7UM-MSzK_c2rThETMXbwH6gEqvE3LSUpNRKXw4tdWHLRHtHI42wRpv1RP1H0gXFUl2H2wHfjGBQ97LbA7KKORDtEGzNR9qm7bp" alt="Rosewood Lip Tint" class="w-10 h-10 rounded-md object-cover shrink-0">
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">Rosewood Lip Tint</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">Velvet Dew Beauty · 312 sold</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums">$8,736</span>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2DD714r2yNon9JgulU63zf0welYp6AjsPOkuUlJ7-LL93LWv9yCPv730w-KH_2HyKS8J6PGYJ6wumpAU9Q0nsOhqZtoZ9DdwPhUqOSZD6IW6wXRJOXnu5dJhkxq7QM3v_Iw0_SQkWby0porhJWNsi7zm_V318Bw40NvqJs1cTe4C7bwqdWu3hc1WUESPatxpFWjwdg6DKDQt8IlTBdNVJ-q9VNGIc1X1fJxZEq0f7VlfVKK8sTtWcFA" alt="Silk Wrap Midi Dress" class="w-10 h-10 rounded-md object-cover shrink-0">
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">Silk Wrap Midi Dress</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">Atelier Noor · 94 sold</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums">$11,092</span>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9wdByrKQGfCVX4gaPTet0nTusYAQexYI7fiKh93ukgxiA2L-NIG523rFu6PUhgtikdQmprj-_9o0uQJEeyOALLMR9oCIy66o6Dy2kp3BV-9skhjnMIhyuebYz6-TKqdHBPJod1ZSc-Z5pKNR_jWWeAa5rCtyey3BDz3g2gxCTjXLIdXFcZOJjs_Gtt1pDKO6bwg0-yapHf8OhTvBRFTxNLyc64RfBJk7rqlHoKT6QQdU4XBUWHs0H" alt="18k Vermeil Hoops" class="w-10 h-10 rounded-md object-cover shrink-0">
+                    <div>
+                      <p class="font-title text-title-md text-on-surface">18k Vermeil Hoops</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">Aura Gold Studio · 164 sold</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums">$10,496</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- B. VENDOR MANAGEMENT                                      -->
+        <!-- ========================================================= -->
+        <section id="tab-vendors" class="tab-panel hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <input id="vendor-search" type="search" placeholder="Search vendor or owner..." class="h-10 px-4 rounded-full bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-primary/20">
+              <select id="vendor-status-filter" aria-label="Filter vendor status" class="h-10 rounded-full bg-surface-container-lowest border border-outline-variant pl-4 pr-8 font-label text-label-md text-on-surface">
+                <option value="all">Status: All</option>
+                <option value="Active">Active</option>
+                <option value="Pending">Pending Approval</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </div>
+            <span id="vendor-count-label" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Showing 4 vendors</span>
+          </div>
+
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low font-label text-label-sm text-on-surface-variant">
+                  <th class="py-3.5 px-4">Vendor &amp; Owner</th>
+                  <th class="py-3.5 px-4">KYC</th>
+                  <th class="py-3.5 px-4">Plan</th>
+                  <th class="py-3.5 px-4">Sales / Orders</th>
+                  <th class="py-3.5 px-4">Last Login</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4">Controls</th>
+                </tr>
+              </thead>
+              <tbody id="vendors-tbody" class="divide-y divide-outline-variant/40 font-body text-body-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- C. STORE MANAGEMENT                                       -->
+        <!-- ========================================================= -->
+        <section id="tab-stores" class="tab-panel hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <p class="font-body text-body-md text-on-surface-variant">Approve stores, manage custom URLs, WhatsApp numbers, and monitor store performance.</p>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 stores listed</span>
+          </div>
+          <div id="admin-stores-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- D. CUSTOMER MANAGEMENT                                    -->
+        <!-- ========================================================= -->
+        <section id="tab-customers" class="tab-panel hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <input id="customer-search" type="search" placeholder="Search customer name or phone..." class="h-10 px-4 rounded-full bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface">
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">8,420 registered customers</span>
+          </div>
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low font-label text-label-sm text-on-surface-variant">
+                  <th class="py-3.5 px-4">Customer</th>
+                  <th class="py-3.5 px-4">Mobile Number</th>
+                  <th class="py-3.5 px-4">Registered</th>
+                  <th class="py-3.5 px-4">Orders</th>
+                  <th class="py-3.5 px-4">Total Spent</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customers-tbody" class="divide-y divide-outline-variant/40 font-body text-body-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- E. ORDER MANAGEMENT (MANUAL WHATSAPP STATUS CONTROL)      -->
+        <!-- ========================================================= -->
+        <section id="tab-orders" class="tab-panel hidden flex-col gap-6">
+          <div class="rounded-xl bg-warning-container/60 border border-warning/30 p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-warning text-[20px]" aria-hidden="true">info</span>
+            <p class="font-body text-body-md text-on-warning-container">
+              <strong>WhatsApp Order Control:</strong> Placing an order on WhatsApp does not auto-confirm payment. Use the status and payment selectors below to update orders manually.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-ostatus="all" class="order-filter-btn h-9 px-4 rounded-full bg-primary text-on-primary font-label text-label-md">All Orders</button>
+              <button type="button" data-ostatus="Pending" class="order-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md">Pending</button>
+              <button type="button" data-ostatus="Completed" class="order-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md">Completed</button>
+              <button type="button" data-ostatus="Cancelled" class="order-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md">Cancelled</button>
+            </div>
+            <button type="button" id="export-csv-btn" class="h-10 inline-flex items-center gap-2 px-5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md hover:border-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Export CSV / Excel</span>
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low font-label text-label-sm text-on-surface-variant">
+                  <th class="py-3.5 px-4">Order ID &amp; Date</th>
+                  <th class="py-3.5 px-4">Vendor</th>
+                  <th class="py-3.5 px-4">Customer</th>
+                  <th class="py-3.5 px-4">Product Details</th>
+                  <th class="py-3.5 px-4">Amount</th>
+                  <th class="py-3.5 px-4">Payment Status</th>
+                  <th class="py-3.5 px-4">Order Status (Manual)</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody" class="divide-y divide-outline-variant/40 font-body text-body-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- F. PRODUCT MANAGEMENT                                     -->
+        <!-- ========================================================= -->
+        <section id="tab-products" class="tab-panel hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-pfilter="all" class="prod-filter-btn h-9 px-4 rounded-full bg-primary text-on-primary font-label text-label-md">All Products</button>
+              <button type="button" data-pfilter="pending" class="prod-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md">Pending Approval</button>
+              <button type="button" data-pfilter="out" class="prod-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md">Out of Stock</button>
+              <button type="button" data-pfilter="featured" class="prod-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md">Featured</button>
+              <button type="button" data-pfilter="reported" class="prod-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md">Reported</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low font-label text-label-sm text-on-surface-variant">
+                  <th class="py-3.5 px-4">Product</th>
+                  <th class="py-3.5 px-4">Vendor</th>
+                  <th class="py-3.5 px-4">Category</th>
+                  <th class="py-3.5 px-4">Price</th>
+                  <th class="py-3.5 px-4">Stock</th>
+                  <th class="py-3.5 px-4">Visibility &amp; Featured</th>
+                  <th class="py-3.5 px-4">Approval</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody" class="divide-y divide-outline-variant/40 font-body text-body-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- G. SUBSCRIPTION & REVENUE MANAGEMENT                      -->
+        <!-- ========================================================= -->
+        <section id="tab-subscriptions" class="tab-panel hidden flex-col gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant">Free Plan</span>
+                <p class="font-mono text-headline-lg text-on-surface tabular-nums pt-1">$0<span class="font-body text-body-sm text-on-surface-variant">/mo</span></p>
+                <p class="font-body text-body-sm text-on-surface-variant pt-1">Up to 15 products · Standard WhatsApp orders</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary tabular-nums">52 active stores</span>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border-2 border-primary p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <span class="font-label text-label-sm text-primary">Basic Plan (Monthly / Yearly)</span>
+                <p class="font-mono text-headline-lg text-on-surface tabular-nums pt-1">$29<span class="font-body text-body-sm text-on-surface-variant">/mo</span></p>
+                <p class="font-body text-body-sm text-on-surface-variant pt-1">Up to 150 products · Custom URL · Order tracker</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary tabular-nums">68 active stores</span>
+            </article>
+
+            <article class="h-full rounded-xl bg-primary text-on-primary p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <span class="font-label text-label-sm text-secondary-container">Premium Plan (Monthly / Yearly)</span>
+                <p class="font-mono text-headline-lg text-on-primary tabular-nums pt-1">$79<span class="font-body text-body-sm text-on-primary-container">/mo</span></p>
+                <p class="font-body text-body-sm text-on-primary-container pt-1">Unlimited products · Featured placement · Priority support</p>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary-container tabular-nums">44 active stores</span>
+            </article>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <article class="lg:col-span-8 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface">Subscriptions &amp; Payment History</h2>
+                <span class="font-mono text-mono-sm text-primary tabular-nums">Platform Revenue: $14,890</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant/60 bg-surface-container-low font-label text-label-sm text-on-surface-variant">
+                      <th class="py-3 px-3">Vendor</th>
+                      <th class="py-3 px-3">Plan &amp; Cycle</th>
+                      <th class="py-3 px-3">Amount</th>
+                      <th class="py-3 px-3">Status</th>
+                      <th class="py-3 px-3">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant/40 font-body text-body-sm">
+                    <tr>
+                      <td class="py-3 px-3 font-medium">Atelier Noor</td>
+                      <td class="py-3 px-3">Premium · Yearly</td>
+                      <td class="py-3 px-3 font-mono tabular-nums">$790.00</td>
+                      <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Active</span></td>
+                      <td class="py-3 px-3"><button type="button" onclick="showToast(&#39;Invoice #INV-9021 downloaded&#39;)" class="font-label text-label-sm text-primary hover:underline">Receipt</button></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-3 font-medium">Solis Footwear</td>
+                      <td class="py-3 px-3">Basic · Monthly</td>
+                      <td class="py-3 px-3 font-mono tabular-nums">$29.00</td>
+                      <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Failed Payment</span></td>
+                      <td class="py-3 px-3"><button type="button" onclick="showToast(&#39;Renewal reminder sent to Solis Footwear&#39;)" class="font-label text-label-sm text-primary hover:underline">Retry / Renew</button></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-3 font-medium">Maison Kora</td>
+                      <td class="py-3 px-3">Basic · Monthly</td>
+                      <td class="py-3 px-3 font-mono tabular-nums">$29.00</td>
+                      <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Expired</span></td>
+                      <td class="py-3 px-3"><button type="button" onclick="showToast(&#39;Subscription renewed for Maison Kora&#39;)" class="font-label text-label-sm text-primary hover:underline">Renew Now</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="lg:col-span-4 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-on-surface">Coupons &amp; Discounts</h2>
+              <div class="flex flex-col gap-2.5">
+                <div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+                  <div>
+                    <p class="font-mono text-mono-md text-on-surface">WAPLY20</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">20% off Yearly Plans</p>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Active</span>
+                </div>
+                <div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+                  <div>
+                    <p class="font-mono text-mono-md text-on-surface">STARTFREE</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">30-day Basic trial</p>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Active</span>
+                </div>
+              </div>
+              <button type="button" onclick="showToast(&#39;New coupon code created&#39;)" class="w-full h-10 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Create Coupon</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- H. PLATFORM SETTINGS                                      -->
+        <!-- ========================================================= -->
+        <section id="tab-settings" class="tab-panel hidden flex-col gap-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-on-surface">Admin Profile &amp; Roles</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1">
+                  <label for="adm-name" class="font-label text-label-sm text-on-surface-variant">Admin Name</label>
+                  <input id="adm-name" type="text" value="Raza Ali" class="h-10 px-4 rounded-full bg-surface-container-low border border-outline-variant/60 font-body text-body-md">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="adm-role" class="font-label text-label-sm text-on-surface-variant">Role &amp; Permissions</label>
+                  <select id="adm-role" class="h-10 rounded-full bg-surface-container-low border border-outline-variant/60 px-4 font-body text-body-md">
+                    <option>Super Admin (Full Access)</option>
+                    <option>Operations Manager</option>
+                    <option>Finance &amp; Billing</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="adm-brand" class="font-label text-label-sm text-on-surface-variant">Website / App Branding</label>
+                <input id="adm-brand" type="text" value="Waplly — Multi-Vendor WhatsApp Marketplace" class="h-10 px-4 rounded-full bg-surface-container-low border border-outline-variant/60 font-body text-body-md">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="adm-cats" class="font-label text-label-sm text-on-surface-variant">Active Categories</label>
+                <input id="adm-cats" type="text" value="Clothing, Jewellery, Makeup, Shoes, Electronics, Home" class="h-10 px-4 rounded-full bg-surface-container-low border border-outline-variant/60 font-body text-body-md">
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-on-surface">WhatsApp, Notifications &amp; Policies</h2>
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant/40">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">WhatsApp Order Formatting</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Include SKU, variant, and delivery address automatically</p>
+                </div>
+                <input type="checkbox" checked aria-label="WhatsApp order formatting" class="rounded text-primary focus:ring-primary">
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant/40">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Admin Email &amp; Push Alerts</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Notify on new vendor KYC, reported items, or failed billing</p>
+                </div>
+                <input type="checkbox" checked aria-label="Admin notifications" class="rounded text-primary focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="adm-support" class="font-label text-label-sm text-on-surface-variant">Support WhatsApp &amp; Email</label>
+                <input id="adm-support" type="text" value="support@example.com · +1 (555) 019-2834" class="h-10 px-4 rounded-full bg-surface-container-low border border-outline-variant/60 font-mono text-mono-sm">
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" onclick="showToast(&#39;Privacy Policy &amp; Terms updated&#39;)" class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">Privacy &amp; Terms</button>
+                <button type="button" onclick="showToast(&#39;Database backup &amp; security audit completed&#39;)" class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container">Run Backup</button>
+                <button type="button" onclick="showToast(&#39;Platform settings saved&#39;)" class="px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container ml-auto">Save Settings</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Activity Logs -->
+          <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-3">
+            <h2 class="font-headline text-headline-md text-on-surface">Recent Admin Activity Logs</h2>
+            <ul class="divide-y divide-outline-variant/40 font-body text-body-sm">
+              <li class="py-2.5 flex items-center justify-between"><span>Approved store <strong>Velvet Dew Beauty</strong></span><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 2 · 10:15 AM</span></li>
+              <li class="py-2.5 flex items-center justify-between"><span>Updated order <strong>WPL-84920</strong> status to Completed</span><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 2 · 09:42 AM</span></li>
+              <li class="py-2.5 flex items-center justify-between"><span>Generated automated platform backup</span><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 1 · 11:30 PM</span></li>
+            </ul>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Banner -->
+  <div id="admin-toast" role="status" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-full bg-inverse-surface text-inverse-on-surface font-label text-label-md shadow-lg"></div>
+
+  <!-- Vendor Profile / Customer History Modal -->
+  <div id="detail-modal-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden" aria-hidden="true"></div>
+  <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xl p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline-variant/50 pb-3">
+        <h2 id="detail-modal-title" class="font-headline text-headline-md text-on-surface">Details</h2>
+        <button type="button" onclick="closeDetailModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-surface-container-low inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div id="detail-modal-body" class="flex flex-col gap-3 font-body text-body-md text-on-surface-variant"></div>
+    </div>
+  </div>
+
+  <script>
+    const TAB_TITLES = {
+      overview: 'Dashboard Overview',
+      vendors: 'Vendor Management',
+      stores: 'Store Management',
+      customers: 'Customer Management',
+      orders: 'Order Management',
+      products: 'Product Management',
+      subscriptions: 'Subscriptions & Revenue',
+      settings: 'Platform Settings'
+    };
+
+    const SALES_DATA = {
+      daily: { sub: 'Daily GMV across the last 7 days', bars: [{ l: 'Mon', v: 2140, h: 48 }, { l: 'Tue', v: 2890, h: 64 }, { l: 'Wed', v: 2450, h: 54 }, { l: 'Thu', v: 3620, h: 80 }, { l: 'Fri', v: 4120, h: 92 }, { l: 'Sat', v: 4480, h: 100 }, { l: 'Sun', v: 3290, h: 73 }] },
+      weekly: { sub: 'Weekly GMV across the last 7 weeks', bars: [{ l: 'W1', v: 12400, h: 52 }, { l: 'W2', v: 14800, h: 62 }, { l: 'W3', v: 13900, h: 58 }, { l: 'W4', v: 17200, h: 72 }, { l: 'W5', v: 19400, h: 81 }, { l: 'W6', v: 21800, h: 91 }, { l: 'W7', v: 23900, h: 100 }] },
+      monthly: { sub: 'Monthly platform GMV across all active stores', bars: [{ l: 'Jun', v: 38200, h: 55 }, { l: 'Jul', v: 42100, h: 61 }, { l: 'Aug', v: 46800, h: 68 }, { l: 'Sep', v: 51400, h: 75 }, { l: 'Oct', v: 58900, h: 86 }, { l: 'Nov', v: 63200, h: 92 }, { l: 'Dec', v: 68420, h: 100 }] }
+    };
+
+    let vendors = [
+      { id: 'v1', name: 'Atelier Noor', owner: 'Noor Al-Mansoor', kyc: 'Verified', plan: 'Premium', sales: '$18,420', orders: 142, login: '12 mins ago', status: 'Active' },
+      { id: 'v2', name: 'Aura Gold Studio', owner: 'Meera Kapoor', kyc: 'Verified', plan: 'Basic', sales: '$12,680', orders: 196, login: '1 hr ago', status: 'Active' },
+      { id: 'v3', name: 'Zayra Essentials', owner: 'Zayra Khan', kyc: 'Pending', plan: 'Free', sales: '$0', orders: 0, login: 'Today, 9:10 AM', status: 'Pending' },
+      { id: 'v4', name: 'Solis Footwear', owner: 'Elena Solis', kyc: 'Verified', plan: 'Basic', sales: '$15,940', orders: 118, login: '3 days ago', status: 'Suspended' }
+    ];
+
+    let stores = [
+      { id: 'st1', name: 'Atelier Noor', category: 'Clothing', whatsapp: '+1 XXX XXX XXXX', url: 'waply.shop/atelier-noor', custom: 'Published', products: 42, perf: '$18.4k · 4.9★', active: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrC2DD714r2yNon9JgulU63zf0welYp6AjsPOkuUlJ7-LL93LWv9yCPv730w-KH_2HyKS8J6PGYJ6wumpAU9Q0nsOhqZtoZ9DdwPhUqOSZD6IW6wXRJOXnu5dJhkxq7QM3v_Iw0_SQkWby0porhJWNsi7zm_V318Bw40NvqJs1cTe4C7bwqdWu3hc1WUESPatxpFWjwdg6DKDQt8IlTBdNVJ-q9VNGIc1X1fJxZEq0f7VlfVKK8sTtWcFA' },
+      { id: 'st2', name: 'Aura Gold Studio', category: 'Jewellery', whatsapp: '+1 XXX XXX XXXX', url: 'waply.shop/aura-gold', custom: 'Published', products: 28, perf: '$12.6k · 4.8★', active: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA9wdByrKQGfCVX4gaPTet0nTusYAQexYI7fiKh93ukgxiA2L-NIG523rFu6PUhgtikdQmprj-_9o0uQJEeyOALLMR9oCIy66o6Dy2kp3BV-9skhjnMIhyuebYz6-TKqdHBPJod1ZSc-Z5pKNR_jWWeAa5rCtyey3BDz3g2gxCTjXLIdXFcZOJjs_Gtt1pDKO6bwg0-yapHf8OhTvBRFTxNLyc64RfBJk7rqlHoKT6QQdU4XBUWHs0H' },
+      { id: 'st3', name: 'Velvet Dew Beauty', category: 'Makeup', whatsapp: '+1 XXX XXX XXXX', url: 'waply.shop/velvet-dew', custom: 'Published', products: 19, perf: '$9.8k · 5.0★', active: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDXuG-V-18vuCrcCFY3pBfuxyDAXvmLvJ_cmuc2c7pkMCWZxC59F13nh_llxATuwIPYeU6dVUkICXG44okKKB-Epgv5PlvvZIATm7zcI6P7Zrz20W_NIMUAl9MZvj5iPH0Y31tnM-bQtJgPRX7UM-MSzK_c2rThETMXbwH6gEqvE3LSUpNRKXw4tdWHLRHtHI42wRpv1RP1H0gXFUl2H2wHfjGBQ97LbA7KKORDtEGzNR9qm7bp' },
+      { id: 'st4', name: 'Zayra Essentials', category: 'All Categories', whatsapp: '+92 XXX XXX XXXX', url: 'waply.shop/zayra', custom: 'Pending Review', products: 14, perf: 'New Store', active: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBKLtRZYJgjSv06qsCJUTPXgNqMY702TO2GrbPlVFcV2xGKOzeeJMTF89dp_7DytV0Yc8Vu5lb5UQwgIBeX5QWLQn9xdfTL2qvEqEL3z0IBvkL65nQyHnbRWg1_U46aw2hi7S1h0tdsgobvnh5rAjQcUyp68CAlKfUVjUEB05QtQ_rXnyAFzi4FN8EpKD_xH7VRPXqvgP3rWp3pRqUngUvkjUWsIkzGH6d6taLiN4-Xm7IxSi0K7Vr1BbY' }
+    ];
+
+    let customers = [
+      { id: 'c1', name: 'Amara Vance', phone: '+1 (555) 234-8910', reg: 'Oct 14, 2026', orders: 9, spent: '$1,142.00', active: true },
+      { id: 'c2', name: 'Sana Tariq', phone: '+92 XXX XXX XXXX', reg: 'Nov 02, 2026', orders: 5, spent: '$488.00', active: true },
+      { id: 'c3', name: 'Priya Nair', phone: '+91 XXXXX XXXXX', reg: 'Nov 19, 2026', orders: 2, spent: '$196.00', active: false }
+    ];
+
+    let orders = [
+      { id: 'WPL-84920', date: 'Dec 2, 10:14 AM', vendor: 'Atelier Noor', customer: 'Amara Vance', product: '1x Silk Wrap Midi Dress (M)', amount: '$118.00', payment: 'Unpaid (WhatsApp)', status: 'Pending' },
+      { id: 'WPL-84918', date: 'Dec 2, 09:30 AM', vendor: 'Aura Gold Studio', customer: 'Sana Tariq', product: '2x 18k Vermeil Hoops', amount: '$128.00', payment: 'Paid', status: 'Completed' },
+      { id: 'WPL-84905', date: 'Dec 1, 04:45 PM', vendor: 'Velvet Dew Beauty', customer: 'Priya Nair', product: '1x Rosewood Lip Tint', amount: '$28.00', payment: 'Refunded', status: 'Cancelled' }
+    ];
+
+    let products = [
+      { id: 'pr1', name: 'Silk Wrap Midi Dress', vendor: 'Atelier Noor', cat: 'Clothing', price: '$118.00', stock: 14, visible: true, featured: true, reported: false, status: 'Approved', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC2DD714r2yNon9JgulU63zf0welYp6AjsPOkuUlJ7-LL93LWv9yCPv730w-KH_2HyKS8J6PGYJ6wumpAU9Q0nsOhqZtoZ9DdwPhUqOSZD6IW6wXRJOXnu5dJhkxq7QM3v_Iw0_SQkWby0porhJWNsi7zm_V318Bw40NvqJs1cTe4C7bwqdWu3hc1WUESPatxpFWjwdg6DKDQt8IlTBdNVJ-q9VNGIc1X1fJxZEq0f7VlfVKK8sTtWcFA' },
+      { id: 'pr2', name: '18k Vermeil Hoops', vendor: 'Aura Gold Studio', cat: 'Jewellery', price: '$64.00', stock: 0, visible: true, featured: false, reported: false, status: 'Approved', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA9wdByrKQGfCVX4gaPTet0nTusYAQexYI7fiKh93ukgxiA2L-NIG523rFu6PUhgtikdQmprj-_9o0uQJEeyOALLMR9oCIy66o6Dy2kp3BV-9skhjnMIhyuebYz6-TKqdHBPJod1ZSc-Z5pKNR_jWWeAa5rCtyey3BDz3g2gxCTjXLIdXFcZOJjs_Gtt1pDKO6bwg0-yapHf8OhTvBRFTxNLyc64RfBJk7rqlHoKT6QQdU4XBUWHs0H' },
+      { id: 'pr3', name: 'Botanical Lip Stain', vendor: 'Zayra Essentials', cat: 'Makeup', price: '$24.00', stock: 30, visible: false, featured: false, reported: false, status: 'Pending', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDXuG-V-18vuCrcCFY3pBfuxyDAXvmLvJ_cmuc2c7pkMCWZxC59F13nh_llxATuwIPYeU6dVUkICXG44okKKB-Epgv5PlvvZIATm7zcI6P7Zrz20W_NIMUAl9MZvj5iPH0Y31tnM-bQtJgPRX7UM-MSzK_c2rThETMXbwH6gEqvE3LSUpNRKXw4tdWHLRHtHI42wRpv1RP1H0gXFUl2H2wHfjGBQ97LbA7KKORDtEGzNR9qm7bp' },
+      { id: 'pr4', name: 'Woven Leather Mules', vendor: 'Solis Footwear', cat: 'Shoes', price: '$135.00', stock: 8, visible: true, featured: false, reported: true, status: 'Approved', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB3lCeT6bGfIeALe2wuw39ayb2vW2qraGrr6IDJuwvIOUpU_6CQdf_5F7ZwqU7TYnoeoxQ-4T8cZ9jbi9FQs87cqg_swWuhi5fd5_UdKVAOiuGSCuyJRISZpQA3ceykZAN9xFk1unk2ByE7RkWWTzgg2OSDzyNWTzBTPzS9pQUZz4HxA5Dqu8TUinpnCKmwXLPg93z7SSFdBSXTsHxMg9UYr1dl2aWBgaiqlxIZUoxCtmnS_nlrRQYDAL6sQA' }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('admin-toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.add('hidden');
+        p.classList.remove('flex');
+      });
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+      }
+      document.getElementById('topbar-title').textContent = TAB_TITLES[tabId] || 'Admin Dashboard';
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md text-left transition-colors duration-state-change'
+          : 'admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md text-left transition-colors duration-state-change';
+      });
+      closeSidebar();
+    }
+
+    function renderSalesChart(range) {
+      const cfg = SALES_DATA[range];
+      document.getElementById('sales-chart-sub').textContent = cfg.sub;
+      document.getElementById('sales-bars').innerHTML = cfg.bars.map(b => `
+        <div class="flex flex-col items-center justify-end h-full gap-2">
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">$${(b.v / 1000).toFixed(1)}k</span>
+          <div class="w-full max-w-[40px] rounded-t-md bg-primary" style="height: ${b.h}%;"></div>
+          <span class="font-label text-label-sm text-on-surface-variant">${b.l}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderVendors() {
+      const q = (document.getElementById('vendor-search').value || '').toLowerCase();
+      const sf = document.getElementById('vendor-status-filter').value;
+      const list = vendors.filter(v => (sf === 'all' || v.status === sf) && (!q || v.name.toLowerCase().includes(q) || v.owner.toLowerCase().includes(q)));
+      document.getElementById('vendor-count-label').textContent = `Showing ${list.length} vendors`;
+      document.getElementById('vendors-tbody').innerHTML = list.map(v => `
+        <tr>
+          <td class="py-3.5 px-4">
+            <p class="font-title text-title-md text-on-surface">${v.name}</p>
+            <p class="font-body text-body-sm text-on-surface-variant">${v.owner}</p>
+          </td>
+          <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full ${v.kyc === 'Verified' ? 'bg-surface-variant text-primary' : 'bg-warning-container text-on-warning-container'} font-label text-label-sm">${v.kyc}</span></td>
+          <td class="py-3.5 px-4 font-label text-label-sm">${v.plan}</td>
+          <td class="py-3.5 px-4 font-mono tabular-nums">${v.sales} · ${v.orders} orders</td>
+          <td class="py-3.5 px-4 font-mono text-mono-sm text-on-surface-variant">${v.login}</td>
+          <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full ${v.status === 'Active' ? 'bg-surface-variant text-primary' : v.status === 'Pending' ? 'bg-secondary-container text-on-secondary-container' : 'bg-error-container text-on-error-container'} font-label text-label-sm">${v.status}</span></td>
+          <td class="py-3.5 px-4">
+            <div class="flex flex-wrap items-center gap-2">
+              ${v.status === 'Pending' ? `<button type="button" onclick="setVendorStatus('${v.id}', 'Active')" class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">Approve</button>` : ''}
+              <button type="button" onclick="setVendorStatus('${v.id}', '${v.status === 'Suspended' ? 'Active' : 'Suspended'}')" class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-surface-container">${v.status === 'Suspended' ? 'Activate' : 'Suspend'}</button>
+              <button type="button" onclick="openVendorDetail('${v.id}')" class="px-3 py-1 rounded-full border border-outline-variant text-primary font-label text-label-sm">Profile</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderStores() {
+      document.getElementById('admin-stores-grid').innerHTML = stores.map(s => `
+        <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="${s.img}" alt="${s.name}" class="w-12 h-12 rounded-full object-cover shrink-0" />
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">${s.name}</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">${s.category} · ${s.products} products</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full ${s.active ? 'bg-surface-variant text-primary' : 'bg-warning-container text-on-warning-container'} font-label text-label-sm">${s.active ? 'Active' : 'Pending'}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 font-mono text-mono-sm text-on-surface-variant bg-surface-container-low p-3 rounded-lg">
+            <span>WA: ${s.whatsapp}</span>
+            <span>URL: ${s.url}</span>
+            <span>Setup: ${s.custom}</span>
+            <span>Perf: ${s.perf}</span>
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-outline-variant/40">
+            <a href="vendor_personal_store.html" class="font-label text-label-md text-primary hover:underline">Preview Store</a>
+            <button type="button" onclick="toggleStore('${s.id}')" class="px-4 py-1.5 rounded-full ${s.active ? 'bg-surface-container-low text-on-surface' : 'bg-primary text-on-primary'} font-label text-label-sm">${s.active ? 'Deactivate' : 'Approve & Activate'}</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCustomers() {
+      const q = (document.getElementById('customer-search').value || '').toLowerCase();
+      const list = customers.filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q));
+      document.getElementById('customers-tbody').innerHTML = list.map(c => `
+        <tr>
+          <td class="py-3.5 px-4 font-title text-title-md text-on-surface">${c.name}</td>
+          <td class="py-3.5 px-4 font-mono text-mono-sm">${c.phone}</td>
+          <td class="py-3.5 px-4 text-on-surface-variant">${c.reg}</td>
+          <td class="py-3.5 px-4 font-mono tabular-nums">${c.orders}</td>
+          <td class="py-3.5 px-4 font-mono tabular-nums">${c.spent}</td>
+          <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full ${c.active ? 'bg-surface-variant text-primary' : 'bg-error-container text-on-error-container'} font-label text-label-sm">${c.active ? 'Active' : 'Blocked'}</span></td>
+          <td class="py-3.5 px-4">
+            <button type="button" onclick="toggleCustomer('${c.id}')" class="px-3 py-1 rounded-full bg-surface-container-low font-label text-label-sm text-on-surface hover:bg-surface-container">${c.active ? 'Block' : 'Unblock'}</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    let orderStatusFilter = 'all';
+    function renderOrders() {
+      const list = orders.filter(o => orderStatusFilter === 'all' || o.status === orderStatusFilter);
+      document.getElementById('orders-tbody').innerHTML = list.map(o => `
+        <tr>
+          <td class="py-3.5 px-4"><p class="font-mono text-mono-sm text-on-surface">${o.id}</p><p class="text-body-sm text-on-surface-variant">${o.date}</p></td>
+          <td class="py-3.5 px-4 font-medium">${o.vendor}</td>
+          <td class="py-3.5 px-4">${o.customer}</td>
+          <td class="py-3.5 px-4 text-on-surface-variant">${o.product}</td>
+          <td class="py-3.5 px-4 font-mono tabular-nums">${o.amount}</td>
+          <td class="py-3.5 px-4">
+            <select aria-label="Payment status for ${o.id}" onchange="updateOrderField('${o.id}', 'payment', this.value)" class="h-8 rounded-full bg-surface-container-low border border-outline-variant/60 pl-3 pr-7 font-label text-label-sm">
+              <option ${o.payment === 'Unpaid (WhatsApp)' ? 'selected' : ''}>Unpaid (WhatsApp)</option>
+              <option ${o.payment === 'Paid' ? 'selected' : ''}>Paid</option>
+              <option ${o.payment === 'Refunded' ? 'selected' : ''}>Refunded</option>
+            </select>
+          </td>
+          <td class="py-3.5 px-4">
+            <select aria-label="Order status for ${o.id}" onchange="updateOrderField('${o.id}', 'status', this.value)" class="h-8 rounded-full bg-surface-container-low border border-outline-variant/60 pl-3 pr-7 font-label text-label-sm">
+              <option ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+              <option ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              <option ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    let prodFilter = 'all';
+    function renderProducts() {
+      const list = products.filter(p => {
+        if (prodFilter === 'pending') return p.status === 'Pending';
+        if (prodFilter === 'out') return p.stock === 0;
+        if (prodFilter === 'featured') return p.featured;
+        if (prodFilter === 'reported') return p.reported;
+        return true;
+      });
+      document.getElementById('products-tbody').innerHTML = list.map(p => `
+        <tr>
+          <td class="py-3.5 px-4">
+            <div class="flex items-center gap-3">
+              <img src="${p.img}" alt="${p.name}" class="w-10 h-10 rounded-md object-cover shrink-0" />
+              <div>
+                <p class="font-title text-title-md text-on-surface">${p.name}</p>
+                ${p.reported ? '<span class="font-label text-label-sm text-error">Reported</span>' : ''}
+              </div>
+            </div>
+          </td>
+          <td class="py-3.5 px-4">${p.vendor}</td>
+          <td class="py-3.5 px-4">${p.cat}</td>
+          <td class="py-3.5 px-4 font-mono tabular-nums">${p.price}</td>
+          <td class="py-3.5 px-4 font-mono tabular-nums">${p.stock === 0 ? '<span class="text-error">Out of stock</span>' : p.stock}</td>
+          <td class="py-3.5 px-4">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleProd('${p.id}', 'visible')" class="px-2.5 py-1 rounded-full ${p.visible ? 'bg-surface-variant text-primary' : 'bg-surface-container-low text-on-surface-variant'} font-label text-label-sm">${p.visible ? 'Visible' : 'Hidden'}</button>
+              <button type="button" onclick="toggleProd('${p.id}', 'featured')" class="px-2.5 py-1 rounded-full ${p.featured ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container-low text-on-surface-variant'} font-label text-label-sm">${p.featured ? 'Featured' : 'Standard'}</button>
+            </div>
+          </td>
+          <td class="py-3.5 px-4">
+            <button type="button" onclick="approveProd('${p.id}')" class="px-3 py-1 rounded-full ${p.status === 'Approved' ? 'bg-surface-variant text-primary' : 'bg-primary text-on-primary'} font-label text-label-sm">${p.status === 'Approved' ? 'Approved' : 'Approve'}</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.setVendorStatus = (id, status) => { const v = vendors.find(x => x.id === id); if (v) { v.status = status; if (status === 'Active') v.kyc = 'Verified'; renderVendors(); showToast(`${v.name} marked ${status}`); } };
+    window.openVendorDetail = (id) => {
+      const v = vendors.find(x => x.id === id);
+      if (!v) return;
+      document.getElementById('detail-modal-title').textContent = v.name;
+      document.getElementById('detail-modal-body').innerHTML = `
+        <p><strong>Owner:</strong> ${v.owner}</p>
+        <p><strong>KYC Status:</strong> ${v.kyc} · <strong>Plan:</strong> ${v.plan}</p>
+        <p><strong>Performance:</strong> ${v.sales} across ${v.orders} orders</p>
+        <p><strong>Last Login:</strong> ${v.login}</p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="vendor_personal_store.html" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Preview Store</a>
+          <button type="button" onclick="showToast('Password reset email sent to ${v.owner}')" class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md">Send Password Reset</button>
+        </div>
+      `;
+      document.getElementById('detail-modal-backdrop').classList.remove('hidden');
+      document.getElementById('detail-modal').classList.remove('hidden');
+      document.getElementById('detail-modal').classList.add('flex');
+    };
+    window.closeDetailModal = () => {
+      document.getElementById('detail-modal-backdrop').classList.add('hidden');
+      document.getElementById('detail-modal').classList.add('hidden');
+      document.getElementById('detail-modal').classList.remove('flex');
+    };
+    window.toggleStore = (id) => { const s = stores.find(x => x.id === id); if (s) { s.active = !s.active; s.custom = s.active ? 'Published' : 'Paused'; renderStores(); showToast(`${s.name} ${s.active ? 'activated' : 'deactivated'}`); } };
+    window.toggleCustomer = (id) => { const c = customers.find(x => x.id === id); if (c) { c.active = !c.active; renderCustomers(); showToast(`${c.name} ${c.active ? 'unblocked' : 'blocked'}`); } };
+    window.updateOrderField = (id, field, val) => { const o = orders.find(x => x.id === id); if (o) { o[field] = val; showToast(`Order ${id} ${field} updated to ${val}`); } };
+    window.toggleProd = (id, field) => { const p = products.find(x => x.id === id); if (p) { p[field] = !p[field]; renderProducts(); showToast(`Updated ${p.name}`); } };
+    window.approveProd = (id) => { const p = products.find(x => x.id === id); if (p) { p.status = 'Approved'; p.visible = true; renderProducts(); showToast(`${p.name} approved`); } };
+
+    document.querySelectorAll('.admin-nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll('.sales-range-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.sales-range-btn').forEach(b => b.className = b === btn ? 'sales-range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm bg-primary text-on-primary' : 'sales-range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm text-on-surface-variant');
+      renderSalesChart(btn.dataset.range);
+    }));
+    document.querySelectorAll('.order-filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      orderStatusFilter = btn.dataset.ostatus;
+      document.querySelectorAll('.order-filter-btn').forEach(b => b.className = b === btn ? 'order-filter-btn h-9 px-4 rounded-full bg-primary text-on-primary font-label text-label-md' : 'order-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md');
+      renderOrders();
+    }));
+    document.querySelectorAll('.prod-filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      prodFilter = btn.dataset.pfilter;
+      document.querySelectorAll('.prod-filter-btn').forEach(b => b.className = b === btn ? 'prod-filter-btn h-9 px-4 rounded-full bg-primary text-on-primary font-label text-label-md' : 'prod-filter-btn h-9 px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md');
+      renderProducts();
+    }));
+
+    document.getElementById('vendor-search').addEventListener('input', renderVendors);
+    document.getElementById('vendor-status-filter').addEventListener('change', renderVendors);
+    document.getElementById('customer-search').addEventListener('input', renderCustomers);
+    document.getElementById('export-csv-btn').addEventListener('click', () => showToast('Orders CSV prepared (3 rows exported)'));
+
+    const sidebar = document.getElementById('admin-sidebar');
+    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+    function openSidebar() { sidebar.classList.remove('-translate-x-full'); sidebarBackdrop.classList.remove('hidden'); }
+    function closeSidebar() { sidebar.classList.add('-translate-x-full'); sidebarBackdrop.classList.add('hidden'); }
+    document.getElementById('open-sidebar-btn').addEventListener('click', openSidebar);
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+    sidebarBackdrop.addEventListener('click', closeSidebar);
+
+    renderSalesChart('monthly');
+    renderVendors();
+    renderStores();
+    renderCustomers();
+    renderOrders();
+    renderProducts();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Noor — Personal Storefront · Waplly</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script><script src="../catalog.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky App Shell Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a href="../index.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+            <img src="../assets/brand.png" alt="Waplly" class="h-10 w-auto object-contain rounded-sm">
+          </a>
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6">
+            <a href="../index.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Discover</a>
+            <a href="customer_store_listing.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-1">Store</a>
+            <a href="customer_order_tracker.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Track Order</a>
+            <a href="../index.html#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">WhatsApp Ordering</a>
+          </nav>
+        </div>
+
+        <form id="store-search-form" role="search" class="hidden md:flex items-center w-full max-w-md rounded-full bg-surface-container-low border border-outline-variant/60 pl-4 pr-1.5 py-1.5 focus-within:bg-surface-container-lowest focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-colors duration-state-change">
+          <input id="store-item-search" type="search" aria-label="Search inside Atelier Noor" placeholder="Search silk dresses, linen sets inside Atelier Noor..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary shrink-0 hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">search</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span>Sign in</span>
+          </button>
+
+          <button type="button" id="open-cart-btn" aria-label="Open shopping bag" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span>Bag</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums">2</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 md:px-page-margin py-8 flex flex-col gap-10">
+
+      <!-- Storefront Banner & Personal Store Header -->
+      <section aria-label="Atelier Noor store profile" class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 overflow-hidden shadow-sm">
+        <div class="h-44 md:h-60 bg-surface-container-low overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBxLRWyIkXvWuOq3B2H4bkwQLmA2msCOU3UXK1lSTXsa32zJ_p67rZojUak3wFApXudMy_ysmdglCsO3fq0Wt08NZiD89DsMWXRh-uiWmK_U3-AajJELwpsf1swebGXrqsXTB_9Z_-3J7gCsmkfz_8S3PppvPQQSmxUKrXT2en19i9hIRVgAn7CS51bQVKLKiQLmlkhXvkX4oJPkuRPcYexAzeiytimtEZGDsZYYAhjvwQTeZR" alt="Atelier Noor store collection" class="w-full h-full object-cover">
+        </div>
+
+        <div class="p-6 md:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrARbOYM8tmzCL_7nsYaB_TaQiMUV4LKSSMmtl-RKj9LzVlCtT-7lc9pmJaiFkQPjys-9CxirhUf8UJhUtWxyiYG3dYGAMwT4UGRVPGWCVfNtUF-FszmTtuGcUFEskvXqXxeLckRzTQxjBD-1iHyNWcj_0wSbl2Id98HQzgL10Vo47JJ9VZLDe510_KpMBbVnB1D417WYn5sr2ICKRqTuYyVfqkrzhhe6cj7dWkTR4qS_5DvnzxdJ-MjAQ" alt="Atelier Noor avatar" class="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover bg-surface-container-lowest border-4 border-surface-container-lowest shadow-sm -mt-14 sm:-mt-16 shrink-0">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-display text-display-lg-mobile md:text-headline-lg text-on-surface">Atelier Noor</h1>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                  4.9 ★ (128)
+                </span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant max-w-2xl text-pretty">
+                Breathable resortwear, bias-cut silk dresses, and tailored linen sets crafted in small studio runs. Replies in ~8 mins on WhatsApp.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-1 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+                  New York Studio
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px] text-primary">inventory_2</span>
+                  42 pieces
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px] text-whatsapp">schedule</span>
+                  Same-day dispatch
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button type="button" id="store-whatsapp-btn" class="h-11 inline-flex items-center justify-center gap-2 px-6 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-md hover:bg-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+              <span>Chat on WhatsApp</span>
+            </button>
+            <button type="button" id="share-store-btn" class="h-11 inline-flex items-center justify-center gap-2 px-5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+              <span>Share Store</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Store Collection Filter Bar -->
+      <section class="flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div role="group" aria-label="Atelier Noor collections" class="flex flex-wrap items-center gap-3">
+            <button data-collection="all" aria-pressed="true" type="button" class="store-col-chip h-9 inline-flex items-center px-4 rounded-full bg-primary text-on-primary border border-transparent font-label text-label-md">All Pieces</button>
+            <button data-collection="silk" aria-pressed="false" type="button" class="store-col-chip h-9 inline-flex items-center px-4 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary hover:text-primary">Silk Dresses</button>
+            <button data-collection="linen" aria-pressed="false" type="button" class="store-col-chip h-9 inline-flex items-center px-4 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary hover:text-primary">Linen Sets</button>
+            <button data-collection="resort" aria-pressed="false" type="button" class="store-col-chip h-9 inline-flex items-center px-4 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary hover:text-primary">Resortwear</button>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <select id="store-price-filter" aria-label="Filter by price" class="h-9 rounded-full bg-surface-container-lowest border border-outline-variant pl-3.5 pr-8 font-label text-label-md text-on-surface focus:border-primary focus:ring-primary/20">
+              <option value="all">Price: All</option>
+              <option value="under-120">Under $120</option>
+              <option value="120-plus">$120 &amp; above</option>
+            </select>
+            <span id="catalog-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Showing 4 pieces</span>
+          </div>
+        </div>
+
+        <!-- Store Product Grid -->
+        <div id="store-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        </div>
+      </section>
+
+      <!-- Store Guarantees -->
+      <section class="rounded-xl bg-surface-container-low border border-outline-variant/50 p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-[22px] mt-0.5">straighten</span>
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Custom Hem &amp; Fit</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Share your height in WhatsApp chat for complimentary hem adjustments.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-[22px] mt-0.5">local_shipping</span>
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Same-Day Dispatch</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Orders confirmed before 3 PM ship the same afternoon with live tracking.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-[22px] mt-0.5">autorenew</span>
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Easy 7-Day Exchange</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Message Atelier Noor directly on WhatsApp for quick size swaps.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/60 mt-12">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="../assets/brand.png" alt="Waplly" class="h-8 w-auto object-contain rounded-sm">
+          <span class="font-body text-body-sm text-on-surface-variant">Multi-Vendor WhatsApp Marketplace</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant">© 2026 Waplly Marketplace · UI Prototype</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Slide-over Bag Drawer -->
+  <div id="cart-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden" aria-hidden="true"></div>
+  <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" class="fixed top-0 right-0 z-50 w-full max-w-md min-h-screen bg-surface-container-lowest border-l border-outline-variant shadow-xl flex flex-col justify-between translate-x-full transition-transform duration-surface-enter ease-surface-enter">
+    <div class="p-6 border-b border-outline-variant/60 flex items-center justify-between">
+      <div>
+        <h2 id="cart-drawer-title" class="font-headline text-headline-md text-on-surface">Your Bag</h2>
+        <p class="font-body text-body-sm text-on-surface-variant">Atelier Noor · WhatsApp Checkout</p>
+      </div>
+      <button type="button" id="close-cart-btn" aria-label="Close shopping bag" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+      <div class="rounded-lg bg-surface-container-low p-4 flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrARbOYM8tmzCL_7nsYaB_TaQiMUV4LKSSMmtl-RKj9LzVlCtT-7lc9pmJaiFkQPjys-9CxirhUf8UJhUtWxyiYG3dYGAMwT4UGRVPGWCVfNtUF-FszmTtuGcUFEskvXqXxeLckRzTQxjBD-1iHyNWcj_0wSbl2Id98HQzgL10Vo47JJ9VZLDe510_KpMBbVnB1D417WYn5sr2ICKRqTuYyVfqkrzhhe6cj7dWkTR4qS_5DvnzxdJ-MjAQ" alt="Silk Wrap Midi Dress" class="w-14 h-16 rounded-sm object-cover bg-surface-container-lowest shrink-0">
+        <div class="flex-1 min-w-0">
+          <p class="font-title text-title-md text-on-surface truncate">Silk Wrap Midi Dress</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Size M · Emerald</p>
+          <p class="font-mono text-mono-sm text-on-surface tabular-nums">$118.00</p>
+        </div>
+      </div>
+    </div>
+    <div class="p-6 border-t border-outline-variant/60 bg-surface-container-low flex flex-col gap-4">
+      <a href="cart_whatsapp_order.html" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+        <span>Proceed to WhatsApp Bag</span>
+      </a>
+    </div>
+  </aside>
+
+  <script>
+    const STORE_ITEMS = [
+      { id: 'an1', name: 'Silk Wrap Midi Dress', collection: 'silk', variant: 'Size M · Emerald', price: 118.00, image: 'https://lh3.googleusercontent.com/aida/ALJJyrARbOYM8tmzCL_7nsYaB_TaQiMUV4LKSSMmtl-RKj9LzVlCtT-7lc9pmJaiFkQPjys-9CxirhUf8UJhUtWxyiYG3dYGAMwT4UGRVPGWCVfNtUF-FszmTtuGcUFEskvXqXxeLckRzTQxjBD-1iHyNWcj_0wSbl2Id98HQzgL10Vo47JJ9VZLDe510_KpMBbVnB1D417WYn5sr2ICKRqTuYyVfqkrzhhe6cj7dWkTR4qS_5DvnzxdJ-MjAQ' },
+      { id: 'an2', name: 'Tailored Linen Co-ord', collection: 'linen', variant: 'Size S · Warm Ivory', price: 142.00, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAmkQCHbIXp9bsmk0X9JmbtFp61801UBv-S36g_G9GC7-HC0egd3DCuFkuxyUr-ebKYBONNfJrHwtwTccj7Vbr8ws6cAXf75L7FJSixgy6kDlTy52b3Knn2q86fx_R8clRA1h44evUj_NrwfoGcLujIemTipb6apP1CiwEC5DclkrWzQM5FLT9zHIPWE3Hf-CM0ktnR9s-__z6xuKL1Ftv9E-V8J9hTAztA9dNlAAxTtu5jwhtX2ukvhN0' },
+      { id: 'an3', name: 'Bias-Cut Silk Slip', collection: 'silk', variant: 'Size S · Champagne', price: 108.00, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBBxLRWyIkXvWuOq3B2H4bkwQLmA2msCOU3UXK1lSTXsa32zJ_p67rZojUak3wFApXudMy_ysmdglCsO3fq0Wt08NZiD89DsMWXRh-uiWmK_U3-AajJELwpsf1swebGXrqsXTB_9Z_-3J7gCsmkfz_8S3PppvPQQSmxUKrXT2en19i9hIRVgAn7CS51bQVKLKiQLmlkhXvkX4oJPkuRPcYexAzeiytimtEZGDsZYYAhjvwQTeZR' },
+      { id: 'an4', name: 'Pleated Resort Tunic', collection: 'resort', variant: 'Size L · Sage Mist', price: 96.00, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAmkQCHbIXp9bsmk0X9JmbtFp61801UBv-S36g_G9GC7-HC0egd3DCuFkuxyUr-ebKYBONNfJrHwtwTccj7Vbr8ws6cAXf75L7FJSixgy6kDlTy52b3Knn2q86fx_R8clRA1h44evUj_NrwfoGcLujIemTipb6apP1CiwEC5DclkrWzQM5FLT9zHIPWE3Hf-CM0ktnR9s-__z6xuKL1Ftv9E-V8J9hTAztA9dNlAAxTtu5jwhtX2ukvhN0' }
+    ];
+
+    let activeCol = 'all';
+    let priceFilter = 'all';
+    let query = '';
+    let bagCount = 2;
+
+    const catalogGrid = document.getElementById('store-catalog-grid');
+    const catalogCount = document.getElementById('catalog-count');
+    const cartBadge = document.getElementById('cart-badge');
+
+    function renderCatalog() {
+      const filtered = STORE_ITEMS.filter(item => {
+        const matchCol = activeCol === 'all' || item.collection === activeCol;
+        const matchPrice =
+          priceFilter === 'all' ||
+          (priceFilter === 'under-120' && item.price < 120) ||
+          (priceFilter === '120-plus' && item.price >= 120);
+        const q = query.trim().toLowerCase();
+        const matchQ = !q || item.name.toLowerCase().includes(q) || item.variant.toLowerCase().includes(q);
+        return matchCol && matchPrice && matchQ;
+      });
+
+      catalogCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'piece' : 'pieces'}`;
+
+      catalogGrid.innerHTML = filtered.map(item => `
+        <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/50 p-3.5 shadow-sm flex flex-col justify-between gap-3 transition-transform duration-state-change hover:-translate-y-0.5">
+          <div class="flex flex-col gap-3">
+            <a ${item.id==='an1'?'href="customer_product_details.html"':''} class="relative w-full aspect-[3/4] rounded-md bg-surface-container-low overflow-hidden block">
+              <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />
+            </a>
+            <header class="flex flex-col gap-1 px-1">
+              <span class="font-label text-label-sm text-primary">Atelier Noor</span>
+              <a ${item.id==='an1'?'href="customer_product_details.html"':''} class="font-title text-title-md text-on-surface truncate hover:text-primary">${item.name}</a>
+              <p class="font-body text-body-sm text-on-surface-variant">${item.variant}</p>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums pt-0.5">$${item.price.toFixed(2)}</p>
+            </header>
+          </div>
+          <footer class="pt-1">
+            <button type="button" onclick="addByName('${item.name}')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+              <span>Add to bag</span>
+            </button>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+
+
+    document.querySelectorAll('.store-col-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCol = btn.dataset.collection;
+        document.querySelectorAll('.store-col-chip').forEach(c => {
+          const active = c.dataset.collection === activeCol;
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          c.className = active
+            ? 'store-col-chip h-9 inline-flex items-center px-4 rounded-full bg-primary text-on-primary border border-transparent font-label text-label-md'
+            : 'store-col-chip h-9 inline-flex items-center px-4 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary hover:text-primary';
+        });
+        renderCatalog();
+      });
+    });
+
+    document.getElementById('store-price-filter').addEventListener('change', (e) => {
+      priceFilter = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById('store-item-search').addEventListener('input', (e) => {
+      query = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById('store-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      renderCatalog();
+    });
+
+    document.getElementById('share-store-btn').addEventListener('click', () => {
+      const span = document.getElementById('share-store-btn').querySelector('span[data-design-text-token]');
+      span.textContent = 'Link Copied!';
+      setTimeout(() => { span.textContent = 'Share Store'; }, 1500);
+    });
+
+    document.getElementById('store-whatsapp-btn').addEventListener('click', () => {
+      const span = document.getElementById('store-whatsapp-btn').querySelector('span[data-design-text-token]');
+      span.textContent = 'Opening WhatsApp...';
+      setTimeout(() => { span.textContent = 'Chat on WhatsApp'; }, 1500);
+    });
+
+    const closeCart = () => {
+      document.getElementById('cart-backdrop').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+    };
+    document.getElementById('open-cart-btn').addEventListener('click', () => {
+      document.getElementById('cart-backdrop').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    });
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    document.getElementById('cart-backdrop').addEventListener('click', closeCart);
+
+    renderCatalog();
+  </script>
+
+
+</body></html>

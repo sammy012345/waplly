@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscriptions &amp; Revenue — Waplly Admin</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Shared Admin Sidebar -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="admin_dashboard.html" class="flex items-center gap-2.5 rounded-md">
+            <img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Admin</span>
+          </a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin modules" class="flex flex-col gap-1.5">
+          <a href="admin_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="admin_vendors.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span>Vendors</span>
+          </a>
+          <a href="admin_stores.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+            <span>Stores</span>
+          </a>
+          <a href="admin_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Customers</span>
+          </a>
+          <a href="admin_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span>Orders</span>
+          </a>
+          <a href="admin_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span>Products</span>
+          </a>
+          <a href="admin_subscriptions.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span>Subscriptions</span>
+          </a>
+          <a href="admin_platform_settings.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Platform Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-3">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>View Marketplace</span>
+        </a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Subscriptions &amp; Revenue</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Free / Basic / Premium plans, renewals, failed payments, coupons &amp; revenue report</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-sm">RA</div>
+            <span class="font-label text-label-md text-on-surface hidden sm:inline">Raza Ali</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <!-- Revenue Summary Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Monthly Recurring Revenue</span>
+            <p class="font-mono text-headline-sm text-primary tabular-nums">$6,420</p>
+          </article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Active Subscriptions</span>
+            <p class="font-mono text-headline-sm text-on-surface tabular-nums">129</p>
+          </article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Expired / Renewal Due</span>
+            <p class="font-mono text-headline-sm text-warning tabular-nums">11</p>
+          </article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Failed Payments</span>
+            <p class="font-mono text-headline-sm text-error tabular-nums">3</p>
+          </article>
+        </div>
+
+        <!-- Subscription Plans with Monthly/Yearly Toggle -->
+        <section class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-headline text-headline-sm text-on-surface">Platform Subscription Plans</h2>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="inline-flex items-center p-1 rounded-full bg-surface-container-low border border-outline-variant/60">
+                <button type="button" id="bill-monthly" class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Monthly</button>
+                <button type="button" id="bill-yearly" class="px-4 py-1.5 rounded-full text-on-surface-variant font-label text-label-sm">Yearly (Save 20%)</button>
+              </div>
+              <button type="button" id="open-add-plan-btn" class="whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary/90 transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span>Add New Plan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Add New Subscription Plan Form (toggled by Add New Plan button) -->
+          <form id="add-plan-form" class="hidden rounded-xl bg-surface-container-lowest border border-primary/40 p-5 shadow-sm flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-title-lg text-on-surface">Create New Subscription Plan</h3>
+              <button type="button" id="close-add-plan-btn" aria-label="Close plan form" class="w-8 h-8 rounded-full bg-surface-container-low text-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Plan Name</span>
+                <input type="text" id="new-plan-name" required placeholder="e.g. Enterprise Plan" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Monthly Price ($)</span>
+                <input type="number" id="new-plan-mo" required min="0" placeholder="149" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-mono text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Yearly Price ($)</span>
+                <input type="number" id="new-plan-yr" required min="0" placeholder="1430" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-mono text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Product Limit &amp; Perks</span>
+                <input type="text" id="new-plan-desc" required placeholder="Unlimited products · Priority support" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm">
+              </label>
+            </div>
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" id="cancel-add-plan-btn" class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Cancel</button>
+              <button type="submit" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Save Plan</button>
+            </div>
+          </form>
+
+          <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <span class="self-start px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Free Tier</span>
+                <p class="font-mono text-headline-md text-on-surface tabular-nums">$0 <span class="font-body text-body-sm text-on-surface-variant">/ mo</span></p>
+                <p class="font-body text-body-sm text-on-surface-variant">Up to 15 products · Standard WhatsApp ordering · 42 active vendors</p>
+              </div>
+              <button type="button" class="w-full py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Edit Plan Limits</button>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <span class="self-start px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Basic Plan</span>
+                <p class="font-mono text-headline-md text-on-surface tabular-nums"><span class="plan-price" data-mo="$29" data-yr="$278">$29</span> <span class="plan-period font-body text-body-sm text-on-surface-variant">/ mo</span></p>
+                <p class="font-body text-body-sm text-on-surface-variant">Up to 150 products · Custom store banner · 51 active vendors</p>
+              </div>
+              <button type="button" class="w-full py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Edit Plan Limits</button>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border-2 border-primary p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <span class="self-start px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Premium Plan</span>
+                <p class="font-mono text-headline-md text-on-surface tabular-nums"><span class="plan-price" data-mo="$79" data-yr="$758">$79</span> <span class="plan-period font-body text-body-sm text-on-surface-variant">/ mo</span></p>
+                <p class="font-body text-body-sm text-on-surface-variant">Unlimited products · Featured homepage slot · 36 active vendors</p>
+              </div>
+              <button type="button" class="w-full py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Edit Plan Limits</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- Payment History & Coupon Management -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <section class="xl:col-span-8 rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-outline-variant/50 flex items-center justify-between gap-3">
+              <h2 class="font-headline text-headline-sm text-on-surface">Subscription Payment History</h2>
+              <span class="font-label text-label-sm text-on-surface-variant">Active, Renewals &amp; Failed</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant/60 bg-surface-container-low/60 font-label text-label-sm text-on-surface-variant">
+                    <th class="py-3 px-4">Vendor</th>
+                    <th class="py-3 px-4">Plan</th>
+                    <th class="py-3 px-4">Amount</th>
+                    <th class="py-3 px-4">Renewal Date</th>
+                    <th class="py-3 px-4">Status</th>
+                    <th class="py-3 px-4 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/40 font-body text-body-sm">
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-on-surface">Atelier Noor</td>
+                    <td class="py-3 px-4">Premium (Monthly)</td>
+                    <td class="py-3 px-4 font-mono">$79.00</td>
+                    <td class="py-3 px-4 text-on-surface-variant">Jan 02, 2027</td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Paid</span></td>
+                    <td class="py-3 px-4 text-right"><button type="button" class="px-2.5 py-1 rounded-full bg-surface-container-low font-label text-label-sm">Invoice</button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-on-surface">Aura Gold Studio</td>
+                    <td class="py-3 px-4">Premium (Yearly)</td>
+                    <td class="py-3 px-4 font-mono">$758.00</td>
+                    <td class="py-3 px-4 text-on-surface-variant">Nov 15, 2027</td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Paid</span></td>
+                    <td class="py-3 px-4 text-right"><button type="button" class="px-2.5 py-1 rounded-full bg-surface-container-low font-label text-label-sm">Invoice</button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-on-surface">Solis Footwear</td>
+                    <td class="py-3 px-4">Basic (Monthly)</td>
+                    <td class="py-3 px-4 font-mono">$29.00</td>
+                    <td class="py-3 px-4 text-on-surface-variant">Dec 02, 2026</td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Failed Payment</span></td>
+                    <td class="py-3 px-4 text-right"><button type="button" onclick="this.textContent=&#39;Notified&#39;" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">Retry</button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-on-surface">Kora Home &amp; Living</td>
+                    <td class="py-3 px-4">Basic (Monthly)</td>
+                    <td class="py-3 px-4 font-mono">$29.00</td>
+                    <td class="py-3 px-4 text-on-surface-variant">Expired Nov 28</td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Expired</span></td>
+                    <td class="py-3 px-4 text-right"><button type="button" onclick="this.textContent=&#39;Renewed&#39;" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-surface-container-low font-label text-label-sm">Extend 7d</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Coupon & Discount Management -->
+          <aside class="xl:col-span-4 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-sm text-on-surface">Coupons</h2>
+              <button type="button" id="add-coupon-btn" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">+ New Coupon</button>
+            </div>
+            <div id="coupon-list" class="flex flex-col gap-3">
+              <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center justify-between">
+                <div>
+                  <p class="font-mono text-label-md text-on-surface">WAPLY20</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">20% off first 3 months · 18 uses</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Active</span>
+              </div>
+              <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center justify-between">
+                <div>
+                  <p class="font-mono text-label-md text-on-surface">FESTIVE50</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">$50 off Yearly Premium · 9 uses</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Active</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden');
+    });
+    function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    const btnMo = document.getElementById('bill-monthly');
+    const btnYr = document.getElementById('bill-yearly');
+    function setBilling(mode) {
+      document.querySelectorAll('.plan-price').forEach((el) => {
+        el.textContent = mode === 'yr' ? el.dataset.yr : el.dataset.mo;
+      });
+      document.querySelectorAll('.plan-period').forEach((el) => {
+        el.textContent = mode === 'yr' ? '/ yr' : '/ mo';
+      });
+      if (mode === 'yr') {
+        btnYr.classList.add('bg-primary', 'text-on-primary'); btnYr.classList.remove('text-on-surface-variant');
+        btnMo.classList.remove('bg-primary', 'text-on-primary'); btnMo.classList.add('text-on-surface-variant');
+      } else {
+        btnMo.classList.add('bg-primary', 'text-on-primary'); btnMo.classList.remove('text-on-surface-variant');
+        btnYr.classList.remove('bg-primary', 'text-on-primary'); btnYr.classList.add('text-on-surface-variant');
+      }
+    }
+    btnMo.addEventListener('click', () => setBilling('mo'));
+    btnYr.addEventListener('click', () => setBilling('yr'));
+
+    document.getElementById('add-coupon-btn').addEventListener('click', () => {
+      const list = document.getElementById('coupon-list');
+      const div = document.createElement('div');
+      div.className = 'p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center justify-between';
+      div.innerHTML = '<div><p class="font-mono text-label-md text-on-surface">LAUNCH15</p><p class="font-body text-body-sm text-on-surface-variant">15% off Basic Plan · 0 uses</p></div><span class="px-2 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Active</span>';
+      list.prepend(div);
+    });
+
+    const addPlanForm = document.getElementById('add-plan-form');
+    const openAddPlanBtn = document.getElementById('open-add-plan-btn');
+    const closeAddPlanBtn = document.getElementById('close-add-plan-btn');
+    const cancelAddPlanBtn = document.getElementById('cancel-add-plan-btn');
+    const plansGrid = document.getElementById('plans-grid');
+
+    function togglePlanForm(show) {
+      if (show) {
+        addPlanForm.classList.remove('hidden');
+        addPlanForm.classList.add('flex');
+      } else {
+        addPlanForm.classList.add('hidden');
+        addPlanForm.classList.remove('flex');
+      }
+    }
+    openAddPlanBtn.addEventListener('click', () => togglePlanForm(addPlanForm.classList.contains('hidden')));
+    closeAddPlanBtn.addEventListener('click', () => togglePlanForm(false));
+    cancelAddPlanBtn.addEventListener('click', () => togglePlanForm(false));
+
+    addPlanForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('new-plan-name').value.trim() || 'Enterprise Plan';
+      const mo = document.getElementById('new-plan-mo').value.trim() || '149';
+      const yr = document.getElementById('new-plan-yr').value.trim() || '1430';
+      const desc = document.getElementById('new-plan-desc').value.trim() || 'Unlimited products · Priority support';
+      const card = document.createElement('article');
+      card.className = 'h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col justify-between gap-4';
+      card.innerHTML = `
+        <div class="flex flex-col gap-2">
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm"></span>
+          <p class="font-mono text-headline-md text-on-surface tabular-nums"><span class="plan-price" data-mo="$${mo}" data-yr="$${yr}">$${mo}</span> <span class="plan-period font-body text-body-sm text-on-surface-variant">/ mo</span></p>
+          <p class="font-body text-body-sm text-on-surface-variant"></p>
+        </div>
+        <button type="button" class="w-full py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Edit Plan Limits</button>
+      `;
+      card.querySelector('span.self-start').textContent = name;
+      card.querySelector('p.font-body').textContent = `${desc} · 0 active vendors`;
+      plansGrid.appendChild(card);
+      addPlanForm.reset();
+      togglePlanForm(false);
+    });
+  </script>
+
+
+</body></html>

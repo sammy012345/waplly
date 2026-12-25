@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Moderation — Waplly Admin</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Shared Admin Sidebar -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="admin_dashboard.html" class="flex items-center gap-2.5 rounded-md">
+            <img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Admin</span>
+          </a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin modules" class="flex flex-col gap-1.5">
+          <a href="admin_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="admin_vendors.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span>Vendors</span>
+          </a>
+          <a href="admin_stores.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+            <span>Stores</span>
+          </a>
+          <a href="admin_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Customers</span>
+          </a>
+          <a href="admin_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span>Orders</span>
+          </a>
+          <a href="admin_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span>Products</span>
+          </a>
+          <a href="admin_subscriptions.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span>Subscriptions</span>
+          </a>
+          <a href="admin_platform_settings.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Platform Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-3">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>View Marketplace</span>
+        </a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Product Moderation</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">All products, vendor filter, approval queue, out-of-stock, featured &amp; visibility controls</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-sm">RA</div>
+            <span class="font-label text-label-md text-on-surface hidden sm:inline">Raza Ali</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <!-- Summary Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">All Listed Products</span>
+            <p class="font-mono text-headline-sm text-on-surface tabular-nums">3,842</p>
+          </article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Pending Approval</span>
+            <p class="font-mono text-headline-sm text-warning tabular-nums">18</p>
+          </article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Out-of-Stock Items</span>
+            <p class="font-mono text-headline-sm text-on-surface tabular-nums">94</p>
+          </article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Reported Products</span>
+            <p class="font-mono text-headline-sm text-error tabular-nums">4</p>
+          </article>
+        </div>
+
+        <!-- Filters Toolbar -->
+        <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-pfilter="all" class="prod-filter-btn px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">All Products</button>
+            <button type="button" data-pfilter="pending" class="prod-filter-btn px-3.5 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Pending Review</button>
+            <button type="button" data-pfilter="featured" class="prod-filter-btn px-3.5 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Featured</button>
+            <button type="button" data-pfilter="oos" class="prod-filter-btn px-3.5 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Out of Stock</button>
+            <button type="button" data-pfilter="reported" class="prod-filter-btn px-3.5 py-2 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Reported (4)</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="vendor-filter" aria-label="Filter by vendor" class="px-3.5 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm">
+              <option value="all">All Vendors</option>
+              <option value="Atelier Noor">Atelier Noor</option>
+              <option value="Aura Gold Studio">Aura Gold Studio</option>
+              <option value="Velvet Dew Beauty">Velvet Dew Beauty</option>
+              <option value="Solis Footwear">Solis Footwear</option>
+            </select>
+            <select id="cat-filter" aria-label="Filter by category" class="px-3.5 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm">
+              <option value="all">All Categories</option>
+              <option value="Women&#39;s Apparel">Women&#39;s Apparel</option>
+              <option value="Jewellery">Jewellery</option>
+              <option value="Makeup">Makeup</option>
+              <option value="Shoes">Shoes</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Moderation Table -->
+        <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low/60 font-label text-label-sm text-on-surface-variant">
+                  <th class="py-3.5 px-4">Product</th>
+                  <th class="py-3.5 px-4">Vendor / Store</th>
+                  <th class="py-3.5 px-4">Category</th>
+                  <th class="py-3.5 px-4">Price &amp; Stock</th>
+                  <th class="py-3.5 px-4">Status &amp; Flags</th>
+                  <th class="py-3.5 px-4 text-right">Moderation &amp; Visibility</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody" class="divide-y divide-outline-variant/40 font-body text-body-sm">
+                <tr data-vendor="Atelier Noor" data-cat="Women&#39;s Apparel" data-flags="featured">
+                  <td class="py-3.5 px-4">
+                    <div class="flex items-center gap-3">
+                      <img src="../assets/noor.png" alt="Emerald Silk Midi Dress" class="w-11 h-11 rounded-md object-cover shrink-0 border border-outline-variant/50">
+                      <div>
+                        <p class="font-medium text-on-surface">Emerald Silk Midi Dress</p>
+                        <p class="font-mono text-label-sm text-on-surface-variant">SKU-AN-401</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 text-on-surface">Atelier Noor</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Women&#39;s Apparel</td>
+                  <td class="py-3.5 px-4">
+                    <p class="font-mono text-on-surface">$148.00</p>
+                    <p class="text-label-sm text-primary">24 in stock</p>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Approved</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Featured</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" onclick="toggleProdVis(this)" class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-surface-container">Visible</button>
+                      <button type="button" onclick="toggleFeatured(this)" class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Unfeature</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-vendor="Aura Gold Studio" data-cat="Jewellery" data-flags="pending">
+                  <td class="py-3.5 px-4">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqc9zCudK1CnUHZPj4HnaWlHcML1JAka5cvRVeeZWhOFJwTW6L1K-ZJXvTaQo0eYbkgVqyWn73q9kBYK6aXRetahapgV7i7MqIGPf02nI9ovehpGBGlT488TnwYh1uTY5i3zukhOBlnVnDZHTbfVdWJ77UrKi6FVyyvAGDMHHBSaB9d_Ik1CYBcx1gDwty5g7bHP7ug6TDer0vNzuGDi1e7rmadmTh5QCAQLcAm3H-sA4n1fEDHSIBCuSoJQ" alt="Baroque Pearl Choker" class="w-11 h-11 rounded-md object-cover shrink-0 border border-outline-variant/50">
+                      <div>
+                        <p class="font-medium text-on-surface">Baroque Pearl Choker</p>
+                        <p class="font-mono text-label-sm text-on-surface-variant">SKU-AG-118</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 text-on-surface">Aura Gold Studio</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Jewellery</td>
+                  <td class="py-3.5 px-4">
+                    <p class="font-mono text-on-surface">$92.00</p>
+                    <p class="text-label-sm text-primary">12 in stock</p>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="status-badge px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending Approval</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" onclick="approveProd(this)" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">Approve</button>
+                      <button type="button" onclick="rejectProd(this)" class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Reject</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-vendor="Velvet Dew Beauty" data-cat="Makeup" data-flags="oos">
+                  <td class="py-3.5 px-4">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmwar01n5EXIqowR05vEm_2zIk66BYpBAnuwTmt79cWKaUpju7xgLrD8EY2aqy_mCCwDqnp7zcADgZcuhfapu4NL0NrNlQH_5MWXs22WpVRKrOK2GHEAeoUhNV8stHjbnXQIGRJZot5zs5hChs706nFNzxFKdN_IwRdziVLrgte_UDGK6T_OD7mUMR5r8NPHnLHnGkHDJw0uiW_mYsEiyqwHHxkeKZgHsF18RFfAgWA5A5tnLz" alt="Rosewood Velvet Lip Tint" class="w-11 h-11 rounded-md object-cover shrink-0 border border-outline-variant/50">
+                      <div>
+                        <p class="font-medium text-on-surface">Rosewood Velvet Lip Tint</p>
+                        <p class="font-mono text-label-sm text-on-surface-variant">SKU-VD-089</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 text-on-surface">Velvet Dew Beauty</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Makeup</td>
+                  <td class="py-3.5 px-4">
+                    <p class="font-mono text-on-surface">$28.00</p>
+                    <p class="text-label-sm text-error">0 in stock (OOS)</p>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Approved</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Out of Stock</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" onclick="toggleProdVis(this)" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-surface-container">Hide OOS</button>
+                      <button type="button" onclick="toggleFeatured(this)" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Feature</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-vendor="Solis Footwear" data-cat="Shoes" data-flags="reported">
+                  <td class="py-3.5 px-4">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBG4MNn3-w01qW_kEWy2zbbmC2BofPnRnaxWYPrC2_h6Z_Mhr4O5D9y-6uElREkQaFo4Cs4-RTZOkhFGkXRje7qby-hF42FTY2C_bht2BL4tDLbukjlPpJLG_P3gUUUDkuI4MzUnFYpERBG66xOCmGOK9KA3b5vUwrwtfoaBrTVL2NF7pcK4BAmL9BxGeMGr58Maf5b3BR84pH2pIURUXCiXN7Yxl4eF50rtQZo3akpDqdQLa2JUf6PXl1b" alt="Satin Strappy Evening Heels" class="w-11 h-11 rounded-md object-cover shrink-0 border border-outline-variant/50">
+                      <div>
+                        <p class="font-medium text-on-surface">Satin Strappy Evening Heels</p>
+                        <p class="font-mono text-label-sm text-on-surface-variant">SKU-SF-219</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 text-on-surface">Solis Footwear</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Shoes</td>
+                  <td class="py-3.5 px-4">
+                    <p class="font-mono text-on-surface">$115.00</p>
+                    <p class="text-label-sm text-primary">7 in stock</p>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="status-badge whitespace-nowrap px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Reported</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" onclick="approveProd(this)" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Dismiss</button>
+                      <button type="button" onclick="rejectProd(this)" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Hide</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden');
+    });
+    function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    let activeFlag = 'all';
+    const rows = Array.from(document.querySelectorAll('#products-tbody tr'));
+    const vendorSel = document.getElementById('vendor-filter');
+    const catSel = document.getElementById('cat-filter');
+
+    function applyFilters() {
+      const v = vendorSel.value;
+      const c = catSel.value;
+      rows.forEach((tr) => {
+        const flags = tr.dataset.flags || '';
+        const matchFlag = activeFlag === 'all' || flags.includes(activeFlag);
+        const matchV = v === 'all' || tr.dataset.vendor === v;
+        const matchC = c === 'all' || tr.dataset.cat === c;
+        tr.classList.toggle('hidden', !(matchFlag && matchV && matchC));
+      });
+    }
+
+    document.querySelectorAll('.prod-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFlag = btn.dataset.pfilter;
+        document.querySelectorAll('.prod-filter-btn').forEach((b) => {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          if (!b.dataset.pfilter.includes('reported')) b.classList.add('bg-surface-container-low', 'text-on-surface');
+        });
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface');
+        btn.classList.add('bg-primary', 'text-on-primary');
+        applyFilters();
+      });
+    });
+    vendorSel.addEventListener('change', applyFilters);
+    catSel.addEventListener('change', applyFilters);
+
+    function toggleProdVis(btn) {
+      btn.textContent = btn.textContent.includes('Hidden') ? 'Visible' : 'Hidden';
+    }
+    function toggleFeatured(btn) {
+      btn.textContent = btn.textContent === 'Featured ★' ? 'Feature' : 'Featured ★';
+    }
+    function approveProd(btn) {
+      const badge = btn.closest('tr').querySelector('.status-badge');
+      if (badge) {
+        badge.textContent = 'Approved';
+        badge.className = 'status-badge px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm';
+      }
+    }
+    function rejectProd(btn) {
+      const badge = btn.closest('tr').querySelector('.status-badge');
+      if (badge) {
+        badge.textContent = 'Hidden / Rejected';
+        badge.className = 'status-badge px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm';
+      }
+    }
+  </script>
+
+
+</body></html>

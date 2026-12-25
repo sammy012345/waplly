@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Waplly — Create Your Account</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+
+    <!-- Left Editorial Brand Panel -->
+    <aside class="lg:col-span-5 bg-primary text-on-primary p-8 md:p-12 flex flex-col justify-between gap-8">
+      <div class="flex flex-col gap-6">
+        <a href="../index.html" class="inline-flex items-center self-start bg-surface-container-lowest px-3.5 py-2 rounded-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj1lNpbBGEymTstGGCjBIMfZffRBt9Nxq1LqJnbdrMmF22bqhxSKmL5eLYGZrKVG9EQsLWn5rvKZCUCxgPy1ssZktoF1qFoJG2iux18gP2NtS3eAGiiSK4-cub5d-D40mjcu4ZeqE6CU9zg0BQ-MaxGGyCMQ7OTyjtMZs1a0EDch668dRXxaA3B84KLnp9-Dl_N6lUmCFH7mNSiDbb7FiHsSzqixFTiC_DU5mXv2iHicSzywO4IMdnz9w" alt="Waplly" class="h-10 w-auto object-contain">
+        </a>
+
+        <div class="flex flex-col gap-3 pt-2">
+          <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">waving_hand</span>
+            Welcome to Waplly
+          </span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-primary text-balance">
+            One home for stores, shoppers, and marketplace admins.
+          </h1>
+          <p class="font-body text-body-lg text-on-primary-container text-pretty">
+            Start in seconds with Google or your phone number. Choose your role on the right to enter your Waplly workspace.
+          </p>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-on-primary/20 aspect-[16/9] bg-primary-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGBG9UKAh0WVkwSBuOfbn2BxALkiHXEPNTiy4fLTSO3SwZoCC4ZCwAiuhR8KzWWxlgIh6Ed9uuE0zJIm-Ik0CUAcLykdYBiYTlciQ3KqwJO3utKr3UrmsyocfVZReWg8O_DRdZvJ5pW1LK-POBuSyMiGiMfQhCKdwyvtlk5XML9cFSVPge4EhJaztYnBy2_u91p5Kn8QugFNizax2AejC3l3NF0yowmGh8sGf8NWVhvwFvWbnvLDkwF6WrqcZe75nr_yehuA" alt="Waplly curated boutique fashion, jewelry, and accessories marketplace" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <ul class="flex flex-col gap-3 pt-4 border-t border-on-primary/20 font-body text-body-md text-on-primary-container">
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary-container text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span>Customers: Browse stores, track parcels &amp; order on WhatsApp</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary-container text-[20px]" aria-hidden="true">storefront</span>
+          <span>Vendors: Launch your store &amp; add courier tracking IDs</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary-container text-[20px]" aria-hidden="true">admin_panel_settings</span>
+          <span>Admins: Oversee stores, revenue analytics &amp; approvals</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Right Unified Welcome & Sign-Up Card -->
+    <main class="lg:col-span-7 flex items-center justify-center p-6 md:p-12">
+      <div class="w-full max-w-lg rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 md:p-10 shadow-sm flex flex-col gap-6">
+
+        <header class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-headline-md md:text-headline-lg text-on-surface">Create your account</h2>
+            <span id="role-pill" class="px-3 py-1 rounded-full bg-surface-variant text-primary font-label text-label-sm shrink-0">Customer</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Select how you&#39;ll use Waplly, then continue with Google or your phone number.
+          </p>
+        </header>
+
+        <!-- 3 Role Options (Customer, Vendor, Admin) -->
+        <div class="flex flex-col gap-2.5">
+          <span class="font-label text-label-sm text-on-surface-variant">1. Choose account type</span>
+          <div role="radiogroup" aria-label="Account role" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" data-role="Customer" data-dest="customer_dashboard.html" aria-checked="true" role="radio" class="role-card p-3.5 rounded-lg border-2 border-primary bg-surface-container-low text-left flex flex-col gap-1 transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">shopping_bag</span>
+                <span class="role-dot w-2.5 h-2.5 rounded-full bg-primary"></span>
+              </div>
+              <span class="font-title text-title-md text-on-surface">Customer</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Shop &amp; track</span>
+            </button>
+
+            <button type="button" data-role="Vendor" data-dest="vendor_dashboard.html" aria-checked="false" role="radio" class="role-card p-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-left flex flex-col gap-1 hover:border-primary/60 transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">storefront</span>
+                <span class="role-dot w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+              </div>
+              <span class="font-title text-title-md text-on-surface">Vendor</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Sell &amp; ship</span>
+            </button>
+
+            <button type="button" data-role="Admin" data-dest="admin_dashboard.html" aria-checked="false" role="radio" class="role-card p-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-left flex flex-col gap-1 hover:border-primary/60 transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">admin_panel_settings</span>
+                <span class="role-dot w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+              </div>
+              <span class="font-title text-title-md text-on-surface">Admin</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Manage all</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Option A: Google Sign Up -->
+        <button type="button" id="google-signup-btn" class="w-full h-12 inline-flex items-center justify-center gap-3 px-6 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+          </svg>
+          <span>Continue with Google · Demo</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-px bg-outline-variant/60"></div>
+          <span class="font-label text-label-sm text-on-surface-variant">OR SIGN UP WITH PHONE</span>
+          <div class="flex-1 h-px bg-outline-variant/60"></div>
+        </div>
+
+        <!-- Option B: Phone Number Sign Up -->
+        <p class="demo-note">Demo only · Use sample details. Google and phone buttons open the selected dashboard without authentication.</p><form id="phone-signup-form" class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="signup-name" class="font-label text-label-sm text-on-surface-variant">Full name</label>
+            <input id="signup-name" autocomplete="off" type="text" placeholder="Amara Vance" class="h-11 px-4 rounded-full bg-surface-container-low border border-outline-variant/60 font-body text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-primary focus:ring-primary/20">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="signup-phone" class="font-label text-label-sm text-on-surface-variant">Phone / WhatsApp number</label>
+            <div class="flex items-center gap-2">
+              <select aria-label="Country code" class="h-11 rounded-full bg-surface-container-low border border-outline-variant/60 pl-3.5 pr-8 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-primary/20">
+                <option>+1</option>
+                <option>+92</option>
+                <option>+91</option>
+                <option>+44</option>
+                <option>+971</option>
+              </select>
+              <input id="signup-phone" readonly value="0000000000" type="tel" placeholder="555 234 8910" class="flex-1 h-11 px-4 rounded-full bg-surface-container-low border border-outline-variant/60 font-mono text-mono-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-primary focus:ring-primary/20">
+            </div>
+          </div>
+
+          <!-- OTP Verification Box (revealed on submit) -->
+          <div id="otp-box" class="hidden rounded-lg bg-surface-container-low border border-primary/30 p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-primary">Enter 6-digit WhatsApp / SMS code</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:45</span>
+            </div>
+            <input id="otp-input" readonly type="text" maxlength="6" value="482910" aria-label="Verification code" class="h-11 px-4 rounded-full bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-center tracking-widest text-on-surface focus:border-primary focus:ring-primary/20">
+          </div>
+
+          <button type="submit" id="phone-submit-btn" class="w-full h-12 inline-flex items-center justify-center gap-2 px-6 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sms</span>
+            <span id="phone-submit-label">Continue with Phone</span>
+          </button>
+        </form>
+
+        <!-- Auth Footer Links -->
+        <footer class="pt-4 border-t border-outline-variant/50 flex flex-wrap items-center justify-between gap-2 font-body text-body-sm text-on-surface-variant">
+          <span>Already on Waplly? <a href="#phone-signup-form" class="font-label text-label-md text-primary hover:underline">Sign in</a></span>
+          <a href="customer_change_password.html" class="font-label text-label-md text-on-surface-variant hover:text-primary">Forgot password?</a>
+        </footer>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    let selectedRole = 'Customer';
+    let selectedDest = 'customer_dashboard.html';
+    let otpStep = false;
+
+    const rolePill = document.getElementById('role-pill');
+    const submitLabel = document.getElementById('phone-submit-label');
+    const otpBox = document.getElementById('otp-box');
+
+    document.querySelectorAll('.role-card').forEach(card => {
+      card.addEventListener('click', () => {
+        selectedRole = card.dataset.role;
+        selectedDest = card.dataset.dest;
+        rolePill.textContent = selectedRole;
+        submitLabel.textContent = otpStep
+          ? `Verify & Enter (${selectedRole})`
+          : 'Continue with Phone';
+
+        document.querySelectorAll('.role-card').forEach(c => {
+          const active = c === card;
+          c.setAttribute('aria-checked', active ? 'true' : 'false');
+          c.className = active
+            ? 'role-card p-3.5 rounded-lg border-2 border-primary bg-surface-container-low text-left flex flex-col gap-1 transition-colors duration-state-change'
+            : 'role-card p-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-left flex flex-col gap-1 hover:border-primary/60 transition-colors duration-state-change';
+          c.querySelector('.role-dot').className = active
+            ? 'role-dot w-2.5 h-2.5 rounded-full bg-primary'
+            : 'role-dot w-2.5 h-2.5 rounded-full bg-outline-variant';
+        });
+      });
+    });
+
+    document.getElementById('phone-signup-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!otpStep) {
+        otpStep = true;
+        otpBox.classList.remove('hidden');
+        submitLabel.textContent = `Verify & Enter (${selectedRole})`;
+      } else {
+        window.location.href = selectedDest;
+      }
+    });
+
+    document.getElementById('google-signup-btn').addEventListener('click', () => {
+      window.location.href = selectedDest;
+    });
+  </script>
+
+
+</body></html>

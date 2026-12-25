@@ -17,7 +17,7 @@ document.getElementById('sort').onclick=e=>{
   e.target.textContent=ascending?'Price ↑ · Reset':'Sort by price'
   renderProducts()
 }
-document.getElementById('signin-btn').onclick=()=>document.querySelector('dialog').showModal()
+document.getElementById('signin-btn').onclick=()=>location.href='pages/welcome.html'
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()})
 document.querySelectorAll('[data-store-filter]').forEach(link=>link.onclick=()=>{
   searchQuery=document.getElementById('search-input').value=link.dataset.storeFilter
@@ -38,84 +38,9 @@ function fallback(img){
 }
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)fallback(e.target)},true)
 document.querySelectorAll('img').forEach(i=>{if(i.complete&&!i.naturalWidth)fallback(i)})
-    const PRODUCTS = [
-      {
-        id: 'p1',
-        name: 'Silk Wrap Midi Dress',
-        store: 'Atelier Noor',
-        category: 'clothes',
-        price: 118.00,
-        variant: 'Size M · Emerald',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDXW1rCesV1Q8RRQrya9rCkTshwpYz6JrLMb_fTRKiVX74bRLcCqcXl6rHSBHKiwItd1B-LO4q7igyeQiXxAXFCAi2YLD3ruRCBluLUuF_21FO5YcoQPj10VvSUzhOYDzLG6q5nWk-4rh3rx-iH5P-hW7NcgvgM1c5HrcAFMFyrJJM0higdxm4POVuwHb2TonhYJo0nrUDG_qUq4csXgycYrruxeFaCbU37Og1NfcJXNEUYWq9vYR5IQQ'
-      },
-      {
-        id: 'p2',
-        name: '18k Vermeil Hoops',
-        store: 'Aura Gold Studio',
-        category: 'jewellery',
-        price: 64.00,
-        variant: '22mm · Gold Vermeil',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrA9wdByrKQGfCVX4gaPTet0nTusYAQexYI7fiKh93ukgxiA2L-NIG523rFu6PUhgtikdQmprj-_9o0uQJEeyOALLMR9oCIy66o6Dy2kp3BV-9skhjnMIhyuebYz6-TKqdHBPJod1ZSc-Z5pKNR_jWWeAa5rCtyey3BDz3g2gxCTjXLIdXFcZOJjs_Gtt1pDKO6bwg0-yapHf8OhTvBRFTxNLyc64RfBJk7rqlHoKT6QQdU4XBUWHs0H'
-      },
-      {
-        id: 'p3',
-        name: 'Rosewood Lip Tint',
-        store: 'Velvet Dew Beauty',
-        category: 'makeup',
-        price: 28.00,
-        variant: 'Shade 04 · Rosewood',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDXuG-V-18vuCrcCFY3pBfuxyDAXvmLvJ_cmuc2c7pkMCWZxC59F13nh_llxATuwIPYeU6dVUkICXG44okKKB-Epgv5PlvvZIATm7zcI6P7Zrz20W_NIMUAl9MZvj5iPH0Y31tnM-bQtJgPRX7UM-MSzK_c2rThETMXbwH6gEqvE3LSUpNRKXw4tdWHLRHtHI42wRpv1RP1H0gXFUl2H2wHfjGBQ97LbA7KKORDtEGzNR9qm7bp'
-      },
-      {
-        id: 'p4',
-        name: 'Woven Leather Mules',
-        store: 'Solis Footwear',
-        category: 'shoes',
-        price: 135.00,
-        variant: 'EU 38 · Cognac Tan',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBodK7D2nyWO7JnlQS5xG566HTWH1B2QtLJ3GxSqlpQp0CiCukC3zRHCIvsuhSk3sR5bvzFES01V_oPM5kzvofhDj8NHjL_BHWY1SXMlRbqllVk_1WRtsen7NRTMZZ99HiHS1s-ce-z2nlLHQVzKbYTyhkBWzpSr38mW1Dk9Wr1nAYFiQs2gU057Qc89KHeX7ey17_ut_dIZhF8XHpvUveYrT5h26Nyp20PLaBGNB9SC3DCMwoRqqznPs92Nw'
-      },
-      {
-        id: 'p5',
-        name: 'Tailored Linen Co-ord',
-        store: 'Atelier Noor',
-        category: 'clothes',
-        price: 142.00,
-        variant: 'Size S · Warm Ivory',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBRAinOszZJFJHSK4z0PY8wP-w-UVBmAUdv5fuTdULu0bmnhsCcoPO9mQNoBvhOsjr4tCMEOqKk8vP7JKa7tnmEinFjkQxizzxIgyM8rrKLnPw13MQE57jLEuGhUvFUPnu3pgXOCYXPn0IQ6mQCXqZzbzl22SauyvB2vQwBOTxu967B9bc-gkaduRjM7ZOf1vpsRUv_Geg-0maPXXrkZRdEZ0gRV3tLNn3nbBc2CCkmtit7awTxLTo3JsI'
-      },
-      {
-        id: 'p6',
-        name: 'Baroque Pearl Pendant',
-        store: 'Aura Gold Studio',
-        category: 'jewellery',
-        price: 78.00,
-        variant: '18 inch · Freshwater Pearl',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrA75O3CKQcKrcUsntW6ux_nxdaW6qgHSeXa_RCYM2OHo3ZysmMbDc29hI5Qd5LCm80QSJV0InyLozPx53P5iqX-yumy8uTUTVPmdglttbG_O77OchSdY6cuVsUwIevdCVV95Lncx8lovBxjRq6wDT5YD-_S1WMzGftp4e3eZtHVqk-0MUSbepqLoWSFfrnD-8yXpVCNxiDOeAe0hY93G0r6ksLbHjacZUSDtL2G8eoeAj4F8p3Rnm8kdkbNuA'
-      },
-      {
-        id: 'p7',
-        name: 'Silk Cream Blush',
-        store: 'Velvet Dew Beauty',
-        category: 'makeup',
-        price: 34.00,
-        variant: 'Shade 02 · Sunlit Clay',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCQDj6NVh67__qs6nrrmcIgcWXjItOT3OPVdPrEC2b2R9wLejW1cXet3UKO4zt9DphlLtkle3bE5jHcl46zvZcJbHTUZJ8l8DOzWgToP8onrDonN-aIpv28EMDhJODCzqX88H7JqO86lDaUux84E6UZUaRQCVm7Ox3sdgZF31j_nvIU4bac8rZ3MICdsv8xUFBN5kVAEdzPkm-wvp4_xZzLClHl0qu3b5DQDMBjbCWfgDfUQLEU1mBu1T8b'
-      },
-      {
-        id: 'p8',
-        name: 'Satin Strappy Heels',
-        store: 'Solis Footwear',
-        category: 'shoes',
-        price: 148.00,
-        variant: 'EU 39 · Champagne',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBMDJrAOAug9I0Y3-F7rIySn2h3-_vsCopxOD5Po_enDFsfWj7PVcCtN8tziPa7dKXMV7KIkE6-P8MeYoduQ6ve9YYwpxqJ_KMsbiveucAURgBgVD4C4Tt782yP3ELtCNGAitD2gVFwLIn8NxH1gXyNuNiB8KOiEoRAq7jtfX6gQgrLKqYkTFwTAsOmmHy3ckc0DHbxHCrJErTZDnq4gjqqZFXUvok9m_yunq93EZ2TliUrox5_rywJL1cW'
-      }
-    ];
-
     let activeCategory = 'all';
     let searchQuery = '';
-    let cart = [];
+    let cart = loadBag();
 
     const productGrid = document.getElementById('product-grid');
     const resultsCount = document.getElementById('results-count');
@@ -159,11 +84,11 @@ document.querySelectorAll('img').forEach(i=>{if(i.complete&&!i.naturalWidth)fall
           <div class="flex flex-col gap-3">
             <div class="relative w-full aspect-[3/4] rounded-md bg-surface-container-low overflow-hidden">
               <button class="save" aria-label="Save ${p.store}" aria-pressed="${favorites.has(p.store)}" onclick="saveStore('${p.id}')">${favorites.has(p.store)?'♥':'♡'}</button>
-              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
+              <img ${p.id==='p1'?'onclick="location.href=\'pages/customer_product_details.html\'" style="cursor:pointer"':''} src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
             </div>
             <header class="flex flex-col gap-1 px-1">
               <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">${p.store}</span>
-              <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">${p.name}</h3>
+              <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">${p.id==='p1'?'<a href="pages/customer_product_details.html">'+p.name+'</a>':p.name}</h3>
               <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">${p.variant}</p>
               <p class="font-mono text-mono-md text-on-surface tabular-nums pt-0.5" data-design-text-token="mono-md">$${p.price.toFixed(2)}</p>
             </header>
@@ -183,6 +108,7 @@ document.querySelectorAll('img').forEach(i=>{if(i.complete&&!i.naturalWidth)fall
     }
 
     function renderCart() {
+      saveBag(cart)
       whatsappPreview.classList.add('hidden');
       document.getElementById('whatsapp-checkout-btn').disabled=!cart.length;
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
@@ -314,4 +240,8 @@ document.querySelectorAll('img').forEach(i=>{if(i.complete&&!i.naturalWidth)fall
 
     renderProducts();
     renderCart();
-  
+  const requestedStore=new URLSearchParams(location.search).get('shop')
+if(requestedStore && PRODUCTS.some(p=>p.store===requestedStore)){
+  document.getElementById('search-input').value=searchQuery=requestedStore
+  renderProducts()
+}

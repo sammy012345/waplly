@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard — Simarjeet Singh | Waplly</title>
+
+
+
+
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}</style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+    <aside id="cust-sidebar" aria-label="Customer navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="../index.html" class="flex items-center gap-2.5 rounded-md"><img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Customer</span></a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button>
+        </div>
+        <nav aria-label="Customer menu" class="flex flex-col gap-1.5">
+          <a href="customer_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a>
+          <a href="customer_profile.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">person</span><span>My Profile</span></a>
+          <a href="customer_my_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">shopping_bag</span><span>My Orders</span></a>
+          <a href="customer_order_tracker.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Track Order</span></a>
+          <a href="customer_order_history.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">history</span><span>Order History</span></a>
+          <a href="customer_my_addresses.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">location_on</span><span>My Addresses</span></a>
+          <a href="customer_wishlist.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">favorite</span><span>Wishlist</span></a>
+          <a href="customer_notifications.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">notifications</span><span>Notifications</span></a>
+          <a href="customer_change_password.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">lock</span><span>Change Password</span></a>
+        </nav>
+      </div>
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-2.5">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">storefront</span><span>Browse Stores</span></a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md"><span class="material-symbols-outlined text-[18px]">logout</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Customer Dashboard</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Welcome back, Simarjeet Singh · Account overview &amp; saved delivery address</p>
+            </div>
+          </div>
+          <a href="cart_whatsapp_order.html" class="whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_cart</span>
+            <span>Go to Checkout</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <!-- Account KPIs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1"><span class="font-label text-label-sm text-on-surface-variant">Total Orders</span><p class="font-mono text-headline-sm text-on-surface">12</p></article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1"><span class="font-label text-label-sm text-on-surface-variant">Active Shipments</span><p class="font-mono text-headline-sm text-primary">2</p></article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1"><span class="font-label text-label-sm text-on-surface-variant">Saved Addresses</span><p class="font-mono text-headline-sm text-on-surface">3</p></article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1"><span class="font-label text-label-sm text-on-surface-variant">Wishlist Items</span><p class="font-mono text-headline-sm text-primary">5</p></article>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Default Delivery Address Card -->
+          <section class="lg:col-span-5 rounded-xl bg-surface-container-lowest border border-primary/40 p-5 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Selected Default Address</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Default</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Home</span>
+              <h2 class="font-title text-title-md text-on-surface">Simarjeet Singh</h2>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">123, Model Town, Bathinda, Punjab – 151001</p>
+            <p class="font-mono text-label-sm text-on-surface-variant">Mobile: +91 XXXXX XXXXX</p>
+            <div class="pt-2 flex flex-wrap gap-2">
+              <a href="customer_my_addresses.html" class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Manage Addresses</a>
+              <a href="cart_whatsapp_order.html" class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Checkout with Default</a>
+            </div>
+          </section>
+
+          <!-- Recent Orders -->
+          <section class="lg:col-span-7 rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+            <div class="p-4 border-b border-outline-variant/50 flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Recent Orders</h2>
+              <a href="customer_my_orders.html" class="font-label text-label-sm text-primary underline">View All</a>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low/60 font-label text-label-sm text-on-surface-variant">
+                  <th class="py-3 px-4">Order</th><th class="py-3 px-4">Store</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/40 text-body-sm">
+                <tr>
+                  <td class="py-3 px-4 font-mono">#WPL-9418 · $148</td>
+                  <td class="py-3 px-4">Atelier Noor</td>
+                  <td class="py-3 px-4"><span class="whitespace-nowrap px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">In Transit</span></td>
+                  <td class="py-3 px-4 text-right"><a href="customer_order_tracker.html" class="whitespace-nowrap px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">Track</a></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono">#WPL-9382 · $92</td>
+                  <td class="py-3 px-4">Aura Gold Studio</td>
+                  <td class="py-3 px-4"><span class="whitespace-nowrap px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Delivered</span></td>
+                  <td class="py-3 px-4 text-right"><a href="customer_order_history.html" class="whitespace-nowrap px-3 py-1 rounded-full bg-surface-container-low font-label text-label-sm">Snapshot</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    const sb = document.getElementById('cust-sidebar'), bd = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); });
+    function closeSb(){ sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSb); bd.addEventListener('click', closeSb);
+  </script>
+
+
+</body></html>

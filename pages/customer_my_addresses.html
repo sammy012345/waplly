@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Addresses — Simarjeet Singh | Waplly</title>
+
+
+
+
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}</style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script><script>function safeText(value){const el=document.createElement('span');el.textContent=value;return el.innerHTML.replaceAll('"','&quot;').replaceAll("'",'&#39;')}</script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+    <aside id="cust-sidebar" aria-label="Customer navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="customer_dashboard.html" class="flex items-center gap-2.5 rounded-md"><img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Customer</span></a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button>
+        </div>
+        <nav aria-label="Customer menu" class="flex flex-col gap-1.5">
+          <a href="customer_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a>
+          <a href="customer_profile.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">person</span><span>My Profile</span></a>
+          <a href="customer_my_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">shopping_bag</span><span>My Orders</span></a>
+          <a href="customer_order_tracker.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Track Order</span></a>
+          <a href="customer_order_history.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">history</span><span>Order History</span></a>
+          <a href="customer_my_addresses.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md"><span class="material-symbols-outlined text-[18px]">location_on</span><span>My Addresses</span></a>
+          <a href="customer_wishlist.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">favorite</span><span>Wishlist</span></a>
+          <a href="customer_notifications.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">notifications</span><span>Notifications</span></a>
+          <a href="customer_change_password.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">lock</span><span>Change Password</span></a>
+        </nav>
+      </div>
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-2.5">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">storefront</span><span>Browse Stores</span></a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md"><span class="material-symbols-outlined text-[18px]">logout</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">My Addresses</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Save Home, Office &amp; Other addresses · Default auto-selects at Checkout</p>
+            </div>
+          </div>
+          <button type="button" id="toggle-addr-form" class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">+ Add New Address</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <!-- Add New Address Form -->
+        <p class="demo-note">Demo · Use sample addresses only. Saved addresses stay in this browser.</p><form id="addr-form" class="hidden rounded-xl bg-surface-container-lowest border border-primary/40 p-5 shadow-sm flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface">Add Delivery Address</h2>
+            <button type="button" id="close-addr-form" class="w-8 h-8 rounded-full bg-surface-container-low inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Address Type</span><select id="af-type" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"><option>Home</option><option>Office</option><option>Other</option></select></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Customer / Receiver Name</span><input id="af-name" type="text" required placeholder="Simarjeet Singh" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Mobile Number</span><input id="af-mobile" type="tel" required placeholder="+91 XXXXX XXXXX" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">House / Flat Number</span><input id="af-house" type="text" required placeholder="123" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Street / Area</span><input id="af-street" type="text" required placeholder="Model Town" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Landmark</span><input id="af-landmark" type="text" placeholder="Near Rose Garden" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">City</span><input id="af-city" type="text" required placeholder="Bathinda" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">State</span><input id="af-state" type="text" required placeholder="Punjab" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">PIN Code</span><input id="af-pin" type="text" required placeholder="151001" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm"></label>
+          </div>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Delivery Instructions</span><input id="af-notes" type="text" placeholder="Call on arrival, leave at security gate..." class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <label class="inline-flex items-center gap-2 text-body-sm cursor-pointer"><input id="af-default" type="checkbox" class="rounded text-primary"><span>Set as Default Delivery Address</span></label>
+            <button type="submit" class="px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Save Address</button>
+          </div>
+        </form>
+
+        <!-- Saved Addresses Grid -->
+        <div id="addr-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch"></div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sb = document.getElementById('cust-sidebar'), bd = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); });
+    function closeSb(){ sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSb); bd.addEventListener('click', closeSb);
+
+    const STORAGE_KEY = 'waply_customer_addresses';
+    const defaultData = [
+      { id: 'addr-1', type: 'Home', name: 'Simarjeet Singh', mobile: '+91 XXXXX XXXXX', house: '123', street: 'Model Town', landmark: 'Near Rose Garden', city: 'Bathinda', state: 'Punjab', pin: '151001', notes: 'Ring doorbell twice', isDefault: true },
+      { id: 'addr-2', type: 'Office', name: 'Simarjeet Singh', mobile: '+91 XXXXX XXXXX', house: 'Plot 42, 3rd Floor', street: 'Civil Lines', landmark: 'Opposite District Court', city: 'Bathinda', state: 'Punjab', pin: '151001', notes: 'Deliver to reception (10 AM - 6 PM)', isDefault: false },
+      { id: 'addr-3', type: 'Other', name: 'Harpreet Kaur (Parents)', mobile: '+91 XXXXX XXXXX', house: '78', street: 'Phase 3, Ajit Road', landmark: 'Near Park', city: 'Bathinda', state: 'Punjab', pin: '151001', notes: 'Evening delivery preferred', isDefault: false }
+    ];
+
+    function getAddresses() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : defaultData;
+      } catch { return defaultData; }
+    }
+    function saveAddresses(list) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+    }
+
+    function renderAddresses() {
+      const list = getAddresses();
+      const grid = document.getElementById('addr-grid');
+      grid.innerHTML = '';
+      list.forEach((a) => {
+        const card = document.createElement('article');
+        card.className = `h-full rounded-xl bg-surface-container-lowest p-5 shadow-sm flex flex-col justify-between gap-4 ${a.isDefault ? 'border-2 border-primary' : 'border border-outline-variant/60'}`;
+        card.innerHTML = `
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">${safeText(a.type)}</span>
+              ${a.isDefault ? '<span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Default</span>' : ''}
+            </div>
+            <h3 class="font-title text-title-md text-on-surface">${safeText(a.name)}</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">${safeText(a.fullLine || [a.house,a.street,a.city,a.state,a.pin].join(", "))}</p>
+            <p class="font-body text-label-sm text-on-surface-variant">Landmark: ${safeText(a.landmark || '—')}</p>
+            <p class="font-mono text-label-sm text-on-surface">${safeText(a.mobile)}</p>
+            <p class="font-body text-label-sm text-on-surface-variant italic">${safeText(a.notes || '')}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-outline-variant/40">
+            ${a.isDefault ? '<span class="font-label text-label-sm text-primary">Auto-selected at Checkout</span>' : `<button type="button" data-setdef="${safeText(a.id)}" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Set Default</button>`}
+            <button type="button" data-del="${safeText(a.id)}" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-surface-container-low text-error font-label text-label-sm ml-auto">Remove</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      grid.querySelectorAll('[data-setdef]').forEach((btn) => btn.addEventListener('click', () => {
+        const updated = getAddresses().map((x) => ({ ...x, isDefault: x.id === btn.dataset.setdef }));
+        saveAddresses(updated); renderAddresses();
+      }));
+      grid.querySelectorAll('[data-del]').forEach((btn) => btn.addEventListener('click', () => {
+        const updated = getAddresses().filter((x) => x.id !== btn.dataset.del);
+        if (updated.length && !updated.some((x) => x.isDefault)) updated[0].isDefault = true;
+        saveAddresses(updated); renderAddresses();
+      }));
+    }
+
+    const form = document.getElementById('addr-form');
+    document.getElementById('toggle-addr-form').addEventListener('click', () => { form.classList.toggle('hidden'); form.classList.add('flex'); });
+    document.getElementById('close-addr-form').addEventListener('click', () => form.classList.add('hidden'));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let list = getAddresses();
+      const isDef = document.getElementById('af-default').checked || list.length === 0;
+      if (isDef) list = list.map((x) => ({ ...x, isDefault: false }));
+      list.push({
+        id: 'addr-' + Date.now(),
+        type: document.getElementById('af-type').value,
+        name: document.getElementById('af-name').value.trim(),
+        mobile: document.getElementById('af-mobile').value.trim(),
+        house: document.getElementById('af-house').value.trim(),
+        street: document.getElementById('af-street').value.trim(),
+        landmark: document.getElementById('af-landmark').value.trim(),
+        city: document.getElementById('af-city').value.trim(),
+        state: document.getElementById('af-state').value.trim(),
+        pin: document.getElementById('af-pin').value.trim(),
+        notes: document.getElementById('af-notes').value.trim(),
+        isDefault: isDef
+      });
+      saveAddresses(list); form.reset(); form.classList.add('hidden'); renderAddresses();
+    });
+
+    renderAddresses();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing &amp; Coupons — Waplly Admin</title>
+
+
+
+
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}</style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="admin_dashboard.html" class="flex items-center gap-2.5 rounded-md"><img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm"><span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Admin</span></a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button>
+        </div>
+        <nav aria-label="Admin modules" class="flex flex-col gap-1.5">
+          <a href="admin_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Overview</span></a>
+          <a href="admin_vendors.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">badge</span><span>Vendors</span></a>
+          <a href="admin_stores.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">storefront</span><span>Stores</span></a>
+          <a href="admin_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">group</span><span>Customers</span></a>
+          <a href="admin_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Orders</span></a>
+          <a href="admin_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span>Products</span></a>
+          <a href="admin_subscriptions.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">payments</span><span>Subscriptions</span></a>
+          <a href="admin_marketing_coupons.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md"><span class="material-symbols-outlined text-[18px]">campaign</span><span>Marketing &amp; Coupons</span></a>
+          <a href="admin_notifications.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">notifications</span><span>Notifications</span></a>
+          <a href="admin_platform_settings.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a>
+          <a href="admin_roles_security.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">shield_lock</span><span>Roles &amp; Security</span></a>
+        </nav>
+      </div>
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-3">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">open_in_new</span><span>View Marketplace</span></a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md"><span class="material-symbols-outlined text-[18px]">logout</span><span>Log out</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Marketing &amp; Coupons</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Platform promo codes, homepage banners, featured slots &amp; WhatsApp campaigns</p>
+            </div>
+          </div>
+          <button type="button" id="new-promo-btn" class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">+ Create Coupon</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1"><span class="font-label text-label-sm text-on-surface-variant">Active Platform Coupons</span><p class="font-mono text-headline-sm text-primary">14</p></article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1"><span class="font-label text-label-sm text-on-surface-variant">Coupon Redemptions</span><p class="font-mono text-headline-sm text-on-surface">1,428</p></article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1"><span class="font-label text-label-sm text-on-surface-variant">Featured Store Slots</span><p class="font-mono text-headline-sm text-on-surface">8 / 10</p></article>
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-4 shadow-sm flex flex-col justify-between gap-1"><span class="font-label text-label-sm text-on-surface-variant">Campaign Click Rate</span><p class="font-mono text-headline-sm text-primary">24.6%</p></article>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <section class="xl:col-span-7 rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
+            <div class="p-4 border-b border-outline-variant/50 flex items-center justify-between"><h2 class="font-headline text-headline-sm text-on-surface">Platform Discount Coupons</h2></div>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low/60 font-label text-label-sm text-on-surface-variant">
+                  <th class="py-3 px-4">Code</th><th class="py-3 px-4">Discount</th><th class="py-3 px-4">Scope</th><th class="py-3 px-4">Uses</th><th class="py-3 px-4 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="promo-tbody" class="divide-y divide-outline-variant/40 text-body-sm">
+                <tr><td class="py-3 px-4 font-mono font-semibold">WAPLY20</td><td class="py-3 px-4">20% Off</td><td class="py-3 px-4">Vendor Subscriptions</td><td class="py-3 px-4 font-mono">142 / 500</td><td class="py-3 px-4 text-right"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Active</span></td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold">FIRST100</td><td class="py-3 px-4">$10 Off</td><td class="py-3 px-4">All Customer Orders</td><td class="py-3 px-4 font-mono">890 / 1,000</td><td class="py-3 px-4 text-right"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Active</span></td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold">FESTIVE50</td><td class="py-3 px-4">$50 Off</td><td class="py-3 px-4">Yearly Premium</td><td class="py-3 px-4 font-mono">39 / 100</td><td class="py-3 px-4 text-right"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Paused</span></td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <aside class="xl:col-span-5 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">Homepage Banner &amp; WhatsApp Broadcast</h2>
+            <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDywSh9E02ps3JV6mkE7YW9aSjHP7foYdpR_xbTookgDoZTf5GYEP32xp8PXkyIweS_65V9AkeiQUrul-zKNqPFQCOoc_rxbZb230HJBnwqFYYnkYRAqniQEF_TUl84YAkawapfjyklabYywSuYpm6KZNitdg3XhpgBQe8Uu0p6-9-e2B6TAV3fUC0tpkFDMsW2IaUj-GrzEbpCDpawS84fbzWEmdIHNypq2j7sZL-iGuwplB4j1zIEb2M" alt="Homepage Hero Banner" class="w-16 h-12 rounded-md object-cover shrink-0">
+              <div class="min-w-0">
+                <p class="font-label text-label-md text-on-surface truncate">Multi-Store Marketplace Hero</p>
+                <p class="text-body-sm text-on-surface-variant">Active on Customer Home</p>
+              </div>
+            </div>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Broadcast Message (WhatsApp)</span><textarea rows="3" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm">Weekend Marketplace Sale! Use code FIRST100 across all verified Waplly stores.</textarea></label>
+            <button type="button" onclick="this.textContent=&#39;Broadcast Sent ✓&#39;" class="self-end px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Send Broadcast</button>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    const sb = document.getElementById('admin-sidebar'), bd = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); });
+    function closeSb(){ sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSb); bd.addEventListener('click', closeSb);
+    document.getElementById('new-promo-btn').addEventListener('click', () => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td class="py-3 px-4 font-mono font-semibold">NEW15</td><td class="py-3 px-4">15% Off</td><td class="py-3 px-4">All Stores</td><td class="py-3 px-4 font-mono">0 / 200</td><td class="py-3 px-4 text-right"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Active</span></td>';
+      document.getElementById('promo-tbody').prepend(tr);
+    });
+  </script>
+
+
+</body></html>

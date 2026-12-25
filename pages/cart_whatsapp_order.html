@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Bag &amp; WhatsApp Order — Waplly</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script><script>function safeText(value=""){const el=document.createElement('span');el.textContent=value;return el.innerHTML.replaceAll('"','&quot;').replaceAll("'",'&#39;')}</script><script src="../catalog.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky App Shell Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a href="../index.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+            <img src="../assets/brand.png" alt="Waplly" class="h-10 w-auto object-contain rounded-sm">
+          </a>
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6">
+            <a href="../index.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Discover</a>
+            <a href="customer_store_listing.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Store</a>
+            <a href="customer_order_tracker.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Track Order</a>
+            <a href="../index.html#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">WhatsApp Ordering</a>
+          </nav>
+        </div>
+
+        <form role="search" class="hidden md:flex items-center w-full max-w-md rounded-full bg-surface-container-low border border-outline-variant/60 pl-4 pr-1.5 py-1.5 focus-within:bg-surface-container-lowest focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-colors duration-state-change">
+          <input type="search" aria-label="Search products, categories, or stores" placeholder="Search products, categories, or stores..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary shrink-0 hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">search</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span>Sign in</span>
+          </button>
+
+          <a href="#bag-main" aria-label="Current shopping bag" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span>Bag</span>
+            <span id="header-bag-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums">3</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="bag-main" class="flex-1 max-w-[1280px] w-full mx-auto px-4 md:px-page-margin py-8 flex flex-col gap-8">
+
+      <!-- Page Header -->
+      <div class="flex flex-col gap-3 pb-6 border-b border-outline-variant/50">
+        <a href="../index.html" class="inline-flex items-center gap-1.5 self-start font-label text-label-md text-primary hover:underline">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Continue shopping</span>
+        </a>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Your Bag &amp; WhatsApp Order
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Items are grouped by store so each seller receives a clear, ready-to-confirm WhatsApp message.
+            </p>
+          </div>
+          <span id="bag-summary-pill" class="self-start md:self-auto px-4 py-1.5 rounded-full bg-surface-container-low font-mono text-mono-sm text-on-surface-variant tabular-nums">3 items · 2 stores</span>
+        </div>
+      </div>
+
+      <!-- 2-Column Checkout Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: Vendor-Grouped Bag Items -->
+        <section aria-label="Bag items grouped by store" id="vendor-groups" class="lg:col-span-8 flex flex-col gap-6">
+        </section>
+
+        <!-- Right Column: Delivery Details & WhatsApp Order Summary -->
+        <aside aria-label="Delivery details and order summary" class="lg:col-span-4 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Delivery &amp; Summary</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Included automatically in your WhatsApp message.</p>
+          </div>
+
+          <!-- Automatic Default Address Selection -->
+          <div id="checkout-address-box" class="rounded-xl bg-surface-container-low border border-primary/40 p-4 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Selected Default Address</span>
+              <span id="co-addr-badge" class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Default</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="co-addr-type" class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Home</span>
+              <p id="co-addr-name" class="font-title text-title-md text-on-surface">Simarjeet Singh</p>
+            </div>
+            <p id="co-addr-line" class="font-body text-body-sm text-on-surface-variant">123, Model Town, Bathinda, Punjab – 151001</p>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Saved delivery address</span>
+              <button type="button" id="toggle-addr-picker" class="whitespace-nowrap px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary">Change Address</button>
+            </div>
+          </div>
+
+          <!-- Address Switcher & Add New Address (toggled by Change Address) -->
+          <div id="co-addr-picker" class="hidden flex-col gap-2.5 p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/60">
+            <p class="font-label text-label-sm text-on-surface">Choose Saved Address</p>
+            <div id="co-addr-list" class="flex flex-col gap-2"></div>
+            <button type="button" id="co-show-new-addr" class="self-start font-label text-label-sm text-primary underline">+ Add New Address</button>
+            <div id="co-new-addr-form" class="hidden flex-col gap-2 pt-2 border-t border-outline-variant/40">
+              <div class="grid grid-cols-2 gap-2">
+                <select id="co-new-type" class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm"><option>Home</option><option>Office</option><option>Other</option></select>
+                <input id="co-new-name" type="text" placeholder="Receiver Name" class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm">
+                <input id="co-new-mobile" type="tel" placeholder="Mobile Number" class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm">
+                <input id="co-new-pin" type="text" placeholder="PIN Code" class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm">
+              </div>
+              <input id="co-new-line" type="text" placeholder="House No, Street, City, State" class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm">
+              <button type="button" id="co-save-new-addr" class="self-end px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Use This Address</button>
+            </div>
+          </div>
+
+          <p class="demo-note">Demo checkout · Use sample addresses. Choose the recipient in WhatsApp and review the message before sending.</p><form id="delivery-form" class="flex flex-col gap-3">
+            <input id="customer-name" type="hidden" value="Simarjeet Singh">
+            <input id="customer-phone" type="hidden" value="+91 XXXXX XXXXX">
+            <input id="customer-address" type="hidden" value="123, Model Town, Bathinda, Punjab – 151001">
+            <div class="flex flex-col gap-1.5">
+              <label for="customer-note" class="font-label text-label-sm text-on-surface-variant">Note for stores</label>
+              <textarea id="customer-note" rows="2" class="px-4 py-2.5 rounded-md bg-surface-container-low border border-outline-variant/60 font-body text-body-md text-on-surface focus:bg-surface-container-lowest focus:border-primary focus:ring-primary/20">Please include a gift box for the gold hoops.</textarea>
+            </div>
+          </form>
+
+          <div class="pt-4 border-t border-outline-variant/50 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-on-surface-variant">Items subtotal</span>
+              <span id="summary-subtotal" class="font-mono text-mono-md text-on-surface tabular-nums">$324.00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-on-surface-variant">Store courier</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums">Free</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+              <span class="font-title text-title-md text-on-surface">Estimated Total</span>
+              <span id="summary-total" class="font-mono text-headline-sm text-on-surface tabular-nums">$324.00</span>
+            </div>
+          </div>
+
+          <button type="button" id="send-all-whatsapp-btn" class="w-full h-12 inline-flex items-center justify-center gap-2 px-6 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+            <span>Preview orders by store</span>
+          </button>
+
+          <!-- Live WhatsApp Message Preview -->
+          <div id="whatsapp-order-preview" class="rounded-lg bg-surface-container-low border border-whatsapp/40 p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-whatsapp">WhatsApp Message Preview</span>
+              <span class="material-symbols-outlined text-whatsapp text-[18px]">check_circle</span>
+            </div>
+            <pre id="whatsapp-order-text" class="font-mono text-mono-sm text-on-surface-variant whitespace-pre-wrap"></pre>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/60 mt-12">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="../assets/brand.png" alt="Waplly" class="h-8 w-auto object-contain rounded-sm">
+          <span class="font-body text-body-sm text-on-surface-variant">Multi-Vendor WhatsApp Marketplace</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant">© 2026 Waplly Marketplace · UI Prototype</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let bagItems = loadBag();
+
+    const vendorGroupsEl = document.getElementById('vendor-groups');
+    const headerBagCount = document.getElementById('header-bag-count');
+    const bagSummaryPill = document.getElementById('bag-summary-pill');
+    const summarySubtotal = document.getElementById('summary-subtotal');
+    const summaryTotal = document.getElementById('summary-total');
+    const waTextEl = document.getElementById('whatsapp-order-text');
+
+    function buildWhatsAppMessage(targetStore = null) {
+      const name = document.getElementById('customer-name').value.trim() || 'Customer';
+      const phone = document.getElementById('customer-phone').value.trim();
+      const address = document.getElementById('customer-address').value.trim();
+      const note = document.getElementById('customer-note').value.trim();
+
+      const itemsToUse = targetStore ? bagItems.filter(i => i.store === targetStore) : bagItems;
+      const lines = [
+        targetStore ? `Hello ${targetStore}! I'd like to place a Waplly order:` : 'Hello! Here is my Waplly order:',
+        ''
+      ];
+      itemsToUse.forEach(item => {
+        lines.push(`• ${item.qty}x ${item.name} (${item.variant}) — $${(item.price * item.qty).toFixed(2)}`);
+      });
+      const total = itemsToUse.reduce((s, i) => s + i.price * i.qty, 0);
+      lines.push('', `Total: $${total.toFixed(2)}`, `Name: ${name}`);
+      if (phone) lines.push(`WhatsApp: ${phone}`);
+      if (address) lines.push(`Deliver to: ${address}`);
+      if (note) lines.push(`Note: ${note}`);
+      waTextEl.textContent = lines.join('\n');
+    }
+
+    function renderBag() {
+      saveBag(bagItems);
+      const totalQty = bagItems.reduce((s, i) => s + i.qty, 0);
+      const totalAmt = bagItems.reduce((s, i) => s + i.price * i.qty, 0);
+
+      headerBagCount.textContent = totalQty;
+      summarySubtotal.textContent = `$${totalAmt.toFixed(2)}`;
+      summaryTotal.textContent = `$${totalAmt.toFixed(2)}`;
+
+      if (bagItems.length === 0) {
+        bagSummaryPill.textContent = '0 items · 0 stores';
+        vendorGroupsEl.innerHTML = `
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/50 p-12 text-center flex flex-col items-center gap-4">
+            <span class="material-symbols-outlined text-outline text-[40px]">shopping_bag</span>
+            <h2 class="font-headline text-headline-md text-on-surface">Your bag is empty</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Browse Waplly stores to add products across all categories.</p>
+            <a href="../index.html" class="px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Explore pieces</a>
+          </div>
+        `;
+        waTextEl.textContent = 'Add items to your bag to preview your WhatsApp order.';
+        return;
+      }
+
+      const grouped = bagItems.reduce((acc, item) => {
+        acc[item.store] = acc[item.store] || { rating: item.rating, reply: item.reply, items: [] };
+        acc[item.store].items.push(item);
+        return acc;
+      }, {});
+
+      const storeCount = Object.keys(grouped).length;
+      bagSummaryPill.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'} · ${storeCount} ${storeCount === 1 ? 'store' : 'stores'}`;
+
+      vendorGroupsEl.innerHTML = Object.entries(grouped).map(([store, group]) => {
+        const groupSubtotal = group.items.reduce((s, i) => s + i.price * i.qty, 0);
+        return `
+          <article class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-5">
+            <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-outline-variant/50">
+              <div class="flex items-center gap-3">
+                <span class="font-title text-title-md text-on-surface">${store}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">${group.rating}</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant">Demo store · WhatsApp ordering</span>
+            </header>
+
+            <div class="flex flex-col divide-y divide-outline-variant/40">
+              ${group.items.map(item => `
+                <div class="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="flex items-center gap-4">
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-24 rounded-md object-cover bg-surface-container-low shrink-0" />
+                    <div class="flex flex-col gap-1">
+                      <a ${item.id==='p1'?'href="customer_product_details.html"':''} class="font-title text-title-md text-on-surface hover:text-primary transition-colors">${item.name}</a>
+                      <span class="font-body text-body-sm text-on-surface-variant">${item.variant}</span>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums">$${item.price.toFixed(2)}</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between sm:justify-end gap-4">
+                    <div class="inline-flex items-center h-9 rounded-full bg-surface-container-low border border-outline-variant/60 px-1.5 gap-2">
+                      <button type="button" onclick="changeQty('${item.id}', -1)" aria-label="Decrease quantity of ${item.name}" class="w-6 h-6 rounded-full hover:bg-surface-container-lowest inline-flex items-center justify-center text-on-surface">-</button>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums w-5 text-center">${item.qty}</span>
+                      <button type="button" onclick="changeQty('${item.id}', 1)" aria-label="Increase quantity of ${item.name}" class="w-6 h-6 rounded-full hover:bg-surface-container-lowest inline-flex items-center justify-center text-on-surface">+</button>
+                    </div>
+                    <span class="font-mono text-mono-md text-on-surface tabular-nums w-20 text-right">$${(item.price * item.qty).toFixed(2)}</span>
+                    <button type="button" onclick="removeItem('${item.id}')" aria-label="Remove ${item.name}" class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant hover:text-on-error-container inline-flex items-center justify-center transition-colors">
+                      <span class="material-symbols-outlined text-[18px]">delete</span>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <footer class="pt-4 border-t border-outline-variant/50 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2">
+                <span class="font-body text-body-md text-on-surface-variant">Store subtotal:</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums">$${groupSubtotal.toFixed(2)}</span>
+              </div>
+              <button
+                type="button"
+                onclick="previewStoreOrder('${store}')"
+                class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-surface-container-low text-whatsapp border border-whatsapp/30 font-label text-label-md hover:bg-whatsapp hover:text-on-whatsapp transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span>Choose WhatsApp recipient · ${store}</span>
+              </button>
+            </footer>
+          </article>
+        `;
+      }).join('');
+
+      buildWhatsAppMessage();
+    }
+
+    window.changeQty = function(id, delta) {
+      const item = bagItems.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) bagItems = bagItems.filter(i => i.id !== id);
+      renderBag();
+    };
+
+    window.removeItem = function(id) {
+      bagItems = bagItems.filter(i => i.id !== id);
+      renderBag();
+    };
+
+    window.previewStoreOrder = function(store) {
+      buildWhatsAppMessage(store);
+      window.open('https://wa.me/?text='+encodeURIComponent(waTextEl.textContent),'_blank','noopener');
+    };
+
+    document.getElementById('send-all-whatsapp-btn').addEventListener('click', () => {
+      if(!bagItems.length) return
+      const messages=[]
+      for(const store of new Set(bagItems.map(item=>item.store))){
+        buildWhatsAppMessage(store)
+        messages.push(store+'\n'+waTextEl.textContent)
+      }
+      waTextEl.textContent=messages.join('\n\n')
+      waTextEl.scrollIntoView({block:'center'})
+    });
+
+    ['customer-note'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => buildWhatsAppMessage());
+    });
+
+    const ADDR_KEY = 'waply_customer_addresses';
+    const fallbackAddresses = [
+      { id: 'addr-1', type: 'Home', name: 'Simarjeet Singh', mobile: '+91 XXXXX XXXXX', house: '123', street: 'Model Town', city: 'Bathinda', state: 'Punjab', pin: '151001', isDefault: true },
+      { id: 'addr-2', type: 'Office', name: 'Simarjeet Singh', mobile: '+91 XXXXX XXXXX', house: 'Plot 42', street: 'Civil Lines', city: 'Bathinda', state: 'Punjab', pin: '151001', isDefault: false },
+      { id: 'addr-3', type: 'Other', name: 'Harpreet Kaur', mobile: '+91 XXXXX XXXXX', house: '78', street: 'Ajit Road', city: 'Bathinda', state: 'Punjab', pin: '151001', isDefault: false }
+    ];
+    function loadCoAddresses() {
+      try { const r = localStorage.getItem(ADDR_KEY); return r ? JSON.parse(r) : fallbackAddresses; } catch { return fallbackAddresses; }
+    }
+    function selectCheckoutAddress(addr) {
+      const fullLine = addr.fullLine || `${safeText(addr.house)}, ${safeText(addr.street)}, ${safeText(addr.city)}, ${safeText(addr.state)} – ${safeText(addr.pin)}`;
+      document.getElementById('co-addr-type').textContent = addr.type;
+      document.getElementById('co-addr-name').textContent = addr.name;
+      document.getElementById('co-addr-line').textContent = fullLine;
+      document.getElementById('co-addr-badge').textContent = addr.isDefault ? 'Default' : 'Selected';
+      document.getElementById('customer-name').value = addr.name;
+      document.getElementById('customer-phone').value = addr.mobile;
+      document.getElementById('customer-address').value = fullLine;
+      buildWhatsAppMessage();
+    }
+    function renderAddressPicker() {
+      const listEl = document.getElementById('co-addr-list');
+      const list = loadCoAddresses();
+      listEl.innerHTML = '';
+      list.forEach((a) => {
+        const line = safeText(a.fullLine) || `${safeText(a.house)}, ${safeText(a.street)}, ${safeText(a.city)}, ${safeText(a.state)} – ${safeText(a.pin)}`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 hover:border-primary text-body-sm';
+        btn.innerHTML = `<div class="flex items-center justify-between"><span class="font-label text-label-sm text-primary">${safeText(a.type)} · ${safeText(a.name)}</span>${a.isDefault ? '<span class="font-label text-label-sm text-on-surface-variant">Default</span>' : ''}</div><p class="text-label-sm text-on-surface-variant mt-0.5">${line}</p>`;
+        btn.addEventListener('click', () => { selectCheckoutAddress(a); document.getElementById('co-addr-picker').classList.add('hidden'); });
+        listEl.appendChild(btn);
+      });
+    }
+    document.getElementById('toggle-addr-picker').addEventListener('click', () => {
+      const p = document.getElementById('co-addr-picker');
+      p.classList.toggle('hidden'); p.classList.add('flex');
+      renderAddressPicker();
+    });
+    document.getElementById('co-show-new-addr').addEventListener('click', () => {
+      const f = document.getElementById('co-new-addr-form');
+      f.classList.toggle('hidden'); f.classList.add('flex');
+    });
+    document.getElementById('co-save-new-addr').addEventListener('click', () => {
+      const name = document.getElementById('co-new-name').value.trim() || 'Simarjeet Singh';
+      const mobile = document.getElementById('co-new-mobile').value.trim() || '+91 XXXXX XXXXX';
+      const pin = document.getElementById('co-new-pin').value.trim() || '151001';
+      const line = document.getElementById('co-new-line').value.trim() || 'New Model Town, Bathinda, Punjab';
+      const newAddr = { id: 'addr-' + Date.now(), type: document.getElementById('co-new-type').value, name, mobile, fullLine: `${line} – ${pin}`, isDefault: false };
+      const list = loadCoAddresses(); list.push(newAddr);
+      try { localStorage.setItem(ADDR_KEY, JSON.stringify(list)); } catch {}
+      selectCheckoutAddress(newAddr);
+      document.getElementById('co-new-addr-form').classList.add('hidden');
+      document.getElementById('co-addr-picker').classList.add('hidden');
+    });
+
+    const initialList = loadCoAddresses();
+    selectCheckoutAddress(initialList.find(a => a.isDefault) || initialList[0]);
+    renderBag();
+  </script>
+
+
+</body></html>

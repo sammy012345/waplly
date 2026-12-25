@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — Waplly Admin</title>
+
+
+
+
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}</style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="admin_dashboard.html" class="flex items-center gap-2.5 rounded-md"><img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm"><span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Admin</span></a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button>
+        </div>
+        <nav aria-label="Admin modules" class="flex flex-col gap-1.5">
+          <a href="admin_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Overview</span></a>
+          <a href="admin_vendors.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">badge</span><span>Vendors</span></a>
+          <a href="admin_stores.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">storefront</span><span>Stores</span></a>
+          <a href="admin_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">group</span><span>Customers</span></a>
+          <a href="admin_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Orders</span></a>
+          <a href="admin_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span>Products</span></a>
+          <a href="admin_subscriptions.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">payments</span><span>Subscriptions</span></a>
+          <a href="admin_marketing_coupons.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">campaign</span><span>Marketing &amp; Coupons</span></a>
+          <a href="admin_notifications.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md"><span class="material-symbols-outlined text-[18px]">notifications</span><span>Notifications</span></a>
+          <a href="admin_platform_settings.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a>
+          <a href="admin_roles_security.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">shield_lock</span><span>Roles &amp; Security</span></a>
+        </nav>
+      </div>
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-3">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">open_in_new</span><span>View Marketplace</span></a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md"><span class="material-symbols-outlined text-[18px]">logout</span><span>Log out</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Notifications</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Admin alert feed, WhatsApp/email templates &amp; platform announcements</p>
+            </div>
+          </div>
+          <button type="button" id="mark-read-btn" class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low font-label text-label-sm">Mark All Read</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-[1440px] w-full mx-auto items-start">
+        <section class="lg:col-span-7 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-3">
+          <h2 class="font-headline text-headline-sm text-on-surface">Recent Platform Alerts</h2>
+          <div class="p-3.5 rounded-lg bg-surface-container-low border-l-4 border-warning flex items-start justify-between gap-3">
+            <div><p class="font-label text-label-md text-on-surface">New Vendor KYC Submitted</p><p class="text-body-sm text-on-surface-variant">Zoya Crafts uploaded business registration docs for review.</p></div>
+            <span class="font-mono text-label-sm text-on-surface-variant shrink-0">8m ago</span>
+          </div>
+          <div class="p-3.5 rounded-lg bg-surface-container-low border-l-4 border-error flex items-start justify-between gap-3">
+            <div><p class="font-label text-label-md text-on-surface">Failed Subscription Payment</p><p class="text-body-sm text-on-surface-variant">Solis Footwear ($29 Basic Plan) renewal failed — retry scheduled.</p></div>
+            <span class="font-mono text-label-sm text-on-surface-variant shrink-0">1h ago</span>
+          </div>
+          <div class="p-3.5 rounded-lg bg-surface-container-low border-l-4 border-primary flex items-start justify-between gap-3">
+            <div><p class="font-label text-label-md text-on-surface">Order Dispute Resolved</p><p class="text-body-sm text-on-surface-variant">Ticket #WPL-9388 marked resolved after courier tracking update.</p></div>
+            <span class="font-mono text-label-sm text-on-surface-variant shrink-0">3h ago</span>
+          </div>
+        </section>
+
+        <section class="lg:col-span-5 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+          <h2 class="font-headline text-headline-sm text-on-surface">Alert Channels &amp; Announcement</h2>
+          <label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer"><span class="text-body-sm">WhatsApp alerts for new vendor signups</span><input type="checkbox" checked class="rounded text-primary"></label>
+          <label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer"><span class="text-body-sm">Email digest for failed payments</span><input type="checkbox" checked class="rounded text-primary"></label>
+          <label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer"><span class="text-body-sm">Push alerts for reported products</span><input type="checkbox" checked class="rounded text-primary"></label>
+          <button type="button" onclick="this.textContent=&#39;Announcement Sent ✓&#39;" class="self-end px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Send Vendor Announcement</button>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    const sb = document.getElementById('admin-sidebar'), bd = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); });
+    function closeSb(){ sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSb); bd.addEventListener('click', closeSb);
+    document.getElementById('mark-read-btn').addEventListener('click', function(){ this.textContent = 'All Read ✓'; });
+  </script>
+
+
+</body></html>

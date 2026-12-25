@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Settings — Waplly Admin</title>
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="../screens.css">
+ <script defer src="../screens.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Shared Admin Sidebar -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-outline-variant/50">
+          <a href="admin_dashboard.html" class="flex items-center gap-2.5 rounded-md">
+            <img src="../assets/brand.png" alt="Waplly" class="h-9 w-auto object-contain rounded-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Admin</span>
+          </a>
+          <button type="button" id="close-sidebar-btn" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin modules" class="flex flex-col gap-1.5">
+          <a href="admin_dashboard.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="admin_vendors.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span>Vendors</span>
+          </a>
+          <a href="admin_stores.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+            <span>Stores</span>
+          </a>
+          <a href="admin_customers.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Customers</span>
+          </a>
+          <a href="admin_orders.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span>Orders</span>
+          </a>
+          <a href="admin_products.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span>Products</span>
+          </a>
+          <a href="admin_subscriptions.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span>Subscriptions</span>
+          </a>
+          <a href="admin_platform_settings.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Platform Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-3">
+        <a href="../index.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>View Marketplace</span>
+        </a>
+        <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-sidebar-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Platform Settings</h1>
+              <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Admin profile, roles, branding, categories, WhatsApp API, policies, logs &amp; security</p>
+            </div>
+          </div>
+          <button type="button" id="save-all-btn" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary/90 transition-colors">Save Changes</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 md:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+          <!-- 1. Admin Profile & Branding -->
+          <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">Admin Profile &amp; Platform Branding</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Admin Name</span>
+                <input type="text" value="Raza Ali" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Admin Email</span>
+                <input type="email" value="admin@example.com" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Marketplace Name</span>
+                <input type="text" value="Waplly Multi-Vendor Marketplace" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Support Phone / WhatsApp</span>
+                <input type="text" value="+91 XXXXX XXXXX" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-mono text-body-sm">
+              </label>
+            </div>
+          </section>
+
+          <!-- 2. WhatsApp & Commission Settings -->
+          <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">WhatsApp &amp; Commission Settings</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Platform Commission (%)</span>
+                <input type="number" value="5" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-mono text-body-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">WhatsApp Gateway Mode</span>
+                <select class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm">
+                  <option>Direct Vendor wa.me + Webhook</option>
+                  <option>WhatsApp Business Cloud API</option>
+                </select>
+              </label>
+            </div>
+            <label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 cursor-pointer">
+              <span class="font-body text-body-sm text-on-surface">Send automated order tracking updates via WhatsApp</span>
+              <input type="checkbox" checked class="rounded text-primary focus:ring-primary">
+            </label>
+          </section>
+
+          <!-- 3. Categories Management -->
+          <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Marketplace Categories</h2>
+              <button type="button" id="add-cat-btn" class="px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-surface-container">+ Add Category</button>
+            </div>
+            <div id="cat-chips" class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Women&#39;s Apparel</span>
+              <span class="px-3 py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Jewellery</span>
+              <span class="px-3 py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Makeup &amp; Beauty</span>
+              <span class="px-3 py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Shoes</span>
+              <span class="px-3 py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Electronics</span>
+              <span class="px-3 py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Home &amp; Living</span>
+            </div>
+          </section>
+
+          <!-- 4. Roles & Permissions + Notifications -->
+          <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">Roles, Permissions &amp; Notifications</h2>
+            <div class="flex flex-col gap-2.5">
+              <div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Super Admin (Raza Ali)</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Full platform, billing &amp; security access</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Owner</span>
+              </div>
+              <div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Moderation Team (2 Staff)</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Vendor KYC, Product &amp; Dispute reviews</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Moderator</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Policies & Support -->
+          <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">Privacy Policy, Terms &amp; Support</h2>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Privacy Policy Summary</span>
+              <textarea rows="2" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm">Waplly collects only order fulfillment, phone verification, and store catalog data needed for WhatsApp commerce.</textarea>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Terms &amp; Conditions URL</span>
+              <input type="url" value="https://waply.store/legal/terms" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-mono text-body-sm">
+            </label>
+          </section>
+
+          <!-- 6. Activity Logs & Backup / Security -->
+          <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Activity Logs &amp; Backup</h2>
+              <button type="button" onclick="this.textContent=&#39;Backup Triggered ✓&#39;" class="px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-surface-container">Run Manual Backup</button>
+            </div>
+            <ul class="flex flex-col gap-2 font-body text-body-sm">
+              <li class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+                <span class="text-on-surface">Approved KYC for Aura Gold Studio</span>
+                <span class="font-mono text-label-sm text-on-surface-variant">10:42 AM</span>
+              </li>
+              <li class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+                <span class="text-on-surface">Updated tracking ID for #WPL-9407</span>
+                <span class="font-mono text-label-sm text-on-surface-variant">09:18 AM</span>
+              </li>
+              <li class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+                <span class="text-on-surface">Automated daily DB snapshot completed</span>
+                <span class="font-mono text-label-sm text-on-surface-variant">03:00 AM</span>
+              </li>
+            </ul>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden');
+    });
+    function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    document.getElementById('save-all-btn').addEventListener('click', function() {
+      this.textContent = 'Settings Saved ✓';
+      setTimeout(() => { this.textContent = 'Save Changes'; }, 2000);
+    });
+    document.getElementById('add-cat-btn').addEventListener('click', () => {
+      const span = document.createElement('span');
+      span.className = 'px-3 py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-sm';
+      span.textContent = 'Groceries & Gourmet';
+      document.getElementById('cat-chips').appendChild(span);
+    });
+  </script>
+
+
+</body></html>
