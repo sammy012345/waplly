@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waplly • Shop local</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><nav>
+<a class="logo" href="./"><svg width="39" height="42" viewBox="0 0 40 42"><path d="M12 14V10a8 8 0 0116 0v4" fill="none" stroke="currentColor" stroke-width="3.5"/><path fill="currentColor" d="M3 10h34l2 21q0 7-7 7H12l-10 4z"/><path stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5" fill="none" d="M10 19l5 11 5-9 5 9 5-11"/></svg>Waplly</a>
+<label class="location"><i data-lucide="map-pin"></i><select aria-label="City" id="city"><option>New Delhi</option><option>Mumbai</option><option>Jaipur</option></select><i data-lucide="chevron-down"></i></label>
+<label class="search"><i data-lucide="search"></i><input id="query" type="search" placeholder="Search for shops, products or categories" aria-label="Search shops"></label>
+<button id="seller"><i data-lucide="store"></i>Become a seller</button><button class="primary" id="login"><i data-lucide="user-round"></i>Login</button>
+</nav></header>
+<main>
+<section class="hero"><div><h1>Shop local.<br>Order on <span>WhatsApp.</span></h1>
+<p>Discover nearby shops and chat directly with sellers.</p>
+<a class="primary" href="#shops">Explore shops <i data-lucide="arrow-right"></i></a></div>
+<img src="assets/market.svg" alt="Waplly neighbourhood market"></section>
+<section><h2>Shop by category</h2><div id="categories"></div></section>
+<section id="shops"><div class="row"><h2>Shops near you</h2><button id="saved"><i data-lucide="heart"></i>Saved</button><button id="filter"><i data-lucide="sliders-horizontal"></i>Filters</button></div>
+<div id="results"></div><div id="cards"></div></section>
+<footer>Waplly &nbsp; · &nbsp; Demo marketplace with sample shops and prices</footer>
+</main>
+<dialog><button aria-label="Close" class="close" onclick="this.parentElement.close()"><i data-lucide="x"></i></button><div id="panel"></div></dialog>
+<script src="assets/lucide.js"></script><script src="app.js"></script></body></html>
