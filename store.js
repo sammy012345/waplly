@@ -165,6 +165,28 @@ function storefront(record){
     window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener')
   }
 }
+async function checkStoreAccess(){
+  const status=document.createElement('p')
+  status.setAttribute('role','status')
+  $('#connection').prepend(status)
+  status.textContent='Checking store database…'
+  const {error,status:code}=await client.from('waplly_stores')
+    .select('slug,published').limit(0)
+  if(!error){
+    status.textContent='Store database connected · Sign in to save your store.'
+    return
+  }
+  if(code===401) status.textContent='Supabase rejected the public key. Check project settings.'
+  else if(code===403) status.textContent='Store database access denied. Check table permissions.'
+  else if(code===404 || error.code==='PGRST205') status.textContent='Store table not found. Check the project and SQL setup.'
+  else status.textContent='Cannot reach the store database. Check your connection.'
+  const retry=document.createElement('button')
+  retry.type='button'
+  retry.textContent='Retry'
+  retry.onclick=()=>{status.remove();checkStoreAccess()}
+  status.append(' ',retry)
+}
+
 async function start(){
   if(!form&&!preview&&!slug)return storefront(null)
   if(form){
@@ -189,6 +211,7 @@ async function start(){
       if(!user){
         if(!form)return location.replace('vendor_store_management.html')
         $('#connection').innerHTML='<form id="auth">Vendor sign-in <input type="email" required placeholder="Your email"><button>Send sign-in link</button></form>'
+        checkStoreAccess()
         $('#auth').onsubmit=async e=>{
           e.preventDefault()
           const {error}=await client.auth.signInWithOtp({email:$('#auth input').value.trim(),options:{emailRedirectTo:new URL('vendor_store_management.html',location.href).href}})
@@ -197,7 +220,7 @@ async function start(){
         return
       }
       if(form){
-        $('#connection').textContent='Supabase · '+user.email+' · '
+        $('#connection').textContent='Store database connected · '+user.email+' · '
         const logout=document.createElement('button')
         logout.textContent='Sign out'
         logout.onclick=async()=>{await client.auth.signOut();location.reload()}
