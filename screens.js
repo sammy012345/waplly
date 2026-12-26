@@ -26,7 +26,7 @@
     img.dataset.fallback=img.src
   }
   document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)fallback(e.target)},true)
-  document.querySelectorAll('img').forEach(img=>{if(img.complete&&!img.naturalWidth)fallback(img)})
+  document.querySelectorAll('img').forEach(img=>{if(img.hasAttribute('src')&&img.complete&&!img.naturalWidth)fallback(img)})
   const side=document.querySelector('aside[id$="-sidebar"]')
   if(side){
     const note=document.createElement('a')

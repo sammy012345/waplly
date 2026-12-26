@@ -67,17 +67,27 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <input type="text" id="vp-name" required placeholder="Product Name" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm">
             <input type="text" id="vp-sku" required placeholder="SKU Code" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
-            <input type="number" id="vp-reg" required placeholder="Regular Price ($)" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
-            <input type="number" id="vp-sale" placeholder="Sale Price ($)" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
+            <input type="number" id="vp-reg" min="0" step="0.01" required placeholder="Regular Price ($)" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
+            <input type="number" id="vp-sale" min="0" step="0.01" placeholder="Sale Price ($)" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
             <select id="vp-cat" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"><option>Apparel</option><option>Jewellery</option><option>Beauty</option></select>
-            <input type="number" id="vp-stock" required placeholder="Stock Quantity" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
+            <input type="number" id="vp-stock" min="0" step="1" required placeholder="Stock Quantity" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm">
             <input type="text" id="vp-variants" placeholder="Size / Color / Weight" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm">
             <input type="text" id="vp-desc" placeholder="Product description" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm">
           </div>
-          <div class="flex justify-end gap-2">
+          <div class="product-actions">
+            <div class="photo-tools">
+              <input type="file" hidden id="product-photo" accept="image/png,image/jpeg,image/webp">
+              <button type="button" id="pick-photo"><span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span><span>Add Product Photo</span></button>
+              <img hidden id="photo-preview" alt="Selected product">
+              <button hidden type="button" id="remove-photo">Remove</button>
+              <small>JPG, PNG or WebP · Up to 8 MB</small>
+            </div>
+            <div class="flex justify-end gap-2">
             <button type="button" id="cancel-add-prod" class="px-4 py-2 rounded-full bg-surface-container-low font-label text-label-sm">Cancel</button>
             <button type="submit" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Save Product</button>
           </div>
+          </div>
+          <small role="status" id="product-note">Products and photos are saved in this browser.</small>
         </form>
 
         <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm overflow-x-auto">
@@ -115,17 +125,6 @@
     document.getElementById('open-sidebar-btn').addEventListener('click', () => { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); });
     function closeSb(){ sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
     document.getElementById('close-sidebar-btn').addEventListener('click', closeSb); bd.addEventListener('click', closeSb);
-    const f = document.getElementById('v-add-prod-form');
-    document.getElementById('toggle-add-prod').addEventListener('click', () => { f.classList.toggle('hidden'); f.classList.add('flex'); });
-    document.getElementById('cancel-add-prod').addEventListener('click', () => f.classList.add('hidden'));
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const tr = document.createElement('tr');
-      tr.dataset.cat = document.getElementById('vp-cat').value;
-      tr.innerHTML = `<td class="py-3.5 px-4"><p class="font-medium">${escapeField(document.getElementById('vp-name').value)}</p><p class="font-mono text-label-sm text-on-surface-variant">${escapeField(document.getElementById('vp-sku').value)}</p></td><td class="py-3.5 px-4">${escapeField(document.getElementById('vp-cat').value)}</td><td class="py-3.5 px-4 font-mono">$${escapeField(document.getElementById('vp-reg').value)}</td><td class="py-3.5 px-4 font-mono text-primary">${escapeField(document.getElementById('vp-stock').value)} in stock</td><td class="py-3.5 px-4"><span class="whitespace-nowrap px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-sm">Visible</span></td><td class="py-3.5 px-4 text-right"><button type="button" onclick="this.closest('tr').remove()" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Delete</button></td>`;
-      document.getElementById('vp-tbody').prepend(tr); f.reset(); f.classList.add('hidden');
-    });
   </script>
-
-
+  <script type="module" src="../vendor-products.js"></script>
 </body></html>

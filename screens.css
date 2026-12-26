@@ -49,3 +49,12 @@ input,select,textarea{max-width:100%;min-width:0}
 #profile[data-theme=ivory]>div{background:#fffbef}
 #profile[data-theme=sand] button:first-child{background:#774022}
 #profile[data-theme=ivory] button:first-child{background:#463d32}
+.product-actions,.photo-tools,#pick-photo{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.product-actions{justify-content:space-between}
+#pick-photo{border:1px dashed #287048;border-radius:14px;background:#f3f9f4;color:#004823;padding:9px 15px;font-size:13px;font-weight:600}
+#pick-photo:hover{background:#dfefdd}
+#photo-preview{width:46px;height:46px;object-fit:cover;border-radius:10px}
+#remove-photo{color:#a32721;font-size:12px}
+.photo-tools small,#product-note{font-size:12px;color:#536357}
+#v-add-prod-form input{min-width:0}
+#vp-tbody td:first-child{overflow-wrap:anywhere}
