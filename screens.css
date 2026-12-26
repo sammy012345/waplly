@@ -34,3 +34,18 @@ header>div{flex-wrap:wrap}
 main{overflow-wrap:anywhere}
 input,select,textarea{max-width:100%;min-width:0}
 }
+#store-form input,#store-form textarea{min-width:0;width:100%}
+#store-form [type=file]{display:none}
+#store-form [data-theme]{padding:8px 14px;background:#eff4ed;border-radius:30px;font-size:13px}
+#store-form [data-theme][aria-pressed=true]{background:#004823;color:white}
+#store-form [data-upload]{text-align:left}
+#feedback:not(:empty){position:sticky;bottom:10px;background:#004823;color:white;border-radius:14px;padding:14px;z-index:10}
+#feedback[data-error=true]{background:#922716}
+#connection button,#profile a{font-weight:700;text-decoration:underline}
+#profile p,#connection{overflow-wrap:anywhere}
+#connection input{padding:6px;border-radius:8px;margin:6px}
+#profile[data-theme=sand],#profile[data-theme=ivory]{padding:0;font-size:inherit}
+#profile[data-theme=sand]>div{background:#f2e1c8}
+#profile[data-theme=ivory]>div{background:#fffbef}
+#profile[data-theme=sand] button:first-child{background:#774022}
+#profile[data-theme=ivory] button:first-child{background:#463d32}

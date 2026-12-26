@@ -35,7 +35,7 @@
         </nav>
       </div>
       <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-2.5">
-        <a href="vendor_personal_store.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">open_in_new</span><span>Preview My Store</span></a>
+        <a data-preview href="vendor_personal_store.html?preview=1" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">open_in_new</span><span>Preview My Store</span></a>
         <a href="welcome.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-error hover:bg-error-container font-label text-label-md"><span class="material-symbols-outlined text-[18px]">logout</span><span>Log out</span></a>
       </div>
     </aside>
@@ -51,51 +51,53 @@
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <a href="vendor_personal_store.html" class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Store Preview</a>
-            <button type="button" id="pub-btn" class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Published</button>
+            <a data-preview href="vendor_personal_store.html?preview=1" class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Store Preview</a>
+            <button type="button" id="pub-btn" class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Publish</button>
           </div>
         </div>
       </header>
 
       <main class="flex-1 p-4 md:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="demo-note" id="connection"></div>
+        <form id="store-form" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
             <h2 class="font-headline text-headline-sm text-on-surface">Store Identity, Logo &amp; Cover</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center gap-3">
                 <img src="../assets/brand.png" alt="Store Logo" class="w-12 h-12 rounded-md object-cover">
-                <div><p class="font-label text-label-sm">Store Logo</p><button type="button" class="font-label text-label-sm text-primary underline">Upload Logo</button></div>
+                <div><p class="font-label text-label-sm">Store Logo</p><button type="button" class="font-label text-label-sm text-primary underline" data-upload="logo">Upload Logo</button><input hidden type="file" id="logo" accept="image/jpeg,image/png,image/webp"></div>
               </div>
               <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 flex items-center gap-3">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBxLRWyIkXvWuOq3B2H4bkwQLmA2msCOU3UXK1lSTXsa32zJ_p67rZojUak3wFApXudMy_ysmdglCsO3fq0Wt08NZiD89DsMWXRh-uiWmK_U3-AajJELwpsf1swebGXrqsXTB_9Z_-3J7gCsmkfz_8S3PppvPQQSmxUKrXT2en19i9hIRVgAn7CS51bQVKLKiQLmlkhXvkX4oJPkuRPcYexAzeiytimtEZGDsZYYAhjvwQTeZR" alt="Cover Banner" class="w-12 h-12 rounded-md object-cover">
-                <div><p class="font-label text-label-sm">Cover Banner</p><button type="button" class="font-label text-label-sm text-primary underline">Upload Cover</button></div>
+                <img src="../assets/noor.png" alt="Cover Banner" class="w-12 h-12 rounded-md object-cover">
+                <div><p class="font-label text-label-sm">Cover Banner</p><button type="button" class="font-label text-label-sm text-primary underline" data-upload="cover">Upload Cover</button><input hidden type="file" id="cover" accept="image/jpeg,image/png,image/webp"></div>
               </div>
             </div>
-            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Store Name</span><input type="text" value="Atelier Noor" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
-            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Store URL</span><input type="text" value="waply.store/atelier-noor" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm"></label>
-            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Store Description</span><textarea rows="3" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm">Handcrafted silk, linen apparel, and everyday essentials delivered directly via WhatsApp ordering.</textarea></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Store Name</span><input name="name" required type="text" placeholder="Atelier Noor" maxlength="250" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Store URL slug</span><input name="slug" required type="text" placeholder="atelier-noor" maxlength="250" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Store Description</span><textarea name="description" maxlength="1500" rows="3" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></textarea></label>
           </section>
 
           <section class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
             <h2 class="font-headline text-headline-sm text-on-surface">Contact, Address, Timings &amp; Theme</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">WhatsApp Number</span><input type="text" value="+91 XXXXX XXXXX" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm"></label>
-              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Contact Email</span><input type="email" value="hello@example.com" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
-              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Business Timings</span><input type="text" value="Mon–Sat, 10 AM – 8 PM" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
-              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Social Media Link</span><input type="text" value="instagram.com/ateliernoor" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">WhatsApp Number</span><input name="phone" type="text" placeholder="+91 XXXXX XXXXX" maxlength="250" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Contact Email</span><input name="email" type="email" placeholder="hello@example.com" maxlength="250" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Business Timings</span><input name="hours" type="text" placeholder="Mon–Sat, 10 AM – 8 PM" maxlength="250" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Social Media Link</span><input name="social" type="text" placeholder="instagram.com/ateliernoor" maxlength="250" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
             </div>
-            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Store Address</span><input type="text" value="14 Khan Market, New Delhi 110003" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Store Address</span><input name="address" type="text" placeholder="14 Khan Market, New Delhi 110003" maxlength="250" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
             <div class="flex flex-col gap-2">
               <span class="font-label text-label-sm text-on-surface-variant">Store Theme Selection</span>
               <div class="flex flex-wrap gap-2">
-                <button type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Emerald Editorial</button>
-                <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Warm Sand</button>
-                <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low font-label text-label-sm">Classic Ivory</button>
+                <button type="button" data-theme="emerald">Emerald Editorial</button>
+                <button type="button" data-theme="sand">Warm Sand</button>
+                <button type="button" data-theme="ivory">Classic Ivory</button>
               </div>
             </div>
-            <button type="button" onclick="this.textContent=&#39;Saved ✓&#39;" class="self-end px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Save Store</button>
+            <button type="submit" id="save-store" class="self-end px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Save Store</button>
           </section>
-        </div>
+        </form>
+        <p id="feedback" role="status" aria-live="polite"></p>
       </main>
     </div>
   </div>
@@ -104,8 +106,8 @@
     document.getElementById('open-sidebar-btn').addEventListener('click', () => { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); });
     function closeSb(){ sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
     document.getElementById('close-sidebar-btn').addEventListener('click', closeSb); bd.addEventListener('click', closeSb);
-    document.getElementById('pub-btn').addEventListener('click', function(){ this.textContent = this.textContent === 'Published' ? 'Unpublished' : 'Published'; });
+
   </script>
 
 
-</body></html>
+<script type="module" src="../store.js"></script></body></html>

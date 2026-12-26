@@ -65,7 +65,7 @@
     <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 md:px-page-margin py-8 flex flex-col gap-10">
 
       <!-- Storefront Banner & Personal Store Header -->
-      <section aria-label="Atelier Noor store profile" class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 overflow-hidden shadow-sm">
+      <section id="profile" aria-label="Store profile" class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 overflow-hidden shadow-sm">
         <div class="h-44 md:h-60 bg-surface-container-low overflow-hidden">
           <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBxLRWyIkXvWuOq3B2H4bkwQLmA2msCOU3UXK1lSTXsa32zJ_p67rZojUak3wFApXudMy_ysmdglCsO3fq0Wt08NZiD89DsMWXRh-uiWmK_U3-AajJELwpsf1swebGXrqsXTB_9Z_-3J7gCsmkfz_8S3PppvPQQSmxUKrXT2en19i9hIRVgAn7CS51bQVKLKiQLmlkhXvkX4oJPkuRPcYexAzeiytimtEZGDsZYYAhjvwQTeZR" alt="Atelier Noor store collection" class="w-full h-full object-cover">
         </div>
@@ -294,18 +294,6 @@
       renderCatalog();
     });
 
-    document.getElementById('share-store-btn').addEventListener('click', () => {
-      const span = document.getElementById('share-store-btn').querySelector('span[data-design-text-token]');
-      span.textContent = 'Link Copied!';
-      setTimeout(() => { span.textContent = 'Share Store'; }, 1500);
-    });
-
-    document.getElementById('store-whatsapp-btn').addEventListener('click', () => {
-      const span = document.getElementById('store-whatsapp-btn').querySelector('span[data-design-text-token]');
-      span.textContent = 'Opening WhatsApp...';
-      setTimeout(() => { span.textContent = 'Chat on WhatsApp'; }, 1500);
-    });
-
     const closeCart = () => {
       document.getElementById('cart-backdrop').classList.add('hidden');
       document.getElementById('cart-drawer').classList.add('translate-x-full');
@@ -321,4 +309,4 @@
   </script>
 
 
-</body></html>
+<script type="module" src="../store.js"></script></body></html>
