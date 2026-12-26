@@ -15,3 +15,9 @@ In Supabase Authentication → URL Configuration, set Site URL to
 Enable email sign-in with the default magic link template. For SMS OTP enable Phone and configure an SMS provider. For Google enable Google in Supabase and register the callback shown there in Google Cloud (https://hoycdxssllchxbmkzfjt.supabase.co/auth/v1/callback). Keep provider secrets inside Supabase.
 
 Customer and vendor are self-service workspaces under one Supabase identity. Neither grants admin privileges. Only store profiles use database access policies. Product drafts and delivery addresses are stored by account in the current browser. Other dashboard metrics are examples. The demo admin screens are public and must never contain private data.
+
+## Email troubleshooting
+
+Use [Auth logs](https://supabase.com/dashboard/project/hoycdxssllchxbmkzfjt/logs/auth-logs) to check the time of the request. Supabase's built-in sender restricts delivery to organization members and has a low rate limit. For other vendors, configure [custom SMTP](https://supabase.com/dashboard/project/hoycdxssllchxbmkzfjt/settings/auth) in the project's email settings. Verify the sender domain and enter provider credentials only in Supabase. Check the email provider's delivery and bounce logs if Supabase accepts the request but the message never arrives.
+
+Users with an existing password can sign in without a new magic link. Signed-in email users can set a password in the dashboard sidebar. New registrations may still require email confirmation. Keep confirmation enabled.

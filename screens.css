@@ -78,3 +78,12 @@ header:has(#pub-btn)>div{flex-wrap:wrap}
 #auth-status:not(:empty){background:#fff1be;color:#573b00;border-radius:12px;padding:12px;font-size:14px}
 #auth-status:empty{display:none}
 @media(max-width:1023px){body:has(#methods) aside{display:none}body:has(#methods) main{padding:16px}}
+.email-options{display:flex;gap:4px;padding:4px;border-radius:24px;background:#eff4ed;margin-bottom:14px}
+.email-options button{flex:1;font-size:13px;padding:8px 0;border-radius:20px}
+.email-options [aria-pressed=true]{color:white;background:#004823}
+#password-label:not([hidden]),#email-help{display:block;margin-top:12px}
+#email-help{font-weight:400;font-size:13px;line-height:1.5;color:#425448}
+.password-settings{margin-top:10px}
+.password-settings summary{cursor:pointer;font-weight:600}
+.password-settings input,.password-settings button{padding:8px;border-radius:8px;width:100%;margin-top:8px}
+.password-settings button{background:#004823;color:white}

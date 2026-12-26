@@ -27,7 +27,7 @@ with sync_playwright() as p:
   assert t.inner_text('#role-pill').lower()==role
   assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
   t.fill('#email','test@example.com')
-  t.click('#email-form button')
+  t.click('#email-submit')
   t.wait_for_selector('text=Check your inbox')
   t.fill('#phone','9876543210')
   t.click('#sms-submit')

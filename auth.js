@@ -84,13 +84,64 @@ function signIn(){
     const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect.href}})
     if(error)throw error
   })
+  const emailButton=$('#email-submit')
+  const password=$('#password')
+  let method='link'
+  let nextLink=0
+  for(const choice of document.querySelectorAll('[data-method]')){
+    choice.onclick=()=>{
+      method=choice.dataset.method
+      for(const button of document.querySelectorAll('[data-method]'))
+        button.setAttribute('aria-pressed',String(button===choice))
+      const link=method==='link'
+      const signup=method==='signup'
+      password.value=status.textContent=''
+      password.disabled=$('#password-label').hidden=link
+      password.required=!link
+      password.minLength=signup?8:1
+      password.autocomplete=signup?'new-password':'current-password'
+      emailButton.textContent=link?'Email a sign-in link':signup?'Create account':'Sign in with password'
+      $('#email-help').textContent=link?'Open the latest link in this browser. Check Spam if it’s missing.':
+        signup?'Use at least 8 characters. Your account may require email confirmation.':
+        'Use your existing Waplly password. If you only used links before, sign in by email and set a password in the dashboard.'
+    }
+  }
   $('#email-form').onsubmit=e=>{
     e.preventDefault()
     attempt(async()=>{
-      await request({email:$('#email').value.trim(),options:{emailRedirectTo:redirect.href}})
-      status.textContent='Check your inbox. Open the sign-in link in this browser.'
+      const email=$('#email').value.trim()
+      const options={emailRedirectTo:redirect.href}
+      try{
+        if(method==='link'){
+          if(Date.now()<nextLink){
+            status.textContent='Please wait '+Math.ceil((nextLink-Date.now())/1000)+' seconds before requesting another link.'
+            return
+          }
+          await request({email,options})
+          nextLink=Date.now()+60000
+          status.textContent='Check your inbox and Spam. If no link arrives, contact the store administrator to check email delivery.'
+          return
+        }
+        const credentials={email,password:password.value}
+        const {data,error}=method==='signup'?
+          await client.auth.signUp({...credentials,options}):
+          await client.auth.signInWithPassword(credentials)
+        if(error)throw error
+        password.value=''
+        if(data.session)return enter(role)
+        status.textContent='Check your inbox for a confirmation link. Already registered? Try Password or Email link.'
+      }catch(error){
+        if(error.status===429)status.textContent='Email requests are temporarily limited. Wait before retrying, or use your existing password.'
+        else if(error.code==='email_not_confirmed')status.textContent='Confirm your email before signing in. Check your inbox and Spam.'
+        else if(error.code==='email_address_not_authorized'||/sending .*email|not authorized|smtp/i.test(error.message))
+          status.textContent='Email delivery unavailable. The administrator must check Supabase SMTP settings and Auth logs.'
+        else throw error
+      }
     })
   }
+  client.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_IN' && session && !$('#methods').inert)location.reload()
+  })
   let number
   $('#phone-signup-form').onsubmit=e=>{
     e.preventDefault()
@@ -183,6 +234,30 @@ async function init(){
     change.href=area==='vendor'?'customer_dashboard.html':'vendor_dashboard.html'
     change.textContent=area==='vendor'?'Switch to customer':'Switch to vendor'
     account.append(document.createElement('br'),change)
+    if(user.email){
+      const settings=document.createElement('details')
+      settings.className='password-settings'
+      settings.innerHTML=`<summary>Set or change password</summary>
+        <form method="post"><input type="password" aria-label="New password" placeholder="New password" required minlength="8" autocomplete="new-password">
+        <input type="password" aria-label="Confirm password" placeholder="Confirm password" required minlength="8" autocomplete="new-password">
+        <button>Save password</button><p role="status"></p></form>`
+      const form=settings.querySelector('form')
+      form.onsubmit=async e=>{
+        e.preventDefault()
+        const [first,confirm,save]=form.elements
+        const message=form.querySelector('p')
+        if(first.value!==confirm.value){message.textContent='Passwords do not match.';return}
+        save.disabled=true
+        try{
+          const {error}=await client.auth.updateUser({password:first.value})
+          if(error)throw error
+          form.reset()
+          message.textContent='Password saved.'
+        }catch(error){message.textContent=error.message||'Please sign in again and retry.'}
+        finally{save.disabled=false}
+      }
+      account.append(settings)
+    }
     side.append(account)
     if(route==='customer_profile.html')profile(user,label)
     if(route.startsWith('customer_'))document.title=document.title.replace('Simarjeet Singh',label)

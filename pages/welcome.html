@@ -120,9 +120,16 @@
           </div>
           <button id="sms-submit" type="submit">Send OTP</button>
         </form>
-        <form id="email-form">
+        <form id="email-form" method="post">
+          <div class="email-options">
+            <button type="button" data-method="link" aria-pressed="true">Email link</button>
+            <button type="button" data-method="password" aria-pressed="false">Password</button>
+            <button type="button" data-method="signup" aria-pressed="false">Sign up</button>
+          </div>
           <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-          <button type="submit">Email a sign-in link</button>
+          <label hidden id="password-label">Password<input type="password" disabled id="password" autocomplete="current-password"></label>
+          <button type="submit" id="email-submit">Email a sign-in link</button>
+          <p id="email-help">Open the latest link in this browser. Check Spam if it’s missing.</p>
         </form>
         </div>
         <p role="status" id="auth-status"></p>
