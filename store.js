@@ -1,4 +1,4 @@
-import {projectUrl,publishableKey} from './store-config.js'
+import {client,ready} from './auth.js'
 
 const $ = selector => document.querySelector(selector)
 const form = $('#store-form')
@@ -6,7 +6,7 @@ const params = new URLSearchParams(location.search)
 const localKey = 'waplly-store-draft-v1'
 const preview = params.has('preview')
 const slug = form ? null : params.get('store')
-let client, user
+let user
 
 function notice(text, error=false) {
   const target = $('#feedback') || $('#profile p')
@@ -51,7 +51,7 @@ function editor(record) {
   let theme = record?.theme || 'emerald'
   if(cloud && !record && localDraft()){
     const restore=document.createElement('button')
-    restore.textContent=' · Load local draft'
+    restore.textContent='Load local draft'
     restore.onclick=()=>{
       if(!confirm('Replace the form with this browser’s local draft? Review before saving.'))return
       restore.remove()
@@ -71,7 +71,7 @@ function editor(record) {
   fields.phone.placeholder='e.g. +91 98765 43210'
   function update(){
     pub.textContent=published?'Unpublish':cloud?'Publish':'Sign in to publish'
-    pub.disabled=!cloud && !$('#auth')
+    pub.disabled=false
     save.textContent=cloud?'Save Store':'Save Draft'
     for(const button of form.querySelectorAll('[data-theme]'))
       button.setAttribute('aria-pressed',String(button.dataset.theme===theme))
@@ -142,9 +142,8 @@ function editor(record) {
   form.onsubmit=e=>{e.preventDefault();persist(published)}
   pub.onclick=()=>{
     if(cloud)return persist(!published)
-    $('#connection').scrollIntoView({block:'center'})
-    $('#auth input').focus()
-    $('#auth-result').textContent='Save your draft before signing in. Then load it to publish.'
+    localStorage.setItem('waplly-return','vendor_store_management.html')
+    location.href='welcome.html?role=vendor'
   }
   update()
   form.inert=false
@@ -180,28 +179,6 @@ function storefront(record){
     window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener')
   }
 }
-async function checkStoreAccess(){
-  const status=document.createElement('p')
-  status.setAttribute('role','status')
-  $('#connection').prepend(status)
-  status.textContent='Checking store database…'
-  const {error,status:code}=await client.from('waplly_stores')
-    .select('slug,published').limit(0)
-  if(!error){
-    status.textContent='Store database connected. Save a draft on this device, or sign in to save online and publish.'
-    return
-  }
-  if(code===401) status.textContent='Supabase rejected the public key. Check project settings.'
-  else if(code===403) status.textContent='Store database access denied. Check table permissions.'
-  else if(code===404 || error.code==='PGRST205') status.textContent='Store table not found. Check the project and SQL setup.'
-  else status.textContent='Cannot reach the store database. Check your connection.'
-  const retry=document.createElement('button')
-  retry.type='button'
-  retry.textContent='Retry'
-  retry.onclick=()=>{status.remove();checkStoreAccess()}
-  status.append(' ',retry)
-}
-
 async function start(){
   if(!form&&!preview&&!slug)return storefront(null)
   if(form){
@@ -211,52 +188,17 @@ async function start(){
   }else{
     for(const el of document.querySelectorAll('main > :not(#profile), #store-search-form, #profile'))el.style.display='none'
   }
-  if(publishableKey){
-    if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(projectUrl)||!publishableKey.startsWith('sb_publishable_'))throw Error('Configuration error')
-    await new Promise((resolve,reject)=>{
-      const lib=document.createElement('script')
-      lib.src='../assets/supabase.js'
-      lib.onload=resolve
-      lib.onerror=reject
-      document.head.append(lib)
-    })
-    client=window.supabase.createClient(projectUrl,publishableKey)
-    if(!slug){
-      user=(await client.auth.getSession()).data.session?.user
-      if(!user){
-        if(!form)return showProfile(localDraft())
-        $('#connection').innerHTML='<form id="auth">Vendor sign-in <input type="email" required autocomplete="email" placeholder="Your email"><button>Send sign-in link</button></form><p id="auth-result" role="status"></p>'
+  if(!slug){
+    user=await ready
+    if(form&&!user){
+      if(params.has('draft')){
+        $('#connection').textContent='Drafts stay on this device. Save before signing in.'
         editor(localDraft())
-        checkStoreAccess()
-        $('#auth').onsubmit=async e=>{
-          e.preventDefault()
-          const button=$('#auth button')
-          const status=$('#auth-result')
-          button.disabled=true
-          status.textContent='Sending link…'
-          try{
-            const {error}=await client.auth.signInWithOtp({
-              email:$('#auth input').value.trim(),
-              options:{emailRedirectTo:new URL('vendor_store_management.html',location.href).href}
-            })
-            if(error)throw error
-            status.textContent='Check your email and open the link in this browser. Use Load local draft to import saved changes.'
-          }catch(error){
-            status.textContent=error.status===429?'Too many emails requested. Please wait before retrying.':'Could not send link. Check your email address and connection.'
-          }finally{button.disabled=false}
-        }
-        return
       }
-      if(form){
-        $('#connection').textContent='Store database connected · '+user.email+' · '
-        const logout=document.createElement('button')
-        logout.textContent='Sign out'
-        logout.onclick=async()=>{await client.auth.signOut();location.reload()}
-        $('#connection').append(logout)
-        $('a[href="welcome.html"]').onclick=async e=>{e.preventDefault();await client.auth.signOut();location.href='welcome.html'}
-      }
+      return
     }
-  }else if(form)$('#connection').textContent='Local draft only · Supabase is not connected. Save before previewing. Use +country code for WhatsApp. Ten-digit numbers default to India.'
+    if(form)$('#connection').textContent=''
+  }
   const record=await readStore()
   if(form)return editor(record)
   showProfile(record)
@@ -277,7 +219,7 @@ function showProfile(record){
   $('#profile').style.display=''
   if(preview){
     const edit=document.createElement('a')
-    edit.href='vendor_store_management.html'
+    edit.href=user?'vendor_store_management.html':'vendor_store_management.html?draft=1'
     edit.textContent='← Edit store'
     edit.className='demo-note'
     $('main').prepend(edit)

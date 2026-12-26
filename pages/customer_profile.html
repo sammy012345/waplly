@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en" data-workspace="customer" data-pending><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile — Simarjeet Singh | Waplly</title>
@@ -8,7 +8,7 @@
 
   <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}</style>
 <link rel="stylesheet" href="../screens.css">
- <script defer src="../screens.js"></script></head>
+ <script defer src="../screens.js"></script><style>html[data-pending] body{visibility:hidden}</style><script defer src="../assets/supabase.js"></script><script type="module" src="../auth.js"></script></head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col lg:flex-row">
     <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
@@ -27,7 +27,7 @@
           <a href="customer_my_addresses.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">location_on</span><span>My Addresses</span></a>
           <a href="customer_wishlist.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">favorite</span><span>Wishlist</span></a>
           <a href="customer_notifications.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">notifications</span><span>Notifications</span></a>
-          <a href="customer_change_password.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">lock</span><span>Change Password</span></a>
+          <a href="customer_change_password.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[18px]">lock</span><span>Sign-in &amp; Security</span></a>
         </nav>
       </div>
       <div class="p-5 border-t border-outline-variant/50 flex flex-col gap-2.5">
@@ -53,12 +53,12 @@
             <div><h2 class="font-headline text-headline-sm text-on-surface">Simarjeet Singh</h2><p class="text-body-sm text-on-surface-variant">Verified Customer · Bathinda, Punjab</p></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Full Name</span><input type="text" value="Simarjeet Singh" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Full Name</span><input type="text" value="" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
             <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Mobile Number</span><input type="tel" value="+91 XXXXX XXXXX" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm"></label>
             <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Email Address</span><input type="email" value="simarjeet.singh@example.com" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm"></label>
             <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">WhatsApp Number</span><input type="tel" value="+91 XXXXX XXXXX" class="px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-mono text-body-sm"></label>
           </div>
-          <button type="button" onclick="this.textContent=&#39;Profile Saved ✓&#39;" class="self-end px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Save Profile</button>
+          <button type="button"  class="self-end px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Save Profile</button>
         </section>
       </main>
     </div>

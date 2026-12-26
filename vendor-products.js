@@ -1,3 +1,5 @@
+import {ready} from './auth.js'
+const owner=(await ready)?.id
 const get=id=>document.getElementById(id)
 const form=get('v-add-prod-form')
 const table=get('vp-tbody')
@@ -12,7 +14,7 @@ let editing=null
 let version=0
 
 const database=new Promise((resolve,reject)=>{
-  const request=indexedDB.open('waplly-vendor-products',1)
+  const request=indexedDB.open('waplly-vendor-products:'+owner,1)
   request.onupgradeneeded=()=>request.result.createObjectStore('products',{keyPath:'id'})
   request.onerror=()=>reject(request.error)
   request.onsuccess=()=>resolve(request.result)

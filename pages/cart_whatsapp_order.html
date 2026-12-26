@@ -20,7 +20,7 @@
     }
   </style>
 <link rel="stylesheet" href="../screens.css">
- <script defer src="../screens.js"></script><script>function safeText(value=""){const el=document.createElement('span');el.textContent=value;return el.innerHTML.replaceAll('"','&quot;').replaceAll("'",'&#39;')}</script><script src="../catalog.js"></script></head>
+ <script defer src="../screens.js"></script><script>function safeText(value=""){const el=document.createElement('span');el.textContent=value;return el.innerHTML.replaceAll('"','&quot;').replaceAll("'",'&#39;')}</script><script src="../catalog.js"></script><script defer src="../assets/supabase.js"></script><script type="module" src="../auth.js"></script></head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col">
 
@@ -187,7 +187,9 @@
 
   </div>
 
-  <script>
+  <script type="module">
+    import {ready} from '../auth.js'
+    const owner=(await ready)?.id || 'guest'
     let bagItems = loadBag();
 
     const vendorGroupsEl = document.getElementById('vendor-groups');
@@ -344,14 +346,14 @@
       document.getElementById(id).addEventListener('input', () => buildWhatsAppMessage());
     });
 
-    const ADDR_KEY = 'waply_customer_addresses';
+    const ADDR_KEY = 'waply_customer_addresses:'+owner;
     const fallbackAddresses = [
       { id: 'addr-1', type: 'Home', name: 'Simarjeet Singh', mobile: '+91 XXXXX XXXXX', house: '123', street: 'Model Town', city: 'Bathinda', state: 'Punjab', pin: '151001', isDefault: true },
       { id: 'addr-2', type: 'Office', name: 'Simarjeet Singh', mobile: '+91 XXXXX XXXXX', house: 'Plot 42', street: 'Civil Lines', city: 'Bathinda', state: 'Punjab', pin: '151001', isDefault: false },
       { id: 'addr-3', type: 'Other', name: 'Harpreet Kaur', mobile: '+91 XXXXX XXXXX', house: '78', street: 'Ajit Road', city: 'Bathinda', state: 'Punjab', pin: '151001', isDefault: false }
     ];
     function loadCoAddresses() {
-      try { const r = localStorage.getItem(ADDR_KEY); return r ? JSON.parse(r) : fallbackAddresses; } catch { return fallbackAddresses; }
+      try { const r = localStorage.getItem(ADDR_KEY); return r ? JSON.parse(r) : []; } catch { return []; }
     }
     function selectCheckoutAddress(addr) {
       const fullLine = addr.fullLine || `${safeText(addr.house)}, ${safeText(addr.street)}, ${safeText(addr.city)}, ${safeText(addr.state)} – ${safeText(addr.pin)}`;
@@ -401,7 +403,7 @@
     });
 
     const initialList = loadCoAddresses();
-    selectCheckoutAddress(initialList.find(a => a.isDefault) || initialList[0]);
+    selectCheckoutAddress(initialList.find(a => a.isDefault) || initialList[0] || {name:'',mobile:'',fullLine:'Add a delivery address'});
     renderBag();
   </script>
 
