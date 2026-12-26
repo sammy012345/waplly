@@ -128,10 +128,19 @@
           </div>
           <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
           <label hidden id="password-label">Password<input type="password" disabled id="password" autocomplete="current-password"></label>
+          <div id="password-actions" hidden>
+            <button type="button" id="reveal">Show password</button>
+            <button type="button" id="reset">Forgot password?</button>
+          </div>
           <button type="submit" id="email-submit">Email a sign-in link</button>
           <p id="email-help">Open the latest link in this browser. Check Spam if it’s missing.</p>
         </form>
         </div>
+        <form hidden id="recovery" method="post">
+          <label>New password<input type="password" autocomplete="new-password" required minlength="8"></label>
+          <label>Confirm new password<input type="password" autocomplete="new-password" required minlength="8"></label>
+          <button type="submit">Save password and continue</button>
+        </form>
         <p role="status" id="auth-status"></p>
         <a id="draft-link" hidden class="text-primary" href="vendor_store_management.html?draft=1">Create a local store draft without signing in</a>
         <a class="text-primary" href="../index.html">← Continue browsing</a>

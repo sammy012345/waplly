@@ -13,6 +13,9 @@ const loginUrl=new URL('welcome.html',pages)
 const $=s=>document.querySelector(s)
 const protectedRoutes=/^(vendor_(dashboard|customers|marketing_tools|orders|products|reports_analytics|store_management|subscription_account)|customer_(dashboard|profile|change_password|my_addresses|my_orders|notifications|order_history|wishlist))\.html$/
 
+// Capture callback type before the Supabase SDK clears the URL fragment.
+const recovery=welcome && new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'
+const failedLink=welcome && /[?#&]error=/.test(location.hash+location.search)
 export const client=window.supabase.createClient(projectUrl,publishableKey)
 export const ready=(async()=>{
   const {data,error}=await client.auth.getSession()
@@ -62,7 +65,7 @@ function signIn(){
   }
   select(role)
   for(const card of cards)card.onclick=()=>select(card.dataset.role.toLowerCase())
-  if(/error=/.test(location.hash+location.search))status.textContent='Sign-in was cancelled or the link expired. Please try again.'
+
   const redirect=new URL(loginUrl)
   async function attempt(task){
     const box=$('#methods')
@@ -98,6 +101,10 @@ function signIn(){
       password.value=status.textContent=''
       password.disabled=$('#password-label').hidden=link
       password.required=!link
+      password.type='password'
+      $('#reveal').textContent='Show password'
+      $('#password-actions').hidden=link
+      $('#reset').hidden=signup
       password.minLength=signup?8:1
       password.autocomplete=signup?'new-password':'current-password'
       emailButton.textContent=link?'Email a sign-in link':signup?'Create account':'Sign in with password'
@@ -106,6 +113,29 @@ function signIn(){
         'Use your existing Waplly password. If you only used links before, sign in by email and set a password in the dashboard.'
     }
   }
+  $('#reveal').onclick=()=>{
+    const reveal=password.type==='password'
+    password.type=reveal?'text':'password'
+    $('#reveal').textContent=reveal?'Hide password':'Show password'
+  }
+  let nextReset=0
+  $('#reset').onclick=()=>{
+    const field=$('#email')
+    if(!field.reportValidity())return
+    if(Date.now()<nextReset){
+      status.textContent='Wait a minute before requesting another reset link.'
+      return
+    }
+    attempt(async()=>{
+      const {error}=await client.auth.resetPasswordForEmail(field.value.trim(),{redirectTo:redirect.href})
+      if(error)throw error
+      nextReset=Date.now()+60000
+      password.value=''
+      status.textContent='If this account exists, check your inbox and Spam for the password reset link. Open the latest link in this browser.'
+    })
+  }
+  if(params.get('method')==='password'||failedLink||recovery)$('[data-method=password]').click()
+  if(failedLink||recovery)status.textContent='This link is invalid or expired. Request a new link.'
   $('#email-form').onsubmit=e=>{
     e.preventDefault()
     attempt(async()=>{
@@ -131,7 +161,9 @@ function signIn(){
         if(data.session)return enter(role)
         status.textContent='Check your inbox for a confirmation link. Already registered? Try Password or Email link.'
       }catch(error){
-        if(error.status===429)status.textContent='Email requests are temporarily limited. Wait before retrying, or use your existing password.'
+        if(error.code==='invalid_credentials'||/invalid login credentials/i.test(error.message))
+          status.textContent='Email or Waplly password was not accepted. Try Forgot password? or Email link. New here? Choose Sign up.'
+        else if(error.status===429)status.textContent='Email requests are temporarily limited. Wait before retrying, or use your existing password.'
         else if(error.code==='email_not_confirmed')status.textContent='Confirm your email before signing in. Check your inbox and Spam.'
         else if(error.code==='email_address_not_authorized'||/sending .*email|not authorized|smtp/i.test(error.message))
           status.textContent='Email delivery unavailable. The administrator must check Supabase SMTP settings and Auth logs.'
@@ -203,9 +235,36 @@ function profile(user,label){
     else location.reload()
   }
 }
+function resetPassword(user){
+  const form=$('#recovery')
+  const status=$('#auth-status')
+  const [first,confirm,save]=form.elements
+  $('#methods').hidden=true
+  $('#role-pill').hidden=true
+  $('main h2').textContent='Set your Waplly password'
+  $('main header p').textContent='Choose at least 8 characters for '+user.email
+  form.hidden=false
+  form.onsubmit=async event=>{
+    event.preventDefault()
+    if(first.value!==confirm.value){
+      status.textContent='Passwords do not match.'
+      return
+    }
+    save.disabled=true
+    try{
+      const {error}=await client.auth.updateUser({password:first.value})
+      if(error)throw error
+      form.reset()
+      enter(roleOf(localStorage.getItem(roleKey)))
+    }catch(error){
+      status.textContent=error.message||'Password update failed. Request a fresh reset link.'
+    }finally{save.disabled=false}
+  }
+}
 async function init(){
   const user=await ready
   if(welcome){
+    if(user && recovery)return resetPassword(user)
     if(user)return enter(roleOf(new URLSearchParams(location.search).get('role')||localStorage.getItem(roleKey)))
     signIn()
     return
