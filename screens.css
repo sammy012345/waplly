@@ -58,3 +58,9 @@ input,select,textarea{max-width:100%;min-width:0}
 .photo-tools small,#product-note{font-size:12px;color:#536357}
 #v-add-prod-form input{min-width:0}
 #vp-tbody td:first-child{overflow-wrap:anywhere}
+#connection #auth{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+#connection #auth input{margin:0;padding:9px 12px}
+#connection #auth button{background:#004823;color:white;padding:9px 15px;border-radius:30px;text-decoration:none}
+#auth-result:not(:empty){margin-top:10px;font-weight:600}
+header:has(#pub-btn)>div{flex-wrap:wrap}
+#store-form label{min-width:0}

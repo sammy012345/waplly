@@ -5,7 +5,7 @@ const form = $('#store-form')
 const params = new URLSearchParams(location.search)
 const localKey = 'waplly-store-draft-v1'
 const preview = params.has('preview')
-const slug = params.get('store')
+const slug = form ? null : params.get('store')
 let client, user
 
 function notice(text, error=false) {
@@ -30,24 +30,32 @@ async function resize(file, key) {
   if(!data || data.length>(key==='logo'?400000:1200000)) throw Error('Please use a smaller image.')
   return data
 }
+function localDraft(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(localKey))
+    return saved ? {...saved,published:false} : null
+  }catch{return null}
+}
 async function readStore() {
-  if(!client) return slug ? null : JSON.parse(localStorage.getItem(localKey)||'null')
+  if(!slug && !user) return localDraft()
+  if(!client) return null
   const query = client.from('waplly_stores').select('*')
   const result = await (slug ? query.eq('slug',slug).eq('published',true) : query.eq('owner_id',user.id)).maybeSingle()
   if(result.error) throw result.error
   return result.data
 }
 function editor(record) {
+  const cloud=user ? client : null
   const assets = {logo:record?.logo||'',cover:record?.cover||''}
   let published = !!record?.published
   let theme = record?.theme || 'emerald'
-  if(client && !record && localStorage.getItem(localKey)){
+  if(cloud && !record && localDraft()){
     const restore=document.createElement('button')
     restore.textContent=' · Load local draft'
     restore.onclick=()=>{
       if(!confirm('Replace the form with this browser’s local draft? Review before saving.'))return
       restore.remove()
-      editor(JSON.parse(localStorage.getItem(localKey)))
+      editor(localDraft())
       notice('Local draft loaded. Save to upload it to your account.')
     }
     $('#connection').append(restore)
@@ -57,12 +65,14 @@ function editor(record) {
   const fields = form.elements
   for(const field of fields) if(field.name) field.value = record?.[field.name]||''
   fields.namedItem('name').maxLength=100
+  fields.slug.required=!!cloud
+  fields.slug.placeholder=cloud?'atelier-noor':'Optional for local drafts'
   fields.slug.maxLength=100
   fields.phone.placeholder='e.g. +91 98765 43210'
   function update(){
-    pub.textContent=published?'Unpublish':client?'Publish':'Local draft'
-    pub.disabled=!client
-    pub.title=client?'':'Publishing requires a Supabase connection'
+    pub.textContent=published?'Unpublish':cloud?'Publish':'Sign in to publish'
+    pub.disabled=!cloud && !$('#auth')
+    save.textContent=cloud?'Save Store':'Save Draft'
     for(const button of form.querySelectorAll('[data-theme]'))
       button.setAttribute('aria-pressed',String(button.dataset.theme===theme))
   }
@@ -96,7 +106,7 @@ function editor(record) {
       // Allow unpublishing even if the currently edited fields are invalid.
       pub.disabled=save.disabled=true
       try{
-        const {error}=await client.from('waplly_stores').update({published:false}).eq('owner_id',user.id).select('slug').single()
+        const {error}=await cloud.from('waplly_stores').update({published:false}).eq('owner_id',user.id).select('slug').single()
         if(error)throw error
         published=false
         notice('Unpublished. Unsaved edits are still in the form.')
@@ -108,7 +118,7 @@ function editor(record) {
     const data=Object.fromEntries(new FormData(form))
     for(const key in data)data[key]=data[key].trim()
     data.slug=data.slug.toLowerCase().replace(/^.*\//,'')
-    if(!data.name || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(data.slug)||data.slug.length<2)
+    if(!data.name || ((next || cloud || data.slug) && (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(data.slug)||data.slug.length<2)))
       return notice('Enter a store name and URL slug such as my-shop.',true)
     fields.slug.value=data.slug
     data.phone=data.phone.replace(/[\s()+-]/g,'')
@@ -119,18 +129,23 @@ function editor(record) {
     save.disabled=pub.disabled=true
     form.inert=true
     try{
-      if(client){
-        const {error}=await client.from('waplly_stores').upsert({...row,owner_id:user.id},{onConflict:'owner_id'}).select('slug').single()
+      if(cloud){
+        const {error}=await cloud.from('waplly_stores').upsert({...row,owner_id:user.id},{onConflict:'owner_id'}).select('slug').single()
         if(error)throw error
       }else localStorage.setItem(localKey,JSON.stringify(row))
       published=next
-      notice(client?(next?'Published. Open Store Preview to share.':'Draft saved to Supabase.'):'Draft saved in this browser. Open Store Preview to check it.')
+      notice(cloud?(next?'Published. Open Store Preview to share.':'Draft saved to Supabase.'):'Draft saved in this browser. Open Store Preview to check it.')
     }catch(e){
-      notice(e.code==='23505'?'That URL slug is already taken.':client?'Save failed. Check sign-in, connection and database setup.':'Browser storage unavailable or full.',true)
+      notice(e.code==='23505'?'That URL slug is already taken.':cloud?'Save failed. Check sign-in, connection and database setup.':'Browser storage unavailable or full.',true)
     }finally{save.disabled=false;form.inert=false;update()}
   }
   form.onsubmit=e=>{e.preventDefault();persist(published)}
-  pub.onclick=()=>persist(!published)
+  pub.onclick=()=>{
+    if(cloud)return persist(!published)
+    $('#connection').scrollIntoView({block:'center'})
+    $('#auth input').focus()
+    $('#auth-result').textContent='Save your draft before signing in. Then load it to publish.'
+  }
   update()
   form.inert=false
 }
@@ -173,7 +188,7 @@ async function checkStoreAccess(){
   const {error,status:code}=await client.from('waplly_stores')
     .select('slug,published').limit(0)
   if(!error){
-    status.textContent='Store database connected · Sign in to save your store.'
+    status.textContent='Store database connected. Save a draft on this device, or sign in to save online and publish.'
     return
   }
   if(code===401) status.textContent='Supabase rejected the public key. Check project settings.'
@@ -209,13 +224,26 @@ async function start(){
     if(!slug){
       user=(await client.auth.getSession()).data.session?.user
       if(!user){
-        if(!form)return location.replace('vendor_store_management.html')
-        $('#connection').innerHTML='<form id="auth">Vendor sign-in <input type="email" required placeholder="Your email"><button>Send sign-in link</button></form>'
+        if(!form)return showProfile(localDraft())
+        $('#connection').innerHTML='<form id="auth">Vendor sign-in <input type="email" required autocomplete="email" placeholder="Your email"><button>Send sign-in link</button></form><p id="auth-result" role="status"></p>'
+        editor(localDraft())
         checkStoreAccess()
         $('#auth').onsubmit=async e=>{
           e.preventDefault()
-          const {error}=await client.auth.signInWithOtp({email:$('#auth input').value.trim(),options:{emailRedirectTo:new URL('vendor_store_management.html',location.href).href}})
-          notice(error?'Could not send link. Check email settings.':'Check your email for a sign-in link.',!!error)
+          const button=$('#auth button')
+          const status=$('#auth-result')
+          button.disabled=true
+          status.textContent='Sending link…'
+          try{
+            const {error}=await client.auth.signInWithOtp({
+              email:$('#auth input').value.trim(),
+              options:{emailRedirectTo:new URL('vendor_store_management.html',location.href).href}
+            })
+            if(error)throw error
+            status.textContent='Check your email and open the link in this browser. Use Load local draft to import saved changes.'
+          }catch(error){
+            status.textContent=error.status===429?'Too many emails requested. Please wait before retrying.':'Could not send link. Check your email address and connection.'
+          }finally{button.disabled=false}
         }
         return
       }
@@ -231,8 +259,18 @@ async function start(){
   }else if(form)$('#connection').textContent='Local draft only · Supabase is not connected. Save before previewing. Use +country code for WhatsApp. Ten-digit numbers default to India.'
   const record=await readStore()
   if(form)return editor(record)
+  showProfile(record)
+}
+function showProfile(record){
   if(!record){
-    $('main').textContent=preview?'Save a store first to preview it.':'Store unavailable or unpublished.'
+    $('main').textContent=preview?'Save a draft first to preview your store.':'Store unavailable or unpublished.'
+    if(preview){
+      const back=document.createElement('a')
+      back.href='vendor_store_management.html'
+      back.textContent='← Return to Store Management'
+      back.className='demo-note'
+      $('main').append(back)
+    }
     return
   }
   storefront(record)
@@ -246,6 +284,10 @@ async function start(){
   }
 }
 start().catch(()=>{
-  if(form)$('#connection').textContent='Store unavailable. Check your connection and Supabase setup. No changes saved.'
+  if(form){
+    user=null
+    $('#connection').textContent='Online store unavailable. You can still save a draft on this device. Reload to reconnect.'
+    editor(localDraft())
+  }
   else $('main').textContent='Unable to load store. Please try again.'
 })
